@@ -1,0 +1,69 @@
+When we created [Snowplow] [snowplow-wiki] at the beginning of 2012, it didn't need a lot of explanation - as an open source web analytics system, it fitted into a well-understood software category. Iglu is a much more unusual beast - what is a schema repository? Why did we create it? What is it useful for? We will endeavor to answer these questions on this page.
+
+## Our Snowplow use case
+
+We identified the need for a schema repository during our work adding support for unstructured events and custom contexts to [Snowplow] [snowplow-wiki].
+
+We made the design decision that whenever a developer or analyst wanted to send in any JSON to Snowplow, they should first create a [JSON Schema] [json-schema] for that event. (The reasons for that decision are out of scope but covered in [this presentation] [flexible-schemas-post].)
+
+Here is an example JSON Schema for a `video_played` event:
+
+```json
+TO COME
+```
+
+(Note that this is actually a [self-describing JSON Schema](Self-describing-JSONs-and-JSON-Schemas).)
+
+We made a further design decision that the JSON sent in to Snowplow should report the exact JSON Schema that could be used to validate it. Rather than embed the JSON Schema inside the JSON, which would be extremely wasteful of space, we came up with a convenient short-hand that looked like this:
+
+```json
+{
+	"schema": "iglu:com.channel2.vod/video_played/jsonschema/1-0-0",
+	"data":	{
+		"length": 213,
+		"id":     "hY7gQrO"
+	}
+}
+```
+
+We called this format a [self-describing JSON](Self-Describing-JSONs-and-JSON-Schemas).
+
+Next, we needed somewhere to store our `video_played` JSON Schema - a home where:
+
+1. Developers and analysts could refer back to the schema to help with analytics instrumenting and data analysis
+2. Snowplow could retrieve the schema in order to validate that the incoming events indeed conformed to the schemas that they claimed to represent
+3. Snowplow could retrieve the schema to support converting the incoming events into other formats, such as Redshift database tables
+4. Developers could upload new versions of the schema (with analysts' oversight)
+
+It became obvious that we needed some kind of "registry" or "repository" of schemas.
+
+## Our requirements for a schema repository system
+
+As we worked more with JSON Schema we were able to define some key requirements for our schema repository system:
+
+1. It must store schemas in **semantic namespaces** - the storage taxonomy should support the four elements (vendor, name, format, version) we had identified for [[Self-describing JSONs and JSON Schemas]]
+2. It must allow schemas to be stored **privately** - because many companies regard their data models as commercially sensitive IP
+3. It must support a **central repository** of publically available schemas - similar to how RubyGems.org or Maven Central host publically available Ruby gems or Java libraries
+4. It must be **de-centralized** - meaning that a user can run their own schema repository system end-to-end, even replacing or ignoring the central repository if they want
+5. It must be storage agnostic - we should allow repositories to be embedded in software, hosted over HTTP(S), made available in private S3 buckets and so forth
+6. It must support **efficient schema resolution** - in other words, a client library should be able to track down a schema from all the available repositories with a minimum of lookups, and then cache that schema for subsequent use
+
+With this laundry list of requirements, we started to look at what open-source software was already available.
+
+## Prior art
+
+We looked to see if there were any existing solutions around schema registries or repositories for JSON Schema or other schema'ing systems.
+
+We found very little - we couldn't find any for JSON Schema or 
+
+ to Snowplow should be **self-describing**. This meant that the JSON should include inside itself an unambiguous description of the [JSON Schema] [json-schema] which defined the structure of the same JSON. This is the syntax we came up with for self-describing JSONs:
+
+
+
+### Prior art
+
+* https://github.com/linkedin/camus/tree/master/camus-schema-registry
+
+[snowplow-wiki]: https://github.com/snowplow/snowplow/wiki
+[json-schema]: http://json-schema.org/
+[flexible-schemas-post]: http://snowplowanalytics.com/blog/2014/06/06/making-snowplow-schemas-flexible-a-technical-approach/
