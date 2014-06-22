@@ -39,7 +39,7 @@ It became obvious that we needed some kind of "registry" or "repository" of sche
 
 ## Our requirements for a schema repository system
 
-As we worked more with JSON Schema in Snowplow we were able to define some key requirements for schema repository system:
+As we worked more with JSON Schema in Snowplow we were able to define some key requirements for this "schema repository system":
 
 1. It must store schemas in **semantic namespaces** - the storage taxonomy should support the four elements (vendor, name, format, version) we had identified for [[Self-describing JSONs and JSON Schemas]]
 2. It must allow schemas to be stored **privately** - because many companies regard their data models as commercially sensitive IP
