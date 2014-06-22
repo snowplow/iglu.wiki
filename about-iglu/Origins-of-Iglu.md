@@ -43,9 +43,9 @@ As we worked more with JSON Schema in Snowplow we were able to define some key r
 
 1. It must store schemas in **semantic namespaces** - the storage taxonomy should support the four elements (vendor, name, format, version) we had identified for [[Self-describing JSONs and JSON Schemas]]
 2. It must allow schemas to be stored **privately** - because many companies regard their data models as commercially sensitive IP
-3. It must support a **central repository** of publically available schemas - similar to how RubyGems.org or Maven Central host publically available Ruby gems or Java libraries
-4. It must be **de-centralized** - meaning that a user can run their own schema repository system end-to-end, even replacing or ignoring the central repository if they want
-5. It must be storage agnostic - we should allow repositories to be embedded in software, hosted over HTTP(S), made available in private S3 buckets and so forth
+3. It must support a **central repository** of publically available schemas - similar to how [RubyGems.org] [rubygems] or [Maven Central] [maven-central] host publically available Ruby gems or Java libraries
+4. It must be **de-centralized** - meaning that a user can self-host this schema repository system end-to-end, even replacing or ignoring the central repository if they want
+5. It must be **storage-agnostic** - so that repositories can be embedded inside software, hosted over HTTP(S), stored in private Amazon S3 buckets and so on
 6. It must support **efficient schema resolution** - in other words, a client library should be able to track down a schema from all the available repositories with a minimum of lookups, and then cache that schema for subsequent use
 
 With this laundry list of requirements, we started to look at what open-source software was already available.
@@ -58,12 +58,11 @@ We found very little - we couldn't find any for JSON Schema or
 
  to Snowplow should be **self-describing**. This meant that the JSON should include inside itself an unambiguous description of the [JSON Schema] [json-schema] which defined the structure of the same JSON. This is the syntax we came up with for self-describing JSONs:
 
-
-
-### Prior art
-
 * https://github.com/linkedin/camus/tree/master/camus-schema-registry
 
 [snowplow-wiki]: https://github.com/snowplow/snowplow/wiki
 [json-schema]: http://json-schema.org/
 [flexible-schemas-post]: http://snowplowanalytics.com/blog/2014/06/06/making-snowplow-schemas-flexible-a-technical-approach/
+
+[rubygems]: http://rubygems.org/
+[maven-central]: http://search.maven.org/
