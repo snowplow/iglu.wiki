@@ -11,4 +11,5 @@
 - Coming soon  
 
 **External resources**  
+- [Iglu Central](http://iglucentral.com)  
 - [Snowplow Analytics website](http://snowplowanalytics.com)  
