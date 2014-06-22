@@ -1,13 +1,6 @@
-Welcome to **Iglu** - a schema repository for **[JSON Schema] [json-schema]** from the team at **[Snowplow Analytics] [snowplow-website]**. A schema repository (sometimes called a registry) is like npm or Maven or git but holds data schemas instead of software or code.
+Welcome to **Iglu** - a schema repository for **[JSON Schema] [json-schema]** from the team at **[Snowplow Analytics] [snowplow-website]**.
 
-Iglu is used extensively in **[Snowplow] [snowplow-wiki]**.
-
-## Intended audience
-
-This wiki is the main source of documentation for:
-
-* **Analysts** looking to make use of Iglu in conjunction with **[Snowplow] [snowplow-wiki]**
-* **Developers** looking to integrate Iglu into their own projects
+A schema repository (sometimes called a registry) is like npm or Maven or git but holds data schemas instead of software or code. Iglu is used extensively in **[Snowplow] [snowplow-wiki]**.
 
 ## Quick navigation
 

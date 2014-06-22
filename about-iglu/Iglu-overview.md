@@ -2,6 +2,13 @@ Iglu is a schema repository for **[JSON Schema] [json-schema]** from the team at
 
 Iglu is used extensively in **[Snowplow] [snowplow-wiki]**. For an explanation of how we came to build Iglu, check out **[[origins of Iglu]]**.
 
+## Intended audience
+
+This wiki is the main source of documentation for:
+
+* **Analysts** looking to make use of Iglu in conjunction with **[Snowplow] [snowplow-wiki]**
+* **Developers** looking to integrate Iglu into their own projects
+
 ## Iglu technology 101
 
 Iglu consists of two key components:
