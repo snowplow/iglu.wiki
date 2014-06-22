@@ -28,7 +28,7 @@ We made a further design decision that the JSON sent in to Snowplow should repor
 
 We called this format a [self-describing JSON](Self-Describing-JSONs-and-JSON-Schemas).
 
-Next, we needed somewhere to store our `video_played` JSON Schema - a home where:
+Next, we needed somewhere to store JSON Schemas like `video_played` above - a home for schemas where:
 
 1. Developers and analysts could refer back to the schema to help with analytics instrumenting and data analysis
 2. Snowplow could retrieve the schema in order to validate that the incoming events indeed conformed to the schemas that they claimed to represent
@@ -39,7 +39,7 @@ It became obvious that we needed some kind of "registry" or "repository" of sche
 
 ## Our requirements for a schema repository system
 
-As we worked more with JSON Schema we were able to define some key requirements for our schema repository system:
+As we worked more with JSON Schema in Snowplow we were able to define some key requirements for schema repository system:
 
 1. It must store schemas in **semantic namespaces** - the storage taxonomy should support the four elements (vendor, name, format, version) we had identified for [[Self-describing JSONs and JSON Schemas]]
 2. It must allow schemas to be stored **privately** - because many companies regard their data models as commercially sensitive IP
