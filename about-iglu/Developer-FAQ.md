@@ -7,7 +7,7 @@
 <a name="scope"/>
 ## Is Iglu only for self-describing JSON Schemas?
 
-Currently Iglu is focused on supporting self-describing JSON Schemas, which easily fit into the vendor/name/format/version taxonomy specified in the Iglu documentation.
+Currently Iglu is focused on supporting [self-describing JSON Schemas](Self-describing-JSONs-and-JSON-Schemas), which easily fit into the vendor/name/format/version taxonomy specified in the Iglu documentation.
 
 There is no reason why Iglu cannot be extended to support self-describing [XML Schema] [xml-schema] or [Avro schemas] [avro]. We are actively exploring Avro Schema support.
 

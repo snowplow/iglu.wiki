@@ -18,7 +18,7 @@ Iglu consists of two key components:
 
 We also operate [[Iglu Central]], which is like RubyGems.org or Maven Central but for storing publically-available JSON Schemas.
 
-At this time, Iglu only supports [self-describing JSON Schemas](self-describing schemas) that use [[SchemaVer]].
+At this time, Iglu only supports [self-describing JSON Schemas](Self-describing-JSONs-and-JSON-Schemas) that use [[SchemaVer]].
 
 ### More information
 
