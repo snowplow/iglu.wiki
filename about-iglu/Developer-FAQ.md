@@ -5,8 +5,9 @@
 ## Frequently Asked Questions
 
 1. [Is Iglu only for self-describing JSON Schemas?](#scope)
-2. [What's next on the roadmap?](#roadmap)
-3. [Any other question?](#otherq)
+2. [How do I host a private Schema?](#private-schemas)
+3. [What's next on the roadmap?](#roadmap)
+4. [Any other question?](#otherq)
 
 <a name="scope"/>
 ## Is Iglu only for self-describing JSON Schemas?
@@ -14,6 +15,19 @@
 Currently Iglu is focused on supporting [self-describing JSON Schemas](Self-describing-JSONs-and-JSON-Schemas), which easily fit into the vendor/name/format/version taxonomy specified in the Iglu documentation.
 
 There is no reason why Iglu cannot be extended to support self-describing [XML Schema] [xml-schema] or [Avro schemas] [avro]. We are actively exploring Avro Schema support.
+
+<a name="private-schemas"/>
+## How do I host a schema privately?
+
+As we say in [[Origins of Iglu]], the ability to host schemas privately is a major design requirement of Iglu. At the moment, we do not yet have support for private schema hosting. Until this is available, we recommend:
+
+1. Create an Iglu static schema repository on an obscure, un-indexable URI like `http://43gf34.acme.com/gh4f6se/schemas`
+2. Do not share the URI to your Iglu static schema repository with anyone
+
+We are working to add support for private schema repositories to Iglu. Please +1 either or both of the following tickets to register your interest:
+
+* [Add support for private hosting to Iglu Central] [iglu-central-issue-7]
+* [Scala Repo Server: add authentication support] [iglu-issue-9]
 
 <a name="roadmap"/>
 ## What's next on the roadmap?
@@ -27,3 +41,6 @@ Get in touch with us and ask it! Check out our [[Talk to us]] page for different
 
 [xml-schema]: http://en.wikipedia.org/wiki/XML_Schema_%28W3C%29
 [avro]: http://avro.apache.org/docs/1.7.6/spec.html
+
+[iglu-central-issue-7]: https://github.com/snowplow/iglu-central/issues/7
+[iglu-issue-9]: https://github.com/snowplow/iglu/issues/9
