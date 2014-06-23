@@ -17,9 +17,9 @@ At this point you're waiting on us. We like to at least comment on pull requests
 
 ## Ideas for contributions
 
-If you are looking for immediate ideas for contributing, check out our [unscheduled GitHub issues with the `new-schema` label] [new-schema-issues].
+If you are looking for immediate ideas for contributing, check out [our unscheduled `new-schema` GitHub issues] [new-schema-issues].
 
-Or if none of those sound interesting, try the [Most Popular] [programmable-web] listing of APIs on ProgrammableWeb. 
+Or if none of those sound interesting, have a browse the [Most Popular] [programmable-web] listing of APIs on ProgrammableWeb. 
 
 [iglu-central-website]: http://iglucentral.com
 [iglu-central-repo]: https://github.com/snowplow/iglu-central
