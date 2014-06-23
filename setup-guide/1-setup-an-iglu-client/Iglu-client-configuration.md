@@ -91,6 +91,7 @@ In this example we have removed Iglu Central and added just one embedded reposit
 Check out the JSON:
 
 ```json
+{
   "schema": "iglu:com.snowplowanalytics.iglu/resolver-config/jsonschema/1-0-0",
   "data": {
     "cacheSize": 10,
@@ -112,7 +113,7 @@ Check out the JSON:
 
 Some notes on this:
 
-* We are only embedding 10 schemas in the repository, so we reduce the `cacheSize` to 10
+* We know that we will be embedding only 10 schemas in the repository, so we reduce the `cacheSize` to 10
 * More notes
 
 [resolver-config-schema]: http://iglucentral.com/schemas/com.snowplowanalytics.iglu/resolver-config/jsonschema/1-0-0
