@@ -1,6 +1,6 @@
 <a name="top" />
 
-[**HOME**](Home) > [**PROJECT AND COMMUNITY**](Iglu-project-and-community) > [**CLA**](CLA)
+[**HOME**](Home) > [**PROJECT AND COMMUNITY**](Iglu-project-and-community) > [[CLA]]
 
 ## Why we have a CLA
 

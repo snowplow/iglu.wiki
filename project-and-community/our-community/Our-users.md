@@ -1,6 +1,6 @@
 <a name="top" />
 
-[**HOME**](Home) > [**PROJECT AND COMMUNITY**](Iglu-project-and-community) > [**OUR USERS**](Our users)
+[**HOME**](Home) > [**PROJECT AND COMMUNITY**](Iglu-project-and-community) > [[Our users]]
 
 Iglu is still a very new technology - we look forward to adding users to this page as more companies and software projects adopt Iglu.
 

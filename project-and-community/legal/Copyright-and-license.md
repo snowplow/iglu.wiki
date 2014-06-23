@@ -1,6 +1,6 @@
 <a name="top" />
 
-[**HOME**](Home) > [**PROJECT AND COMMUNITY**](Iglu-project-and-community) > [**COPYRIGHT AND LICENSE**](Copyright-and-license)
+[**HOME**](Home) > [**PROJECT AND COMMUNITY**](Iglu-project-and-community) > [[Copyright and license]]
 
 ## Copyright
 

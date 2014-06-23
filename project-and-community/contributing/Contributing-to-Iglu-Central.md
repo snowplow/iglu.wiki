@@ -1,6 +1,6 @@
 <a name="top" />
 
-[**HOME**](Home) > [**PROJECT & COMMUNITY**](Iglu-project-and-community) > [**CONTRIBUTING TO IGLU CENTRAL**](Contributing to Iglu Central)
+[**HOME**](Home) > [**PROJECT & COMMUNITY**](Iglu-project-and-community) > [[Contributing-to-Iglu-Central]]
 
 We welcome contributions to [Iglu Central] [iglu-central-website]! You can browse the schemas already hosted in Iglu Central in our [GitHub repository] [iglu-central-repo].
 

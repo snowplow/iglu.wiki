@@ -1,6 +1,6 @@
 <a name="top" />
 
-[**HOME**](Home) > [**PROJECT AND COMMUNITY**](Iglu-project-and-community)
+[**HOME**](Home) > [[Project and community](Iglu-project-and-community)
 
 The Snowplow Analytics team works with the open source community to deliver Iglu, the first schema repository for JSON Schema. We are proud to be involved in developing, releasing and nurturing open source projects, helping to build and sustain communities (of analysts as well as coders) around them.
 

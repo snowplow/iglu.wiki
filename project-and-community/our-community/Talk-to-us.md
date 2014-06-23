@@ -1,6 +1,6 @@
 <a name="top" />
 
-[**HOME**](Home) > [**PROJECT AND COMMUNITY**](Iglu-project-and-community) > [**TALK TO US**](Talk-to-us)
+[**HOME**](Home) > [**PROJECT AND COMMUNITY**](Iglu-project-and-community) > [[Talk to us]]
 
 For now all communications are handled via the existing Snowplow channels.
 

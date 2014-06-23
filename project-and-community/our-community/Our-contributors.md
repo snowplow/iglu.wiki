@@ -1,6 +1,6 @@
 <a name="top" />
 
-[**HOME**](Home) > [**PROJECT AND COMMUNITY**](Iglu-project-and-community) > [**OUR USERS**](Our users)
+[**HOME**](Home) > [**PROJECT AND COMMUNITY**](Iglu-project-and-community) > [[Our contributors]]
 
 ## Development
 

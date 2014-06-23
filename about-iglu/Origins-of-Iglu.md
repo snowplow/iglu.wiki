@@ -1,6 +1,6 @@
 <a name="top" />
 
-[**HOME**](Home) > [**ABOUT IGLU**](Iglu-overview) > [**ORIGINS OF IGLU**](Origins-of-Iglu)
+[**HOME**](Home) > [**ABOUT IGLU**](Iglu-overview) > [[Origins of Iglu]]
 
 When we created [Snowplow] [snowplow-wiki] at the beginning of 2012, it didn't need a lot of explanation - as an open source web analytics system, it fitted into a well-understood software category. Iglu is a much more unusual beast - what is a schema repository? Why did we create it? What is it useful for? We will endeavor to answer these questions on this page.
 

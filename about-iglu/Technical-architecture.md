@@ -1,6 +1,6 @@
 <a name="top" />
 
-[**HOME**](Home) > [**ABOUT IGLU**](Iglu-overview) > [**TECHNICAL ARCHITECTURE**](Technical-architecture))
+[**HOME**](Home) > [**ABOUT IGLU**](Iglu-overview) > [[Technical architecture]]
 
 Iglu consists of two key technology components:
 

@@ -1,6 +1,6 @@
 <a name="top" />
 
-[**HOME**](Home) > [**ABOUT IGLU**](Iglu-overview) > [**DEVELOPER FAQ**](Developer-FAQ)
+[**HOME**](Home) > [**ABOUT IGLU**](Iglu-overview) > [[Developer FAQ]]
 
 ## Frequently Asked Questions
 
