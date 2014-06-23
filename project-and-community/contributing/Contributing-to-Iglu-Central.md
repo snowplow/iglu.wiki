@@ -2,7 +2,7 @@
 
 [**HOME**](Home) > [**PROJECT & COMMUNITY**](Iglu-project-and-community) > [**CONTRIBUTING TO IGLU CENTRAL**](Contributing to Iglu Central)
 
-We welcome contributions to [Iglu Central] [iglu-central-website]! You can browse the schemas which are already hosted in Iglu Central in our [GitHub repository] [iglu-central-repo].
+We welcome contributions to [Iglu Central] [iglu-central-website]! You can browse the schemas already hosted in Iglu Central in our [GitHub repository] [iglu-central-repo].
 
 Feel free to contribute schemas for software that you are involved with, **or** for software that you are not involved with but would like to use with Iglu.
 
