@@ -38,7 +38,7 @@ The Scala client has been compiled against Scala 2.10.
 <a name="dependencies" />
 ### 2.2 Dependencies
 
-To minimize jar bloat, we have tried to keep external dependencies to a minimum. The libraries 
+To minimize jar bloat, we have tried to keep external dependencies to a minimum. The main dependencies are on Jackson and JSON Schema-related libraries.
 
 [Back to top](#top)
 
