@@ -1,0 +1,21 @@
+<a name="top" />
+
+[**HOME**](Home) > [**IGLU SETUP GUIDE**](Setting-up-Iglu) > Setting up an Iglu client
+
+Iglu clients are used for interacting with Iglu server repos and for resolving schemas in embedded and remote Iglu schema repositories.
+
+<a name="choose" />
+## 1. Choose an Iglu client
+
+There is currently only one Iglu client library available for setup:
+
+| **Repo server**                         | **Description**                                          | **Status**       |
+|:----------------------------------------|:---------------------------------------------------------|:-----------------|
+| [Scala Iglu client](Scala-Client-setup) | An Iglu repository server structured as a static website | Production-ready |
+
+<a name="setup" />
+## 2. Setup your Iglu client
+
+1. [Setup the Scala Iglu client](Scala-Client-setup)
+
+Back to [Iglu setup](Setting-up-Iglu).

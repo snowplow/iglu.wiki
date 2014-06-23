@@ -1,6 +1,6 @@
 <a name="top" />
 
-[**HOME**](Home) > [**IGLU SETUP GUIDE**](Setting-up-Iglu) > Setting-up-a-repo-server
+[**HOME**](Home) > [**IGLU SETUP GUIDE**](Setting-up-Iglu) > Setting up a repo server
 
 An Iglu repo server acts as a schema repository for data schemas. Host an Iglu repo server to:
 
