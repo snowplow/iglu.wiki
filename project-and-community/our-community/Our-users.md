@@ -14,5 +14,5 @@ _If you are using Iglu and want to be listed here, please email [alex@snowplowan
 | **Your company here!**     | Please email [alex@snowplowanalytics.com] [alex-email] if you want to be listed here. Listed users will be sent Snowplow swag when available.      |
 
 [alex-email]: mailto:alex@snowplowanalytics.com
-[snowplow-logo]: https://d3i6fms1cm1j0i.cloudfront.net/github-wiki/images/snowplow-logo-large.png
+[snowplow-logo]: https://d3i6fms1cm1j0i.cloudfront.net/iglu-wiki/images/snowplow-logo-small.png
 [snowplow-site]: http://snowplowanalytics.com/
