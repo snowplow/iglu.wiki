@@ -20,7 +20,7 @@ Iglu Central is built on top of the Iglu static repo server, so the first step i
 http://iglucentral.acme.com
 ```
 
-Once you have completed this, then copy into your `/schemas` sub-folder **all** of the schemas you can find in GitHub here:
+Once you have completed this static repo setup, then copy into your `/schemas` sub-folder **all** of the schemas that you can find in GitHub here:
 
 [https://github.com/snowplow/iglu-central/tree/master/schemas] [iglu-central-repos]
 
