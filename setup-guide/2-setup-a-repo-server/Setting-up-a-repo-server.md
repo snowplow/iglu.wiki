@@ -23,7 +23,7 @@ There is currently only one Iglu repo server technology available for setup:
 
 ## 3. Hosting a mirror or private clone of Iglu Central
 
-If you want to setup a mirror or private clone of Iglu Central, consult [[Iglu Central setup]].
+If you want to setup a mirror or private clone of Iglu Central, consult the [Iglu Central setup guide](Iglu-Central-setup).
 
 Back to [Iglu setup](Setting-up-Iglu).
 
