@@ -82,4 +82,6 @@ Update it to point to your Iglu Central mirror:
 
 And that's it - your Iglu client should now resolve to your Iglu Central mirror, rather than the original.
 
+Back to [Iglu setup](Setting-up-Iglu).
+
 [iglu-central-repos]: https://github.com/snowplow/iglu-central/tree/master/schemas
