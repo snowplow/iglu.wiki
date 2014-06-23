@@ -1,6 +1,6 @@
 <a name="top" />
 
-[**HOME**](Home) > [About Iglu](Iglu-overview)
+[**HOME**](Home) > About Iglu
 
 Iglu is a schema repository for [JSON Schema] [json-schema] from the team at [Snowplow Analytics] [snowplow-website]. A schema repository (sometimes called a registry) is like npm or Maven or git but holds data schemas instead of software or code.
 
