@@ -23,8 +23,7 @@ Plenty! Checkout our [[Product roadmap]] for details.
 <a name="otherq">
 ## Question not on this list?
 
-Get in touch with us and ask it! See Snowplow's own **[Talk to us] [talk-to-us]** page for different ways of getting in touch.
+Get in touch with us and ask it! Check out our [[Talk to us]] page for different ways of getting in touch.
 
 [xml-schema]: http://en.wikipedia.org/wiki/XML_Schema_%28W3C%29
 [avro]: http://avro.apache.org/docs/1.7.6/spec.html
-[talk-to-us]: https://github.com/snowplow/snowplow/wiki/Talk-to-us

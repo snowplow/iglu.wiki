@@ -23,15 +23,15 @@ Please complete and sign the most appropriate CLA for you. For more information,
 
 Have an idea for Iglu? Found a bug? We encourage you to start a conversation on the [Snowplow Google Group] [snowplow-user] or to file a [new issue on GitHub] [new-issue] before writing code. Announcing what you're working on (or even just your need or pain points) starts a collaborative process to identify general solutions and helps us all avoid duplicating effort.
 
-Let's build Snowplow and grow our community, together. You can find other ways of joining the conversation on our [[Talk to us]] page.
+Let's build Iglu and grow our community, together. You can find other ways of joining the conversation on our [[Talk to us]] page.
 
 ## 3. Browse our Contributor Guides
 
 We are working on a set of Contributor Guides to make contributing to every aspect of Snowplow as painfree as possible:
 
-1. [[Contributing to development]]
-2. [[Contributing to documentation]]
-3. Contributing to translations _(coming soon)_
+1. [[Contributing to Iglu Central]]
+2. Contributing to Iglu clients _(coming soon)_
+3. Contributing to Iglu repo server development _(coming soon)_
 
 [indiv-cla]: https://docs.google.com/forms/d/1J1FNYq9538ndzzcBdlCbxPo1yFiOY4mwalhDTSl1pgg/viewform
 [corp-cla]: https://docs.google.com/forms/d/1ZUzz7lQJhs7oZqbkBL1bp0r048hAi7uIN6aLWCyZWWs/viewform

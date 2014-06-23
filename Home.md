@@ -12,7 +12,7 @@ A schema repository (sometimes called a registry) is like npm or Maven or git bu
 
 ## Questions or need help?
 
-Check out Snowplow's own **[Talk to us] [talk-to-us]** page for different ways of getting in touch.
+Check out our [[Talk to us]] page for different ways of getting in touch.
 
 [json-schema]: http://json-schema.org/
 [snowplow-website]: http://snowplowanalytics.com
@@ -27,5 +27,3 @@ Check out Snowplow's own **[Talk to us] [talk-to-us]** page for different ways o
 [setup]: https://github.com/snowplow/iglu/wiki/Setting-up-Iglu
 [roadmap]: https://github.com/snowplow/iglu/wiki/Product-roadmap
 [contributing]: https://github.com/snowplow/iglu/wiki/Contributing
-
-[talk-to-us]: https://github.com/snowplow/snowplow/wiki/Talk-to-us
