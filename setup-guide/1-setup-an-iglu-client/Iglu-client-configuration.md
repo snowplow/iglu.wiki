@@ -10,8 +10,6 @@ All Iglu clients are configurable using a standard JSON, which is itself a self-
 
 The standard configuration for a "vanilla" Iglu client which **only** uses Iglu Central looks like this:
 
-Given a standard Iglu client configuration:
-
 ```json
 {
   "schema": "iglu:com.snowplowanalytics.iglu/resolver-config/jsonschema/1-0-0",

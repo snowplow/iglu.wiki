@@ -11,7 +11,7 @@ There is currently only one Iglu client library available for setup:
 
 | **Repo server**                         | **Description**                                          | **Status**       |
 |:----------------------------------------|:---------------------------------------------------------|:-----------------|
-| [Scala Iglu client](Scala-client-setup) | An Iglu client and resolver for in Scala (2.10)          | Production-ready |
+| [Scala Iglu client](Scala-client-setup) | An Iglu client and resolver for Scala (2.10)             | Production-ready |
 
 <a name="setup" />
 ## 2. Setup your Iglu client
