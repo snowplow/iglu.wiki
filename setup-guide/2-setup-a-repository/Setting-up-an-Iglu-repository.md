@@ -27,7 +27,36 @@ We currently have two Iglu "repo" technologies available for deploying your Iglu
 1. [Setup a static repo server](Static-repo-server-setup)
 2. [Setup a JVM-embedded repo](JVM-embedded-repo-setup)
 
-## 3. Hosting a mirror or private clone of Iglu Central
+## 3. Update your Iglu client configuration
+
+Next, update your Iglu client configuration so that it can resolve your new repository.
+
+Given a standard Iglu client configuration:
+
+```json
+{
+  "schema": "iglu:com.snowplowanalytics.iglu/resolver-config/jsonschema/1-0-0",
+  "data": {
+    "cacheSize": 500,
+    "repositories": [
+      {
+        "name": "Iglu Central",
+        "priority": 0,
+        "vendorPrefixes": [ "com.snowplowanalytics" ],
+        "connection": {
+          "http": {
+            "uri": "http://iglucentral.com"
+          }
+        }
+      }
+    ]
+  }
+}
+```
+
+You can update this to include your new repository
+
+## 4. Hosting a mirror or private clone of Iglu Central
 
 Alternatively, if you want to setup a mirror or private clone of Iglu Central, consult the [Iglu Central setup guide](Iglu-Central-setup).
 
