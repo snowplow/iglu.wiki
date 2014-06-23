@@ -26,8 +26,8 @@ As we say in [[Origins of Iglu]], the ability to host schemas privately is a maj
 
 We are working to add support for private schema repositories to Iglu. Please +1 either or both of the following tickets to register your interest:
 
-* [Add support for private hosting to Iglu Central] [iglu-central-issue-7]
-* [Scala Repo Server: add authentication support] [iglu-issue-9]
+* [Add support for private hosting to Iglu Central] [iglu-central-issue-7], if you want us to host your private schemas
+* [Scala Repo Server: add authentication support] [iglu-issue-9], if you want to host your private schemas yourself
 
 <a name="roadmap"/>
 ## What's next on the roadmap?
