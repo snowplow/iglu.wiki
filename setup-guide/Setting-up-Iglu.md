@@ -17,8 +17,8 @@ Already setup your Iglu client? Then also check out [step 2: setup a repository]
 <a name="step2" />
 ## Step 2: Setup a repository
 
-An Iglu repository acts as a store for data schemas.
+An Iglu repository acts as a store for data schemas, initially JSON Schemas.
 
-It can be embedded in a piece of software or hosted remotely. Iglu clients resolve schemas from one or more Iglu schema repositories.
+An Iglu repository can be embedded in a piece of software or hosted remotely. Iglu clients resolve schemas from one or more Iglu schema repositories.
 
 [Setup an Iglu repository now!](Setting-up-an-Iglu-repository)
