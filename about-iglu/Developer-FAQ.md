@@ -5,7 +5,7 @@
 ## Frequently Asked Questions
 
 1. [Is Iglu only for self-describing JSON Schemas?](#scope)
-2. [How do I host a private Schema?](#private-schemas)
+2. [How do I host a schema privately?](#private-schemas)
 3. [What's next on the roadmap?](#roadmap)
 4. [Any other question?](#otherq)
 
