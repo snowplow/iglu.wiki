@@ -15,7 +15,7 @@ Iglu clients are used for interacting with Iglu server repos and for resolving s
 Already setup your Iglu client? Then also check out [step 2: setup a repository](#step2).
 
 <a name="step2" />
-## Step 2: Setup a repository
+## Step 2: Setup an Iglu repository
 
 An Iglu repository acts as a store for data schemas, initially JSON Schemas.
 
