@@ -43,7 +43,7 @@ However, if you have [setup your own Iglu repository](Setting-up-an-Iglu-reposit
 
 ## Example 1
 
-In this example we add your new remote repository into the configuration file, alongside Iglu Central. We are keeping [[Iglu Central]] in our configuration because we still need some of the public JSON Schemas available from Iglu Central.
+In this example we add your new remote repository into the configuration file, alongside Iglu Central. We are keeping [[Iglu Central]] in our configuration because we still want to lookup some of the public JSON Schemas available from Iglu Central.
 
 Check out the JSON:
 
