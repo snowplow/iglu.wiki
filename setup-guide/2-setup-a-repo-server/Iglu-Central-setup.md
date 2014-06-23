@@ -57,7 +57,7 @@ Given a standard Iglu client configuration:
 }
 ```
 
-Update it like so to point to your Iglu Central mirror:
+Update it to point to your Iglu Central mirror:
 
 ```json
 {
