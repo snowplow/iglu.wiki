@@ -41,7 +41,7 @@ In many cases this standard configuration will be sufficient for your applicatio
 
 However, if you have [setup your own Iglu repository](Setting-up-an-Iglu-repository), then you will have to update your Iglu client's configuration so that it knows about the new repository. Read on for two examples:
 
-## Example 1
+## Example 1: two remote repositories
 
 In this example we add your new remote repository into the configuration file, alongside Iglu Central. We are keeping [[Iglu Central]] in our configuration because we still want to lookup some of the public JSON Schemas available from Iglu Central.
 
@@ -84,7 +84,7 @@ Some notes on this:
 * The order the repositories are listed in does not matter - the order in which repositories will be checked for a given schema will be determined by Iglu's [[repository resolution algorithm]]
 * The `vendorPrefixes` and `priority` have been tweaked to make repository lookups as efficient as possible - against check out Iglu's [[repository resolution algorithm]] for details
 
-## Example 2
+## Example 2: just one embedded repository
 
 In this example xxx
 
