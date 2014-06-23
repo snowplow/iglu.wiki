@@ -86,24 +86,34 @@ Some notes on this:
 
 ## Example 2: just one embedded repository
 
-In this example xxx
+In this example we have removed Iglu Central and added just one embedded repository - embedded meaning that the JSON Schema files will be co-located in the software alongside the Iglu client.
+
+Check out the JSON:
 
 ```json
-...
+  "schema": "iglu:com.snowplowanalytics.iglu/resolver-config/jsonschema/1-0-0",
+  "data": {
+    "cacheSize": 10,
+    "repositories": [
       {
         "name": "Acme Iglu Repo (Embedded)",
-        "priority": 5,
+        "priority": 1,
         "vendorPrefixes": [ "com.acme.bootstrap" ],
         "connection": {
           "embedded": {
             "path": "/iglu-embed-path"
           }
         }
-      },
+      }
     ]
   }
 }
 ```
+
+Some notes on this:
+
+* We are only embedding 10 schemas in the repository, so we reduce the `cacheSize` to 10
+* More notes
 
 [resolver-config-schema]: http://iglucentral.com/schemas/com.snowplowanalytics.iglu/resolver-config/jsonschema/1-0-0
 [emr-etl-runner-config]: https://github.com/snowplow/snowplow/blob/master/3-enrich/emr-etl-runner/config/config.yml.sample
