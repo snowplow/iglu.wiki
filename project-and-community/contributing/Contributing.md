@@ -31,7 +31,7 @@ We are working on a set of Contributor Guides to make contributing to every aspe
 
 1. [[Contributing to Iglu Central]]
 2. Contributing to Iglu clients _(coming soon)_
-3. Contributing to Iglu repo server development _(coming soon)_
+3. Contributing to Iglu repo servers _(coming soon)_
 
 [indiv-cla]: https://docs.google.com/forms/d/1J1FNYq9538ndzzcBdlCbxPo1yFiOY4mwalhDTSl1pgg/viewform
 [corp-cla]: https://docs.google.com/forms/d/1ZUzz7lQJhs7oZqbkBL1bp0r048hAi7uIN6aLWCyZWWs/viewform
