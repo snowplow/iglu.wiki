@@ -18,4 +18,11 @@ There is currently only one Iglu client library available for setup:
 
 1. [Setup the Scala Iglu client](Scala-client-setup)
 
+<a name="configure" />
+## 3. Configure your Iglu client
+
+Now you have installed your Iglu client, you need to configure it.
+
+Checkout the [[Iglu client configuration]] page to see how to do this.
+
 Back to [Iglu setup](Setting-up-Iglu).

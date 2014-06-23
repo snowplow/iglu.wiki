@@ -6,8 +6,8 @@ An Iglu repository acts as a store of data schemas (currently JSON Schemas only)
 
 So far we support two types of Iglu repository:
 
-1. **Hosted Repositories** - essentially websites containing schemas which an Iglu client can query over HTTP
-2. **Embedded Repositories** - which are embedded in a piece of software (typically alongside an Iglu client)
+1. **Remote repositories** - essentially websites containing schemas which an Iglu client can query over HTTP
+2. **Embedded repositories** - which are embedded in a piece of software (typically alongside an Iglu client)
 
 [[Iglu Central]] is an example of a hosted repository.
 
@@ -18,7 +18,7 @@ We currently have two Iglu "repo" technologies available for deploying your Iglu
 
 | **Repository**                                 | **Category** | **Description**                                            | **Status**       |
 |:-----------------------------------------------|:-------------|:-----------------------------------------------------------|:-----------------|
-| [Static repo server](Static-repo-server-setup) | Hosted       | An Iglu repository server structured as a static website   | Production-ready |
+| [Static repo server](Static-repo-server-setup) | Remote       | An Iglu repository server structured as a static website   | Production-ready |
 | [JVM-embedded repo](JVM-embedded-repo-setup)   | Embedded     | An Iglu repository embedded in a Java or Scala application | Production-ready |
 
 <a name="setup" />
@@ -31,30 +31,7 @@ We currently have two Iglu "repo" technologies available for deploying your Iglu
 
 Next, update your Iglu client configuration so that it can resolve your new repository.
 
-Given a standard Iglu client configuration:
-
-```json
-{
-  "schema": "iglu:com.snowplowanalytics.iglu/resolver-config/jsonschema/1-0-0",
-  "data": {
-    "cacheSize": 500,
-    "repositories": [
-      {
-        "name": "Iglu Central",
-        "priority": 0,
-        "vendorPrefixes": [ "com.snowplowanalytics" ],
-        "connection": {
-          "http": {
-            "uri": "http://iglucentral.com"
-          }
-        }
-      }
-    ]
-  }
-}
-```
-
-You can update this to include your new repository
+For details on how to do this, check out the page on [[Iglu client configuration]].
 
 ## 4. Hosting a mirror or private clone of Iglu Central
 
