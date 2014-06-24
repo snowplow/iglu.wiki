@@ -32,7 +32,7 @@ We are working to add support for private schema repositories to Iglu. Please +1
 <a name="roadmap"/>
 ## What's next on the roadmap?
 
-Plenty! Checkout our [[Product roadmap]] for details.
+Plenty! Check out our [[Product roadmap]] for details.
 
 <a name="otherq">
 ## Question not on this list?
