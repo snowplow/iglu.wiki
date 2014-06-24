@@ -27,6 +27,7 @@ We currently have two Iglu "repo" technologies available for deploying your Iglu
 1. [Setup a static repo server](Static-repo-server-setup)
 2. [Setup a JVM-embedded repo](JVM-embedded-repo-setup)
 
+<a name="client-config" />
 ## 3. Update your Iglu client configuration
 
 Next, update your Iglu client configuration so that it can resolve your new repository.
