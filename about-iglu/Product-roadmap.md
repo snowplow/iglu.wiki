@@ -19,7 +19,7 @@ The planned releases are as follows:
 
 | Release   | Tickets                   | Objective(s)                                |
 |-----------|---------------------------|---------------------------------------------|
-| **0.2.0** | [See GitHub] [issues-020] | Initial release of Scala Repository Server  |
+| **0.2.0** | [See GitHub] [issues-020] | Initial release of Scala Repo Server  |
 
 ## Longer-term: approximate schedule
 
