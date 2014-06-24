@@ -33,9 +33,10 @@ The standard configuration for a "vanilla" Iglu client which **only** uses Iglu 
 
 A few notes:
 
-* To come
-* To come
-* To come
+* `cacheSize` determines how many individual schemas we will keep cached in our Iglu client (to save additional lookups)
+* `repositories` is a JSON array of repositories to look up schemas in
+* `name` and `connection` should be self-evident
+* `priority` and `vendorPrefixes` help the resolver to know which repository to check first for a given schema. For details see Iglu's [[repository resolution algorithm]]
 
 In many cases this standard configuration will be sufficient for your application. For example, you will find this Iglu configuration embedded in the Snowplow [EmrEtlRunner's configuration file] [emr-etl-runner-config.
 
@@ -81,8 +82,8 @@ Check out the JSON:
 Some notes on this:
 
 * We have doubled the cache size because we are expecting lots more schemas to be fetched from Acme's remote repository
-* The order the repositories are listed in does not matter - the order in which repositories will be checked for a given schema will be determined by Iglu's [[repository resolution algorithm]]
-* The `vendorPrefixes` and `priority` have been tweaked to make repository lookups as efficient as possible - against check out Iglu's [[repository resolution algorithm]] for details
+* The order the repositories are listed in does not matter
+* The `vendorPrefixes` and `priority` have been tweaked to make repository lookups as efficient as possible - check out Iglu's [[repository resolution algorithm]] for details
 
 ## Example 2: just one embedded repository
 
@@ -114,7 +115,8 @@ Check out the JSON:
 Some notes on this:
 
 * We know that we will be embedding only 10 schemas in the repository, so we reduce the `cacheSize` to 10
-* More notes
+* We have removed Iglu Central entirely - we will only search for schemas in the embedded Acme Iglu Repo
+* The embedded Acme Iglu Repo stores schemas in its host application's `/iglu-embed-path` resource path. See [Setting up a JVM embedded repo](JVM-embedded-repo-setup) for an example
 
 [resolver-config-schema]: http://iglucentral.com/schemas/com.snowplowanalytics.iglu/resolver-config/jsonschema/1-0-0
 [emr-etl-runner-config]: https://github.com/snowplow/snowplow/blob/master/3-enrich/emr-etl-runner/config/config.yml.sample
