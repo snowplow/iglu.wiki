@@ -38,13 +38,15 @@ A few notes:
 * `name` and `connection` should be self-evident
 * `priority` and `vendorPrefixes` help the resolver to know which repository to check first for a given schema. For details see Iglu's [[repository resolution algorithm]]
 
-In many cases this standard configuration will be sufficient for your application. For example, you will find this Iglu configuration embedded in the Snowplow [EmrEtlRunner's configuration file] [emr-etl-runner-config.
+In many cases this standard configuration will be sufficient for your application. For example, you will find this Iglu configuration embedded in the Snowplow [EmrEtlRunner's configuration file] [emr-etl-runner-config].
 
 However, if you have [setup your own Iglu repository](Setting-up-an-Iglu-repository), then you will have to update your Iglu client's configuration so that it knows about the new repository. Read on for two examples:
 
 ## Example 1: two remote repositories
 
 In this example we add your new remote repository into the configuration file, alongside Iglu Central. We are keeping [[Iglu Central]] in our configuration because we still want to lookup some of the public JSON Schemas available from Iglu Central.
+
+This is a very typical configuration for someone using Iglu with Snowplow and their own data schemas.
 
 Check out the JSON:
 
@@ -116,7 +118,7 @@ Some notes on this:
 
 * We know that we will be embedding only 10 schemas in the repository, so we reduce the `cacheSize` to 10
 * We have removed Iglu Central entirely - we will only search for schemas in the embedded Acme Iglu Repo
-* The embedded Acme Iglu Repo stores schemas in its host application's `/iglu-embed-path` resource path. See [Setting up a JVM embedded repo](JVM-embedded-repo-setup) for an example
+* The embedded Acme Iglu Repo stores schemas in its host application's `/iglu-embed-path` resource path. See [setting up a JVM embedded repo](JVM-embedded-repo-setup) for an example
 
 [resolver-config-schema]: http://iglucentral.com/schemas/com.snowplowanalytics.iglu/resolver-config/jsonschema/1-0-0
 [emr-etl-runner-config]: https://github.com/snowplow/snowplow/blob/master/3-enrich/emr-etl-runner/config/config.yml.sample
