@@ -58,9 +58,11 @@ With this laundry list of requirements, we started to look at what open-source s
 
 We looked to see if there were any existing solutions around schema registries or repositories for JSON Schema or other schema systems.
 
-We found very little in the way of schema systems for JSON Schema or XML: for JSON Schema we only found this 
+We found very little in the way of schema systems for JSON Schema or XML: for JSON Schema we only found this static repository [sample-json-schemas] [sample-json-schemas] by Francis Galiegue, one of the JSON Schema authors. Googling for "XML schema repository" turned up very little: only [xml.org] [xml-org], but this seemed to be article-oriented rather than machine-readable.
 
+By contrast, the Apache Avro community seemed ahead of the pack. We found two projects to develop machine-readable schema repositories for Avro:
 
+* https://issues.apache.org/jira/browse/AVRO-1124
 * https://github.com/linkedin/camus/tree/master/camus-schema-registry
 
 [snowplow-wiki]: https://github.com/snowplow/snowplow/wiki
@@ -69,3 +71,6 @@ We found very little in the way of schema systems for JSON Schema or XML: for JS
 
 [rubygems]: http://rubygems.org/
 [maven-central]: http://search.maven.org/
+
+[sample-json-schemas]: https://github.com/fge/sample-json-schemas
+[xml-org]: http://www.xml.org/
