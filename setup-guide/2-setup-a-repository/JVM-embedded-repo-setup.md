@@ -21,7 +21,7 @@ Setting up a JVM-embedded repository is simple:
 
 You need to create a file structure for your JSON Schemas. Please check out the template we provide here:
 
-[https://github.com/snowplow/iglu/tree/master/2-servers/jvm-embedded-repo/template] [jvm-embedded-repo-template]
+[https://github.com/snowplow/iglu/tree/master/2-repositories/jvm-embedded-repo/template] [jvm-embedded-repo-template]
 
 Make the following changes:
 
@@ -55,4 +55,4 @@ For details on how to do this, check out the page on [[Iglu client configuration
 Back to [Iglu setup](Setting-up-Iglu).
 
 [scala-client-embedded]: https://github.com/snowplow/iglu-scala-client/tree/0.1.0/src/main/resources/iglu-client-embedded
-[jvm-embedded-repo-template]: https://github.com/snowplow/iglu/tree/master/2-servers/jvm-embedded-repo/template
+[jvm-embedded-repo-template]: https://github.com/snowplow/iglu/tree/master/2-repositoties/jvm-embedded-repo/template
