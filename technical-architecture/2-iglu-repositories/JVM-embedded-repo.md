@@ -1,6 +1,6 @@
 <a name="top" />
 
-[**HOME**](Home) > [**IGLU TECHNICAL DOCUMENTATION**](Iglu-technical-documentation) > [**REPOSITORIES**](Repositories) > JVM-embedded repo
+[**HOME**](Home) > [**IGLU TECHNICAL DOCUMENTATION**](Iglu-technical-documentation) > [**IGLU REPOSITORIES**](Iglu-repositories) > JVM-embedded repo
 
 A JVM-embedded repo is an Iglu repository **embedded** inside a Java or Scala application, typically alongside the [[Iglu Scala client]].
 
