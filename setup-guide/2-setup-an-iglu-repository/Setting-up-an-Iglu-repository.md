@@ -2,8 +2,6 @@
 
 [**HOME**](Home) > [**IGLU SETUP GUIDE**](Setting-up-Iglu) > Setting up an Iglu repository
 
-An Iglu repository acts as a store of data schemas (currently JSON Schemas only). Hosting JSON Schemas in an Iglu repository allows you to use those schemas in Iglu-capable systems such as [Snowplow] [snowplow-wiki].
-
 So far we support two types of Iglu repository:
 
 1. **Remote repositories** - essentially websites containing schemas which an Iglu client can query over HTTP
@@ -14,12 +12,12 @@ So far we support two types of Iglu repository:
 <a name="choose" />
 ## 1. Choose a repository technology
 
-We currently have two Iglu "repo" technologies available for deploying your Iglu repository:
+We currently have two Iglu "repo" technologies available for deploying your Iglu repository - follow the links to find out more:
 
-| **Repository**                                 | **Category** | **Description**                                            | **Status**       |
-|:-----------------------------------------------|:-------------|:-----------------------------------------------------------|:-----------------|
-| [Static repo server](Static-repo-server-setup) | Remote       | An Iglu repository server structured as a static website   | Production-ready |
-| [JVM-embedded repo](JVM-embedded-repo-setup)   | Embedded     | An Iglu repository embedded in a Java or Scala application | Production-ready |
+| **Repository**                           | **Category** | **Description**                                            | **Status**       |
+|:-----------------------------------------|:-------------|:-----------------------------------------------------------|:-----------------|
+| [Static repo server](Static-repo-server) | Remote       | An Iglu repository server structured as a static website   | Production-ready |
+| [JVM-embedded repo](JVM-embedded-repo)   | Embedded     | An Iglu repository embedded in a Java or Scala application | Production-ready |
 
 <a name="setup" />
 ## 2. Setup your repository technology

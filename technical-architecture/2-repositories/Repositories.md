@@ -1,0 +1,27 @@
+<a name="top" />
+
+[**HOME**](Home) > [**IGLU TECHNICAL DOCUMENTATION**](Iglu-technical-documentation) > Repositories
+
+An Iglu repository acts as a store of data schemas (currently JSON Schemas only). Hosting JSON Schemas in an Iglu repository allows you to use those schemas in Iglu-capable systems such as [Snowplow] [snowplow-wiki].
+
+<a name="types" />
+## Repository types
+
+So far we support two types of Iglu repository:
+
+1. **Remote repositories** - essentially websites containing schemas which an Iglu client can query over HTTP
+2. **Embedded repositories** - which are embedded in a piece of software (typically alongside an Iglu client)
+
+In this diagram we show how an Iglu client resolving a schema from multiple Iglu repositories:
+
+<< ADD DIAGRAM WITH REPOSITORIES HIGHLIGHTED >>
+
+<a name="available" />
+## Available repositories
+
+We currently have two Iglu "repo" technologies available for deploying your Iglu repository - follow the links to find out more:
+
+| **Repository**                           | **Category** | **Description**                                            | **Status**       |
+|:-----------------------------------------|:-------------|:-----------------------------------------------------------|:-----------------|
+| [Static repo server](Static-repo-server) | Remote       | An Iglu repository server structured as a static website   | Production-ready |
+| [JVM-embedded repo](JVM-embedded-repo)   | Embedded     | An Iglu repository embedded in a Java or Scala application | Production-ready |
