@@ -11,7 +11,9 @@ Think of Iglu Central as like [RubyGems.org] [rubygems-org] or [Maven Central] [
 <a name="available" />
 ## Technical architecture
 
-Under the covers, Iglu Central is built and run as a [static Iglu repository](Static-repo), hosted on Amazon S3. The [deployment process](Iglu-Central-setup) for Iglu Central is documented on this wiki in case a user wants to setup a public mirror or private instance of Iglu Central.
+Under the covers, Iglu Central is built and run as a [static Iglu repository](Static-repo), hosted on Amazon S3.
+
+The [deployment process](Iglu-Central-setup) for Iglu Central is documented on this wiki in case a user wants to setup a public mirror or private instance of Iglu Central.
 
 Iglu Central is available for view at [http://iglucentral.com] [iglucentral-website]. Although Iglu Central is primarily designed to be consumed by [[Iglu clients]], the root index page for Iglu Central has a link of all schemas currently hosted on Iglu Central.
 
