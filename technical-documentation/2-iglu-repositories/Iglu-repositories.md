@@ -17,7 +17,7 @@ In this diagram we show how an Iglu client resolving a schema from multiple Iglu
 << ADD DIAGRAM WITH REPOSITORIES HIGHLIGHTED >>
 
 <a name="available" />
-## Available repositories
+## Available Iglu repositories
 
 We currently have two Iglu "repo" technologies available for deploying your Iglu repository - follow the links to find out more:
 

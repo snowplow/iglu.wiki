@@ -7,11 +7,11 @@ Iglu clients are used for interacting with Iglu server repos and for resolving s
 <a name="choose" />
 ## 1. Choose an Iglu client
 
-There is currently only one Iglu client library available for setup:
+There is currently only one Iglu client library available for setup - follow the link for details:
 
-| **Repo server**                         | **Description**                                          | **Status**       |
-|:----------------------------------------|:---------------------------------------------------------|:-----------------|
-| [Scala Iglu client](Scala-client-setup) | An Iglu client and resolver for Scala (2.10)             | Production-ready |
+| **Repo server**  | **Description**                                          | **Status**       |
+|:-----------------|:---------------------------------------------------------|:-----------------|
+| [[Scala client]] | An Iglu client and resolver for Scala (2.10)             | Production-ready |
 
 <a name="setup" />
 ## 2. Setup your Iglu client
