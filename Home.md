@@ -12,7 +12,7 @@ A schema repository (sometimes called a registry) is like npm or Maven or git bu
 
 ## Questions or need help?
 
-Check out our [[Talk to us]] page for different ways of getting in touch.
+Check out our **[[Talk to us]]** page for different ways of getting in touch.
 
 [json-schema]: http://json-schema.org/
 [snowplow-website]: http://snowplowanalytics.com
