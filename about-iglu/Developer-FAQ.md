@@ -22,6 +22,12 @@ There is no reason why Iglu cannot be extended to support self-describing [XML S
 
 As a first step, make sure that you are comfortable creating "plain" JSON Schemas - check out [this great guide] [json-schema-pdf] for details.
 
+Then, read the wiki pages describing:
+
+* [[Self-describing-JSONs]]
+* [[Self-describing-JSON-Schemas]]
+* [[SchemaVer]]
+
 <a name="private-schemas"/>
 ## How do I host a schema privately?
 
