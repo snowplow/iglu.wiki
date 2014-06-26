@@ -21,4 +21,6 @@ This client library should be straightforward to use if you are comfortable with
 
 Assuming you have completed the [[Scala client setup]] for your Scala project, you are now ready to initialize the Scala client.
 
+Rest of guide to come.
+
 Back to [[Iglu clients]].
