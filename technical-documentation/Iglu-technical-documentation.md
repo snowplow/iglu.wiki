@@ -6,12 +6,11 @@ Iglu is a machine-readable, open-source schema repository for **[JSON Schema] [j
 
 ## Iglu technology 101
 
-Iglu consists of two key components:
+Iglu consists of three key technical aspects:
 
-1. Clients that can resolve schemas from one or more Iglu repositories
-2. Servers that can host an Iglu repository over HTTP
-
-We also operate [[Iglu Central]], which is like RubyGems.org or Maven Central but for storing publically-available JSON Schemas.
+0. [A common architecture](Common-architecture) that informs all aspects of Iglu
+1. [[Iglu clients]] that can resolve schemas from one or more Iglu repositories
+2. [[Iglu repositories]] that can host a set of JSON Schemas
 
 << TECHNICAL ARCHITECTURE >>
 

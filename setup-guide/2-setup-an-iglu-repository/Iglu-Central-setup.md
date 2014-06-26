@@ -14,7 +14,7 @@ This guide is divided into two sections:
 
 ## Deploy Iglu Central
 
-Iglu Central is built on top of the Iglu static repo server, so the first step is to [setup a static repo server](Static-repo-server-setup). You can give your copy of Iglu Central a name like:
+Iglu Central is built on top of the Iglu static repo server, so the first step is to [setup a static repo](Static-repo-setup). You can give your copy of Iglu Central a name like:
 
 ```
 http://iglucentral.acme.com

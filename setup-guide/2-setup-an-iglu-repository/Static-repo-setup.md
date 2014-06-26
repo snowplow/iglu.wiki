@@ -1,6 +1,6 @@
 <a name="top" />
 
-[**HOME**](Home) > [**IGLU SETUP GUIDE**](Setting-up-Iglu) > [**SETTING UP A REPOSITORY**](Setting-up-a-repository) > Static repo server setup
+[**HOME**](Home) > [**IGLU SETUP GUIDE**](Setting-up-Iglu) > [**SETTING UP A REPOSITORY**](Setting-up-a-repository) > Static repo setup
 
 A static repo is simply an Iglu repository server structured as a static website.
 

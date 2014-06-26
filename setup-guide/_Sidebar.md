@@ -1,4 +1,4 @@
-[**HOME**](Home) > **IGLU SETUP GUIDE**
+[**HOME**](Home) > [**IGLU SETUP GUIDE**](Setting-up-Iglu)
 
 [**Setup Iglu**](Setting-up-Iglu)  
 
@@ -6,6 +6,6 @@
   - [1.1 The Scala client](Scala-client-setup)  
   - [1.2 Iglu client configuration](Iglu-client-configuration)  
 - [Step 2: Setup an Iglu repository](Setting-up-an-Iglu-repository)  
-  - [2.1: A static repo server](Static-repo-server-setup)  
+  - [2.1: A static repo](Static-repo-setup)  
   - [2.2: A JVM-embedded repo](JVM-embedded-repo-setup)
   - [2.3: Iglu Central](Iglu-Central-setup)  

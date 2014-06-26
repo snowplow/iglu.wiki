@@ -1,4 +1,4 @@
-[**HOME**](Home) > **PROJECT AND COMMUNITY** 
+[**HOME**](Home) > [**PROJECT AND COMMUNITY**](Iglu-project-and-community)
 
 **Our community**
 - [[Talk to us]]  
