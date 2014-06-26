@@ -18,4 +18,6 @@ This embedded repository is used to bootstrap the Iglu Scala client with JSON Sc
 
 For help setting up a JVM-embedded repository see the [[JVM embedded repo setup]] wiki page.
 
+Back to [[Iglu repositories]].
+
 [scala-client-embedded]: https://github.com/snowplow/iglu-scala-client/tree/0.1.0/src/main/resources/iglu-client-embedded

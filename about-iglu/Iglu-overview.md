@@ -30,7 +30,7 @@ For documentation geared towards business, product and analytics folk, please se
 
 This wiki is the main source of documentation for the Iglu project. Sections include:
 
-* [[About Iglu|Iglu-overview]](this section) - introducing Iglu, why we built it and what it does
+* [About Iglu](Iglu-overview) (this section) - introducing Iglu, why we built it and what it does
 * [[Project and Community|Iglu-project-and-community]] - the open-source project, our community and how to contribute
 * [[Setup Guide|Setting-up-Iglu]] - a step-by-step guide to setting up and running Iglu
 * [[Technical Documentation|Iglu-technical-documentation]] - technical documentation on Iglu
