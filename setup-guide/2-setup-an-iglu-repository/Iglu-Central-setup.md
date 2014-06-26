@@ -2,7 +2,7 @@
 
 [**HOME**](Home) > [**IGLU SETUP GUIDE**](Setting-up-Iglu) > [**SETTING UP A REPOSITORY**](Setting-up-a-repository) > Iglu Central setup
 
-This guide is designed for Iglu users wanting to create a mirror or private clone of [[Iglu Central]]. There are a couple of reasons you may want to do this:
+This guide is designed for Iglu users wanting to create a public mirror or private clone of [[Iglu Central]]. There are a couple of reasons you may want to do this:
 
 1. You may want to access Iglu Central from a software system that cannot access the open internet
 2. You may want a mirror of Iglu Central which has lower latency to your software system
