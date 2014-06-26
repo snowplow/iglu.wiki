@@ -8,6 +8,9 @@ This page refers to version 0.1.0 of the Iglu Scala client.
 
 - 1. [Overview](#overview)  
 - 2. [Initialization](#init)  
+  - 2.1 [Importing the library](#importing)
+  - 2.2 [Direct initialization](#direct-init)
+  - 2.3 [JSON-based initialization](#json-init)
 
 <a name="overview" />
 ## 1. Overview
@@ -24,3 +27,31 @@ Assuming you have completed the [[Scala client setup]] for your Scala project, y
 Rest of guide to come.
 
 Back to [[Iglu clients]].
+
+<a name="importing" />
+### 2.1 Importing the library
+
+For now, all interactions are handled through the Scala client's `Resolver` case class.
+
+Import the Scala client's `Resolver` into your Scala code like so:
+
+```scala
+
+```
+
+That's it - you are now ready to initialize a `Resolver` instance. There are two ways of doing so:
+
+1. Directly initialize a `Resolver` instance
+2. Use the `parse` method in the `Resolver` singleton to initialize a `Resolver` instance from a JSON configuration
+
+<a name="direct-init" />
+### 2.2 Direct initialization
+
+Section to come.
+
+<a name="direct-init" />
+### 2.3 JSON-based initialization
+
+Section to come.
+
+[Back to top](#top)
