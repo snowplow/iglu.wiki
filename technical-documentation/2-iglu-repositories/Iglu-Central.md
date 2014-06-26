@@ -20,7 +20,7 @@ Iglu Central is available for view at [http://iglucentral.com] [iglucentral-webs
 
 The schemas for Iglu Central are stored in GitHub, in [snowplow/iglu-central] [iglucentral-github].
 
-If you would like to contribute new schemas for Iglu (perhaps for use with Snowplow), then please check out [[Contributing-to-Iglu-Central]].
+If you would like to contribute new schemas for Iglu (perhaps for use with Snowplow), then please check out [[Contributing to Iglu Central]].
 
 Back to [[Iglu repositories]].
 
