@@ -15,7 +15,7 @@ Under the covers, Iglu Central is built and run as a [static Iglu repository](St
 
 The [deployment process](Iglu-Central-setup) for Iglu Central is documented on this wiki in case a user wants to setup a public mirror or private instance of Iglu Central.
 
-Iglu Central is available for view at [http://iglucentral.com] [iglucentral-website]. Although Iglu Central is primarily designed to be consumed by [[Iglu clients]], the root index page for Iglu Central has a link of all schemas currently hosted on Iglu Central.
+Iglu Central is available for view at [http://iglucentral.com] [iglucentral-website]. Although Iglu Central is primarily designed to be consumed by [[Iglu clients]], the root index page for Iglu Central links to all schemas currently hosted on Iglu Central.
 
 <a name="schemas" />
 ## Existing and new schemas
