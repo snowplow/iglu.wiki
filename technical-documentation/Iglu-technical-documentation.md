@@ -12,7 +12,7 @@ Iglu consists of three key technical aspects:
 1. [[Iglu clients]] that can resolve schemas from one or more Iglu repositories
 2. [[Iglu repositories]] that can host a set of JSON Schemas
 
-<< TECHNICAL ARCHITECTURE >>
+![iglu-technical-architecture] [iglu-technical-architecture]
 
 ## Limitations
 
@@ -27,3 +27,5 @@ To come.
 
 [json-schema]: http://json-schema.org/
 [snowplow-website]: http://snowplowanalytics.com/
+
+[iglu-technical-architecture]: images/technical-architecture.png
