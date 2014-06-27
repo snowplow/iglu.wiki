@@ -28,4 +28,4 @@ To come.
 [json-schema]: http://json-schema.org/
 [snowplow-website]: http://snowplowanalytics.com/
 
-[iglu-technical-architecture]: images/technical-architecture.png
+[iglu-technical-architecture]: technical-documentation/images/technical-architecture.png
