@@ -26,6 +26,13 @@ We currently have two Iglu "repo" technologies available for deploying your Iglu
 | [Static repo](Static-repo)               | Remote       | An Iglu repository server structured as a static website   | Production-ready |
 | [JVM-embedded repo](JVM-embedded-repo)   | Embedded     | An Iglu repository embedded in a Java or Scala application | Production-ready |
 
+<a name="iglu-central" />
+## Iglu Central
+
+Iglu Central ([http://iglucentral.com] [iglucentral-website]) is a public repository of JSON Schemas hosted by [Snowplow Analytics Ltd] [snowplow-website]. For more information on its technical architcture, see [[Iglu Central]].
+
 Back to [[Iglu technical documentation]].
 
-[iglu-repos-img]: technical-architecture/images/iglu-repos.png
+[iglu-repos-img]: technical-documentation/images/iglu-repos.png
+[iglucentral-website]: http://iglucentral.com/
+[snowplow-website]: http://snowplowanalytics.com/
