@@ -29,7 +29,7 @@ We currently have two Iglu "repo" technologies available for deploying your Iglu
 <a name="iglu-central" />
 ## Iglu Central
 
-Iglu Central ([http://iglucentral.com] [iglucentral-website]) is a public repository of JSON Schemas hosted by [Snowplow Analytics Ltd] [snowplow-website]. For more information on its technical architcture, see [[Iglu Central]].
+Iglu Central ([http://iglucentral.com] [iglucentral-website]) is a public repository of JSON Schemas hosted by [Snowplow Analytics] [snowplow-website]. For more information on its technical architcture, see [[Iglu Central]].
 
 Back to [[Iglu technical documentation]].
 
