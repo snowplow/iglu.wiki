@@ -3,7 +3,6 @@
 **Introduction**  
 - [[Iglu overview]]  
 - [[Origins of Iglu]]  
-- [[Technical architecture]]  
 - [[Developer FAQ]]  
 - [Roadmap](Product-roadmap)  
 
