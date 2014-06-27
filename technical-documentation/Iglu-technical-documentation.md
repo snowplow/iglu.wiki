@@ -23,7 +23,7 @@ Technical limitations at this time:
 
 ## Case study: how Snowplow uses Iglu
 
-To come.
+Check out the [[Snowplow Iglu case study]].
 
 [json-schema]: http://json-schema.org/
 [snowplow-website]: http://snowplowanalytics.com/

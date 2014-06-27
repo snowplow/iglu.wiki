@@ -62,8 +62,23 @@ We found very little in the way of schema systems for JSON Schema or XML: for JS
 
 By contrast, the Apache Avro community seemed ahead of the pack. We found two projects to develop machine-readable schema repositories for Avro:
 
-* https://issues.apache.org/jira/browse/AVRO-1124
-* https://github.com/linkedin/camus/tree/master/camus-schema-registry
+* A community-wide effort to build a [RESTful schema repository for Avro] [avro-1124]
+* An [Avro schema registry from LinkedIn] [camus-schema-registry] to support their Kafka->HDFS pipeline (which is called Camus)
+
+The main differences we could ascertain between our requirements and the Avro efforts were as follows:
+
+1. Obviously the Avro focus versus our JSON Schema requirements
+2. The Avro efforts seemed to assume that each user would install one, private schema repository. We envisage a de-centralized set of private schema repositories plus a central public repository - so fundamentally resolving schemas from N repositories, not 1
+3. The Avro community does not seem to have a semantic versioning approach to schemas like [[SchemaVer]]. This would make reasoning about schema-data compatibility difficult and 
+
+Given these differences, we decided to take the learnings from the Avro community and start work on our own repository technology designed to meet our specific requirements: Iglu.
+
+## Read more
+
+If you've made it this far, why not check out:
+
+* [[Iglu technical documentation]]
+* [[Snowplow Iglu case study]]
 
 [snowplow-wiki]: https://github.com/snowplow/snowplow/wiki
 [json-schema]: http://json-schema.org/
@@ -74,3 +89,6 @@ By contrast, the Apache Avro community seemed ahead of the pack. We found two pr
 
 [sample-json-schemas]: https://github.com/fge/sample-json-schemas
 [xml-org]: http://www.xml.org/
+
+[avro-1124]: https://issues.apache.org/jira/browse/AVRO-1124
+[camus-schema-registry]: https://github.com/linkedin/camus/tree/master/camus-schema-registry
