@@ -1,6 +1,6 @@
 <a name="top" />
 
-[**HOME**](Home) > Iglu-technical-documentation
+[**HOME**](Home) > Iglu technical documentation
 
 Iglu is a machine-readable, open-source schema repository for [JSON Schema] [json-schema] from the team at [Snowplow Analytics] [snowplow-website]. A schema repository (sometimes called a schema registry) is like npm or Maven or git but holds data schemas instead of software or code.
 
