@@ -36,4 +36,4 @@ Back to [[Iglu repositories]].
 [rubygems-org]: http://rubygems.org/
 [maven-central]: http://central.maven.org
 
-[iglu-central-img]: images/iglu-central.png
+[iglu-central-img]: technical-documentation/images/iglu-central.png
