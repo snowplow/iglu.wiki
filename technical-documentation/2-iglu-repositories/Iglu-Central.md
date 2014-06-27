@@ -13,7 +13,7 @@ Think of Iglu Central as like [RubyGems.org] [rubygems-org] or [Maven Central] [
 
 Under the covers, Iglu Central is built and run as a [static Iglu repository](Static-repo), hosted on Amazon S3.
 
-[[/technical-architecture/images/iglu-central.png|Iglu Central]]
+[[/technical-architecture/images/iglu-central.png|alt=Iglu Central|align=center]]
 
 ![iglu-central-img] [iglu-central-img]
 
