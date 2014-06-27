@@ -21,7 +21,7 @@ We host static Iglu repositories using Amazon S3, but you can choose any existin
 
 You need to create a file structure for your JSON Schemas. Please check out the template we provide here:
 
-[https://github.com/snowplow/iglu/tree/master/2-repositories/static-repo-server/template] [static-repo-template]
+[https://github.com/snowplow/iglu/tree/master/2-repositories/static-repo/template] [static-repo-template]
 
 Make the following changes:
 
@@ -50,5 +50,5 @@ For details on how to do this, check out the page on [[Iglu client configuration
 
 Back to [Iglu setup](Setting-up-Iglu).
 
-[static-repo-template]: https://github.com/snowplow/iglu/tree/master/2-repositories/static-repo-server/template
+[static-repo-template]: https://github.com/snowplow/iglu/tree/master/2-repositories/static-repo/template
 [aws-hosting-guide]: http://docs.aws.amazon.com/gettingstarted/latest/swh/website-hosting-intro.html
