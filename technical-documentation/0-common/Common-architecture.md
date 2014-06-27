@@ -12,6 +12,6 @@ Please review the following design documents:
 * [[Self-describing JSONs]] - a standardized JSON format which co-locates a reference to the instance's JSON Schema alongside the instance's data
 * [[Self-describing JSON Schema]] - simple extensions to JSON Schema which **semantically identify** and version a given JSON Schema
 * [[SchemaVer]] - how we semantically version schemas
-* [[Repository resolution]] - our public algorithm for how we determine in which order we check Iglu repositories for a given schema
+* [[Schema resolution]] - our public algorithm for how we determine in which order we check Iglu repositories for a given schema
 
 Back to [[Iglu technical documentation]].

@@ -6,7 +6,7 @@
   - [0.1 Self-describing JSONs](Self-describing-JSON-Schemas)
   - [0.2 Self-describing JSON Schemas](Self-describing-JSONs)
   - [0.3 SchemaVer](SchemaVer)
-  - [0.4 Repository resolution](Repository-resolution)
+  - [0.4 Schema resolution](Schema-resolution)
 - [1. Iglu clients](Iglu-clients)
   - [1.1 Scala client](Scala-client)
 - [2. Iglu repositories](Iglu-repositories)
