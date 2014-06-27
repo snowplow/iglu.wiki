@@ -12,9 +12,9 @@ So far we support two types of Iglu repository:
 1. **Remote repositories** - essentially websites containing schemas which an Iglu client can query over HTTP
 2. **Embedded repositories** - which are embedded in a piece of software (typically alongside an Iglu client)
 
-In this diagram we show how an Iglu client resolving a schema from multiple Iglu repositories:
+In this diagram we show an Iglu client resolving a schema from Iglu Central, one embedded repository and a further two remote HTTP repositories:
 
-<< ADD DIAGRAM WITH REPOSITORIES HIGHLIGHTED >>
+![iglu-repos-img] [iglu-repos-img]
 
 <a name="available" />
 ## Available Iglu repositories
@@ -27,3 +27,5 @@ We currently have two Iglu "repo" technologies available for deploying your Iglu
 | [JVM-embedded repo](JVM-embedded-repo)   | Embedded     | An Iglu repository embedded in a Java or Scala application | Production-ready |
 
 Back to [[Iglu technical documentation]].
+
+[iglu-repos-img]: technical-architecture/images/iglu-repos.png
