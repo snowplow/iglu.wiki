@@ -18,7 +18,7 @@ Iglu consists of three key technical aspects:
 
 Technical limitations at this time:
 
-* Iglu only supports [self-describing JSON Schemas](Self-describing-JSONs)
+* Iglu only supports [[Self-describing JSON Schemas]]
 * Client libraries/resolvers are only available for Scala (although it may be possible to use this in Java code)
 
 ## Case study: how Snowplow uses Iglu
