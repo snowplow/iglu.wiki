@@ -4,6 +4,13 @@
 
 A JVM-embedded repo is an Iglu repository **embedded** inside a Java or Scala application, typically alongside the [[Iglu Scala client]].
 
+<a name="architecture" />
+## Technical architecture
+
+A JVM-embedded repo is simply a set of schemas stored in an Iglu-compatible path inside the `resources` folder of a Java or Scala application.
+
+As an embedded repo, there is a no mechanism for updating the schemas stored in the repository following the release of the host application.
+
 <a name="example" />
 ## Example
 
