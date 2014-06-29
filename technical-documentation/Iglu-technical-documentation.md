@@ -20,6 +20,8 @@ Technical limitations at this time:
 
 * Iglu only supports [[self-describing JSON Schemas]]
 * Client libraries/resolvers are only available for Scala (although it may be possible to use this in Java code)
+* Iglu only supports clients reading schemas from repositories at this time; this is no functionality for clients to publish new schemas to repositories (instead new schemas must be manually added)
+* No way of making a truly private (versus privacy through obscurity) remote repository
 
 ## Case study: how Snowplow uses Iglu
 

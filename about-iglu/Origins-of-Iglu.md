@@ -13,7 +13,34 @@ We made the design decision that whenever a developer or analyst wanted to send 
 Here is an example JSON Schema for a `video_played` event:
 
 ```json
-TO COME
+{
+	"$schema": "http://iglucentral.com/schemas/com.snowplowanalytics.self-desc/schema/jsonschema/1-0-0#",
+	"description": "Schema for a video_played event",
+	"self": {
+		"vendor": "com.channel2.vod",
+		"name": "video_played",
+		"format": "jsonschema",
+		"version": "1-0-0"
+	},
+	"type": "object",
+	"properties": {
+		"length": {
+			"type": "number"
+		},
+		"id": {
+			"type": "string"
+		},
+		"tags": {
+			"type": "array",
+			"items": {
+				"type": "string"
+			}
+		},
+	},
+	"required": ["length", "id"],
+	"additionalProperties": false
+}
+
 ```
 
 (Note that this is actually a [self-describing JSON Schema](Self-describing-JSONs-and-JSON-Schemas).)
