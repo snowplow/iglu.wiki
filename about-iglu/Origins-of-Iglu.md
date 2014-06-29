@@ -40,7 +40,6 @@ Here is an example JSON Schema for a `video_played` event:
 	"required": ["length", "id"],
 	"additionalProperties": false
 }
-
 ```
 
 (Note that this is actually a [self-describing JSON Schema](Self-describing-JSONs-and-JSON-Schemas).)
