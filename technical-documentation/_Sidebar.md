@@ -3,8 +3,8 @@
 [**Iglu technical documentation**](Iglu-technical-documentation)  
 
 - [0: Common architecture](Common-architecture)
-  - [0.1 Self-describing JSONs](Self-describing-JSON-Schemas)
-  - [0.2 Self-describing JSON Schemas](Self-describing-JSONs)
+  - [0.1 Self-describing JSON Schemas](Self-describing-JSON-Schemas)
+  - [0.2 Self-describing JSONs](Self-describing-JSONs)
   - [0.3 SchemaVer](SchemaVer)
   - [0.4 Schema resolution](Schema-resolution)
 - [1. Iglu clients](Iglu-clients)
