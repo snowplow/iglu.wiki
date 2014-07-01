@@ -9,8 +9,8 @@ Iglu is built on a set of technical design decisions which are documented in thi
 
 Please review the following design documents:
 
+* [[Self-describing JSON Schemas]] - simple extensions to JSON Schema which **semantically identify** and version a given JSON Schema
 * [[Self-describing JSONs]] - a standardized JSON format which co-locates a reference to the instance's JSON Schema alongside the instance's data
-* [[Self-describing JSON Schema]] - simple extensions to JSON Schema which **semantically identify** and version a given JSON Schema
 * [[SchemaVer]] - how we semantically version schemas
 * [[Schema resolution]] - our public algorithm for how we determine in which order we check Iglu repositories for a given schema
 
