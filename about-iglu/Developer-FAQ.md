@@ -5,7 +5,7 @@
 ## Frequently Asked Questions
 
 1. [Is Iglu only for self-describing JSONs?](#scope)
-2. [How do I write a self-describing JSONs?](#authoring)
+2. [How do I write a self-describing JSON?](#authoring)
 3. [How do I host a schema privately?](#private-schemas)
 4. [What's next on the roadmap?](#roadmap)
 5. [Any other question?](#other)
@@ -18,7 +18,7 @@ Currently Iglu is focused on supporting [self-describing JSONs](Self-describing-
 There is no reason why Iglu cannot be extended to support self-describing [XML Schema] [xml-schema] or [Avro schemas] [avro]. We are actively exploring Avro Schema support.
 
 <a name="authoring"/>
-## How do I write a self-describing JSONs?
+## How do I write a self-describing JSON?
 
 As a first step, make sure that you are comfortable creating "plain" JSON Schemas - check out [this great guide] [json-schema-pdf] for details.
 
@@ -56,4 +56,4 @@ Get in touch with us and ask it! Check out our [[Talk to us]] page for different
 
 [iglu-central-issue-7]: https://github.com/snowplow/iglu-central/issues/7
 [iglu-issue-9]: https://github.com/snowplow/iglu/issues/9
-[json-schema-pdf]: 
+[json-schema-pdf]: http://spacetelescope.github.io/understanding-json-schema/UnderstandingJSONSchema.pdf
