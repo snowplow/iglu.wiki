@@ -4,9 +4,9 @@
 
 There are a few easy steps to the setup of a scala server:
 
-1. [Editing the application.conf file](#1. Editing the application.conf file)
-2. [Creating the super api key](#2. Creating the super api key)
-3. [Using the api key generation service](#3. Using the api key generation service)
+1. [Editing the application.conf file](#1.-Editing-the-application.conf-file)
+2. [Creating the super api key](#2.-Creating-the-super-api-key)
+3. [Using the api key generation service](#3.-Using-the-api-key-generation service)
 
 <a name="conf" />
 ## 1. Editing the application.conf file
