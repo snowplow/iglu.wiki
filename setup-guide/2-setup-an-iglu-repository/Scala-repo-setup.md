@@ -46,8 +46,8 @@ request like this one:
 /apikeygen?owner=a.owner
 ```
 
-where `a.owner` is the vendor prefix for which you want to generate api keys.
-You will receive the pair of api keys in the response.
+where `a.owner` is the vendor prefix for which you want to generate the api
+keys. You will receive the pair of api keys in the response.
 
 It works in a similar way if you want to revoke every api keys of a specific
 owner, but instead of a POST request, send a DELETE request:
