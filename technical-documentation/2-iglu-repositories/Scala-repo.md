@@ -1,10 +1,9 @@
 <a name="top" />
 
-[**HOME**](Home) > [**IGLU TECHNICAL DOCUMENTATION**](Iglu-technical-documentation)
-> [**IGLU REPOSITORIES**](Iglu-repositories) > Scala repo
+[**HOME**](Home) > [**IGLU TECHNICAL DOCUMENTATION**](Iglu-technical-documentation) > [**IGLU REPOSITORIES**](Iglu-repositories) > Scala repo
 
-The scala repository is a standalone server which you can run on your own
-machines to share JSON schemas privately.
+The scala repository is a standalone server which you can use to share JSON
+schemas privately.
 
 <a name="architecture" />
 ## Technical architecture
@@ -14,7 +13,7 @@ interact with schemas.
 
 The two main services are:
 
-# The schema service
+### The schema service
 
 The schema service is the main entry point to the scala server and lets you
 work with single schemas through HTTP requests.
@@ -33,7 +32,7 @@ so:
 /vendor/name/format/version
 ```
 
-# The catalog service
+### The catalog service
 
 If you want to retrieve multiple schemas in one HTTP requests you can do so
 thanks to the catalog service.
@@ -58,14 +57,14 @@ finally, if you want to retrieve every schema belonging to a vendor:
 
 To use those services, there are to main constraints:
 
-# Schema validation
+### Schema validation
 
 Every JSON schema which goes in the repository needs to be
 [[Self-describing JSON Schemas]], which means it has to contain a `self`
 property containing itself the necessary `vendor`, `name`, `format` and
 `version` properties.
 
-# Api authentication
+### Api authentication
 
 In order to gain access to the RESTful api, you need an api key which you will
 have to provide with each HTTP request you make through an `api-key` HTTP
