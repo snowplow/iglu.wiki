@@ -4,7 +4,7 @@
 
 There are a few easy steps to the setup of a scala server:
 
-1. [Editing the application.conf file](/setup-guide/2-setup-an-iglu-repository/Scala-repo-setup/#conf)
+1. [Editing the application.conf file](#1. Editing the application.conf file)
 2. Creating a super api key
 3. Using the api key generation service
 
