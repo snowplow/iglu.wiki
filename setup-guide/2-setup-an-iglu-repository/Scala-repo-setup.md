@@ -28,7 +28,7 @@ distributing the api keys to the repository's clients. To do so, you will need
 a super api key which will be able to generate the other ones. You will have to
 insert this api key manually in the `apikeys` table:
 
-{% highlight sql %}
+```sql
 insert into apikeys (uid, vendor, permission, created)
 values ('an-uuid', 'a.vendor', 'super', current_timestamp);
-{% endhiglight %}
+```
