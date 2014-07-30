@@ -6,7 +6,7 @@ There are a few easy steps to the setup of a scala server:
 
 1. [Editing the application.conf file](#1.-Editing-the-application.conf-file)
 2. [Creating the super api key](#2.-Creating-the-super-api-key)
-3. [Using the api key generation service](#3.-Using-the-api-key-generation service)
+3. [Using the api key generation service](#3.-Using-the-api-key-generation-service)
 
 <a name="conf" />
 ## 1. Editing the application.conf file
@@ -19,7 +19,7 @@ and `password` fields to match your own postgre instance.
 
 ## 2. Creating the super api key
 
-Once your application.conf file has been correctly modified you can launch the
+Once your `application.conf` file has been correctly modified you can launch the
 server and the necessary tables (`apikeys` and `schemas`) will be created
 automatically.
 
@@ -36,7 +36,8 @@ values ('an-uuid', 'a.vendor', 'super', current_timestamp);
 ## 3. Using the api key generation service
 
 As soon as you super api key is created you will be able to use the api key
-generation service to generate api keys for others.
+generation service to generate api keys for others by specifying your super
+api key in a `api-key` HTTP header every time you make a request to it.
 
 Creating a read and write pair of api keys is as simple as sending a POST
 request like this one:
@@ -46,6 +47,7 @@ request like this one:
 ```
 
 where `a.owner` is the vendor prefix for which you want to generate api keys.
+You will receive the pair of api keys in the response.
 
 It works in a similar way if you want to revoke every api keys of a specific
 owner, but instead of a POST request, send a DELETE request:
