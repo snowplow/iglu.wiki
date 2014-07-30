@@ -6,7 +6,7 @@ There are a few easy steps to the setup of a scala server:
 
 1. [Editing the application.conf file](#1. Editing the application.conf file)
 2. [Creating the super api key](#2. Creating the super api key)
-3. Using the api key generation service
+3. [Using the api key generation service](#3. Using the api key generation service)
 
 <a name="conf" />
 ## 1. Editing the application.conf file
@@ -32,3 +32,32 @@ insert this api key manually in the `apikeys` table:
 insert into apikeys (uid, vendor, permission, created)
 values ('an-uuid', 'a.vendor', 'super', current_timestamp);
 ```
+
+## 3. Using the api key generation service
+
+As soon as you super api key is created you will be able to use the api key
+generation service to generate api keys for others.
+
+Creating a read and write pair of api keys is as simple as sending a POST
+request like this one:
+
+```
+/apikeygen?owner=a.owner
+```
+
+where `a.owner` is the vendor prefix for which you want to generate api keys.
+
+It works in a similar way if you want to revoke every api keys of a specific
+owner, but instead of a POST request, send a DELETE request:
+
+```
+/apikeygen?owner=a.owner
+```
+
+If you want to revoke a specific api key, send a DELETE request to:
+
+```
+/apikeygen?key=some-uuid
+```
+
+Back to [Iglu setup](Setting-up-Iglu).
