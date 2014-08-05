@@ -32,6 +32,13 @@ so:
 /vendor/name/format/version
 ```
 
+If you do not need the schema itself and want to retrieve only metadata, you
+can do so with the `filter` query parameter:
+
+```
+/vendor/name/format/version?filter=metadata
+```
+
 ### The catalog service
 
 If you want to retrieve multiple schemas in one HTTP requests you can do so
@@ -53,6 +60,13 @@ finally, if you want to retrieve every schema belonging to a vendor:
 
 ```
 /vendor
+```
+
+Similarly to the schema service, you can use the `filter` query parameter at any
+point of the hierarchy, for example:
+
+```
+/vendor?filter=metadata
 ```
 
 To use those services, there are to main constraints:
