@@ -12,7 +12,7 @@ There are a few easy steps to the setup of a scala server:
 ## 1. Editing the application.conf file
 
 In order to get the server running, you will need a postgre instance, the
-connexion details of which can be filled in in the [application.conf file](https://github.com/snowplow/iglu/blob/feature/postgre/2-repositories/scala-repo-server/src/main/resources/application.conf) <!--to modify once it's been merged-->.
+connexion details of which can be filled in in the [application.conf file](https://github.com/snowplow/iglu/blob/master/2-repositories/scala-repo-server/src/main/resources/application.conf).
 
 In particular, you will need to modify the `host`, `port`, `dbname`, `username`
 and `password` fields to match your own postgre instance.
