@@ -70,7 +70,7 @@ curl \
   HOST/api/auth/keygen \
   -X DELETE \
   -H "api_key: your_super_api_key" \
-  -d "owner=some.owner
+  -d "owner=some.owner"
 ```
 
 You should now be all set up to use the Scala repository server, if you would
