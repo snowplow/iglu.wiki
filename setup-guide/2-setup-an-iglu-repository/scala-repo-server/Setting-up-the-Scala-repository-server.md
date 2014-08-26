@@ -6,7 +6,7 @@ The scala repository server allows you to publish, test and serve schemas via
 an easy-to-use RESTful interface.
 
 For more information on the architecture of the Scala repository server, please
-read [[Scala repository server]].
+read [the technical documentation](Scala-repo).
 
 ## Contents
 
