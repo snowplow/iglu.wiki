@@ -6,3 +6,5 @@ from any Unix-like shell. Simply provide the configuration file as a parameter:
     ./iglu-server-0.1.0 --config application.conf
 
 This will start the HTTP server and you will be able to use the API.
+
+Next: [[Create the super API key]]

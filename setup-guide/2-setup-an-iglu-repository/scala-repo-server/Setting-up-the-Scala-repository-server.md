@@ -1,4 +1,4 @@
-[**HOME**](Home) > [**IGLU SETUP GUIDE**](Setting-up-Iglu) > [**SETTING UP A REPOSITORY **](Setting-up-a-repository) > Scala repository server setup
+[**HOME**](Home) > [**IGLU SETUP GUIDE**](Setting-up-Iglu) > [**SETTING UP A REPOSITORY**](Setting-up-a-repository) > Scala repository server setup
 
 ## Overview of the Scala repository server
 
