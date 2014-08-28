@@ -1,9 +1,9 @@
 [**HOME**](Home) > [**IGLU TECHNICAL DOCUMENTATION**](Iglu-technical-documentation) > [**IGLU REPOSITORIES**](Iglu-repositories) > Schema validation and the validation service
 
-## 3. Schema validation and the validation service
+## 2. Schema validation and the validation service
 
 <a name="valid" />
-### 3.1 Schema validation
+### 2.1 Schema validation
 
 When adding a schema to the repository, the repository will validate that the
 provided schema is self-describing (please read the
@@ -31,7 +31,7 @@ The `report` object will contain the full validation failure message for you to
 analyze.
 
 <a name="service" />
-### 3.2 The validation service
+### 2.2 The validation service
 
 The validation service takes care of:
 

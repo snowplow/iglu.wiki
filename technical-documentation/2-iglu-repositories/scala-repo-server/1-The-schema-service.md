@@ -1,11 +1,11 @@
 [**HOME**](Home) > [**IGLU TECHNICAL DOCUMENTATION**](Iglu-technical-documentation) > [**IGLU REPOSITORIES**](Iglu-repositories) > The schema service
 
-## 2. The schema service
+## 1. The schema service
 
 The schema service lets you interact with schemas with simple HTTP requests.
 
 <a name="post" />
-### 2.1 POST requests
+### 1.1 POST requests
 
 Send a `POST` request to the schema service to publish new schemas to your
 repository.
@@ -89,7 +89,7 @@ If everything works, you should get a JSON response like this one:
 ```
 
 <a name="put" />
-### 2.2 PUT requests
+### 1.2 PUT requests
 
 You can correct a possible mistake you would have made in a schema with a `PUT`
 request to the same endpoint you used for `POST` requests. It also works in the
@@ -115,7 +115,7 @@ validated as a self-describing schema, you can learn more in the
 [schema validation wiki page](2-Schema-validation-and-the-validation-service).
 
 <a name="get" />
-### 2.3 Single GET requests
+### 1.3 Single GET requests
 
 You can retrieve a schema previously added to the repository by making a `GET`
 request:
@@ -202,7 +202,7 @@ You should get back:
 ```
 
 <a name="get" />
-### 2.4 Multiple GET requests
+### 1.4 Multiple GET requests
 
 You can also retrieve multiple schemas in a single `GET` request, there are a
 few ways to do this which will be describe here.
@@ -383,7 +383,7 @@ You can also add the aforementioned `filter=metadata` query parameter if you do
 not need whole schemas to any of the preceeding requests.
 
 <a name="swagger" />
-### 2.5 Swagger support
+### 1.5 Swagger support
 
 We have added [Swagger](https://helloreverb.com/developers/swagger) support to
 our API so you can explore the repository server’s API interactively.

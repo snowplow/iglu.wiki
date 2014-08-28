@@ -1,6 +1,6 @@
 [**HOME**](Home) > [**IGLU TECHNICAL DOCUMENTATION**](Iglu-technical-documentation) > [**IGLU REPOSITORIES**](Iglu-repositories) > API authentication
 
-## 4. API authentication
+## 3. API authentication
 
 In order to use both the [schema service](1-The-schema-service) and the
 [validation service](2-Schema-validation-and-the-validation-service#service) you
