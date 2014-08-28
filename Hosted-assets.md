@@ -16,7 +16,7 @@ No hosted assets currently.
 
 The Scala Repository Server is packaged as a fat jarfile:
 
-    s3://snowplow-hosted-assets/2-collectors/scala-stream-collector/snowplow-stream-collector-0.1.0
+    s3://iglu-hosted-assets/2-repositories/scala-repo-server/scala-repo-server-0.1.0
 
 Right-click on this [Download link] [scala-repo-server-dl] to save it down locally via CloudFront CDN.
 
