@@ -12,7 +12,7 @@ repository.
 
 For example, let’s say you own the com.acme prefix (the details regarding
 owning a vendor prefix will be covered in
-[the API authentication section](3-API-authentication)) and you have a JSON
+[the API authentication section](API-authentication)) and you have a JSON
 schema defined as follows:
 
 ```json
@@ -112,7 +112,7 @@ You can also create a schema through a PUT request if it doesn’t already exist
 
 *Please note:* With both `POST` and `PUT` requests the passed schema will be
 validated as a self-describing schema, you can learn more in the
-[schema validation wiki page](2-Schema-validation-and-the-validation-service).
+[schema validation wiki page](Schema-validation-and-the-validation-service).
 
 <a name="get" />
 ### 1.3 Single GET requests

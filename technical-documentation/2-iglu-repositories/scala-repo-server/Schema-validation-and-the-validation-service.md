@@ -105,5 +105,5 @@ instance is not valid against the schema:
 }
 ```
 
-Like the [schema service](1-The-schema-service), the validation service is also
+Like the [schema service](The-schema-service), the validation service is also
 accessible through Swagger UI.

@@ -2,8 +2,8 @@
 
 ## 3. API authentication
 
-In order to use both the [schema service](1-The-schema-service) and the
-[validation service](2-Schema-validation-and-the-validation-service#service) you
+In order to use both the [schema service](The-schema-service) and the
+[validation service](Schema-validation-and-the-validation-service#service) you
 will need an API key which will have to be passed as a HTTP header named
 `api_key` with each and every one of your request to those services.
 
