@@ -2,7 +2,7 @@
 
 [**Iglu technical documentation**](Iglu-technical-documentation)  
 
-- [0: Common architecture](Common-architecture)
+- [0. Common architecture](Common-architecture)
   - [0.1 Self-describing JSON Schemas](Self-describing-JSON-Schemas)
   - [0.2 Self-describing JSONs](Self-describing-JSONs)
   - [0.3 SchemaVer](SchemaVer)
@@ -13,4 +13,4 @@
   - [2.1 Static repo](Static-repo)
   - [2.2 JVM-embedded repo](JVM-embedded-repo)
   - [2.3 Iglu Central](Iglu-Central)
-  - [2.4 Scala repo](Scala-repo)
+  - [2.4 Scala repository server](Scala-repo)
