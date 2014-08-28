@@ -3,8 +3,8 @@
 ## 1. Dependencies
 
 You will need version 7 (aka 1.7) of the Java Runtime Environment installed.
-Additionally, you will need [Scala](scala-lang.org) and [sbt](www.scala-sbt.org)
-if you want to compile the code from source.
+Additionally, you will need [Scala](http://scala-lang.org/) and
+[sbt](http://www.scala-sbt.org/) if you want to compile the code from source.
 
 ## 2. Installing the executable jarfile
 

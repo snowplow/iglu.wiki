@@ -7,9 +7,9 @@
 
 When adding a schema to the repository, the repository will validate that the
 provided schema is self-describing (please read the
-[[Self-describing-JSON-Schemas]] wiki page if you are not familiar with the
-concept). Concretely, it means that your schema should contain a `self` property
-which itself contains the following properties:
+[Self describing JSON schemas](Self-describing-JSON-Schemas) wiki page if you
+are not familiar with the concept). Concretely, it means that your schema should
+contain a `self` property which itself contains the following properties:
 
 * `vendor`
 * `name`

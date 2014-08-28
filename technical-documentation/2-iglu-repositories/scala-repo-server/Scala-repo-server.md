@@ -25,4 +25,4 @@ interface. It is split into a few services which will be detailed in the
 following sections.
 
 If you want to setup your own repository server, please read
-[the setup guide](Setting-up-the-Scala-repository-server).
+[the setup guide](Scala-repos-server-setup).
