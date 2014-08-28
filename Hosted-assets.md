@@ -1,6 +1,6 @@
 To simplify setting up and running Iglu, the Snowplow Analytics team provide public hosting for some of the Iglu sub-components. These hosted assets are publically available through Amazon Web Services (CloudFront and S3), and using them is free for Snowplow community members.
 
-As we release new versions of these assets, we will leave old versions unchanged on their existing URLs - so you won't have to upgrade your own Iglu installation unless you want to.
+As we release new versions of these assets, we will leave old versions unchanged on their existing URLs - so you won't have to upgrade your own Iglu installation or deployment processes unless you want to.
 
 **Disclaimer: While Snowplow Analytics Ltd will make every reasonable effort to host these assets, we will not be liable for any failure to provide this service. All of the hosted assets listed below are freely available via [our GitHub repository] [iglu-repo] and you are encouraged to host them yourselves.** 
 
