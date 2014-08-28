@@ -5,7 +5,7 @@ generate API keys for your clients through the API key generation service.
 
 ## 1. API key generation
 
-To generate a pair of read and write API keys for a specific vendor prefix/owner
+To generate a pair of read and write API keys for a specific vendor prefix
 simply send a `POST` request to this URL using your super API key in an
 `api_key` HTTP header:
 
@@ -13,11 +13,11 @@ simply send a `POST` request to this URL using your super API key in an
 HOST/api/auth/keygen
 ```
 
-You have the choice of how you want to pass the new API keys' owner:
+You have the choice of how you want to pass the new API keys' vendor prefix:
 
 * through the request body
-* through a form entry named `owner`
-* through a query parameter named `owner`
+* through a form entry named `vendor_prefix`
+* through a query parameter named `vendor_prefix`
 
 For example, through a query parameter:
 
@@ -26,7 +26,7 @@ curl \
   HOST/api/auth/keygen \
   -X POST \
   -H "api_key: your_super_api_key" \
-  -d "owner=com.snplw"
+  -d "vendor_prefix=com.acme"
 ```
 
 You should receive a JSON response like this one:
@@ -59,10 +59,10 @@ curl \
 
 ## 3. Multiple API keys revocation
 
-You can also delete every API key belonging to a specific owner:
+You can also delete every API key having a specific vendor prefix:
 
 ```
-HOST/api/auth/keygen?owner=some.owner
+HOST/api/auth/keygen?vendor_prefix=some.vendor.prefix
 ```
 
 ```bash
@@ -70,7 +70,7 @@ curl \
   HOST/api/auth/keygen \
   -X DELETE \
   -H "api_key: your_super_api_key" \
-  -d "owner=some.owner"
+  -d "vendor_prefix=some.vendor.prefix"
 ```
 
 You should now be all set up to use the Scala repository server, if you would

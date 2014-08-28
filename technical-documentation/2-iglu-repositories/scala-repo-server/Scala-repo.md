@@ -14,7 +14,7 @@
 * 3. [Schema validation and the validation service](2-Schema-validation-and-the-validation-service)
   * 3.1 [Schema validation](2-Schema-validation-and-the-validation-service#valid)
   * 3.2 [The validation service](2-Schema-validation-and-the-validation-service#service)
-* 4. [Api authentication](3-Api-authentication)
+* 4. [API authentication](3-API-authentication)
 
 <a name="overview" />
 ## 1. Overview

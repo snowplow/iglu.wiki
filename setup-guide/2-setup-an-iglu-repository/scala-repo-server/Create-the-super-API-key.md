@@ -9,8 +9,8 @@ super API key which will let you generate other ones. You will have to add this
 super API key manually to the database.
 
 ```sql
-insert into apikeys (uid, vendor, permission, createdat)
-values ('an-uuid', 'a.vendor', 'super', current_timestamp);
+insert into apikeys (uid, vendor_prefix, permission, createdat)
+values ('an-uuid', '.', 'super', current_timestamp);
 ```
 
 Thanks to this super API key you will be able to use the API key generation
