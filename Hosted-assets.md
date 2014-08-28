@@ -27,4 +27,4 @@ As well as these hosted assets for running Iglu, the Snowplow Analytics team als
 Please see the [[Artifact repositories]] wiki page for more information.
 
 [iglu-repo]: https://github.com/snowplow/iglu
-[scala-repo-server-dl]: http://xxx.cloudfront.net/2-repositories/scala-repo-server/scala-repo-server-0.1.0
+[scala-repo-server-dl]: http://d3usn368cyagrg.cloudfront.net/2-repositories/scala-repo-server/scala-repo-server-0.1.0
