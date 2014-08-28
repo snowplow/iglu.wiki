@@ -16,7 +16,7 @@ No hosted assets currently.
 
 The Scala Repository Server is packaged as a fat jarfile:
 
-    s3://iglu-hosted-assets/2-repositories/scala-repo-server/scala-repo-server-0.1.0
+    s3://iglu-hosted-assets/2-repositories/scala-repo-server/iglu-server-0.1.0
 
 Right-click on this [Download link] [scala-repo-server-dl] to save it down locally via CloudFront CDN.
 
@@ -27,4 +27,4 @@ As well as these hosted assets for running Iglu, the Snowplow Analytics team als
 Please see the [[Artifact repositories]] wiki page for more information.
 
 [iglu-repo]: https://github.com/snowplow/iglu
-[scala-repo-server-dl]: http://d3usn368cyagrg.cloudfront.net/2-repositories/scala-repo-server/scala-repo-server-0.1.0
+[scala-repo-server-dl]: http://d3usn368cyagrg.cloudfront.net/2-repositories/scala-repo-server/iglu-server-0.1.0
