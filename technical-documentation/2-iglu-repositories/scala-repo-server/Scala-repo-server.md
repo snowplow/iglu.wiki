@@ -10,17 +10,17 @@ interface. It is split into a few services which will be detailed in the
 following sections.
 
 If you want to setup your own repository server, please read
-[the setup guide](Scala-repos-server-setup).
+[the setup guide](Scala-repo-server-setup).
 
 ## Contents
 
-* 1. [The schema service](1-The-schema-service)
-  * 1.1 [POST requests](1-The-schema-service#post)
-  * 1.2 [PUT requests](1-The-schema-service#put)
-  * 1.3 [Single GET requests](1-The-schema-service#get)
-  * 1.4 [Multiple GET requests](1-The-schema-service#gets)
-  * 1.5 [Swagger support](1-The-schema-service#swagger)
-* 2. [Schema validation and the validation service](2-Schema-validation-and-the-validation-service)
-  * 2.1 [Schema validation](2-Schema-validation-and-the-validation-service#valid)
-  * 2.2 [The validation service](2-Schema-validation-and-the-validation-service#service)
-* 3. [API authentication](3-API-authentication)
+* 1. [The schema service](The-schema-service)
+  * 1.1 [POST requests](The-schema-service#post)
+  * 1.2 [PUT requests](The-schema-service#put)
+  * 1.3 [Single GET requests](The-schema-service#get)
+  * 1.4 [Multiple GET requests](The-schema-service#gets)
+  * 1.5 [Swagger support](The-schema-service#swagger)
+* 2. [Schema validation and the validation service](Schema-validation-and-the-validation-service)
+  * 2.1 [Schema validation](Schema-validation-and-the-validation-service#valid)
+  * 2.2 [The validation service](Schema-validation-and-the-validation-service#service)
+* 3. [API authentication](API-authentication)
