@@ -75,4 +75,4 @@ curl \
 
 You should now be all set up to use the Scala repository server, if you would
 like to know more about the Scala repository server, please read the
-[technical documentation](Scala-repo-server).
+[technical documentation](Scala-repo).
