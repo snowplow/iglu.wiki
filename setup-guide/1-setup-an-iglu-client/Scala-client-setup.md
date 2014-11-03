@@ -40,15 +40,6 @@ The Scala client has been compiled against Scala 2.10.
 
 To minimize jar bloat, we have tried to keep external dependencies to a minimum. The main dependencies are on Jackson and JSON Schema-related libraries.
 
-Unfortunately, the first release of the Scala client has a dependency on an as-yet-unreleased version of [json4s] [json4s-repo]. Until this is published, please follow these manual steps to publish the relevant json4s version locally:
-
-```
-$ git clone https://github.com/json4s/json4s.git
-$ cd json4s
-$ git checkout -t origin/scala_2.10
-$ sbt publish-local
-```
-
 [Back to top](#top)
 
 <a name="setup" />
