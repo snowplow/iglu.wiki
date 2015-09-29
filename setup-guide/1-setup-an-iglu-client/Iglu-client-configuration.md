@@ -85,7 +85,7 @@ Some notes on this:
 
 * We have doubled the cache size because we are expecting lots more schemas to be fetched from Acme's remote repository
 * The order the repositories are listed in does not matter
-* The `vendorPrefixes` and `priority` have been tweaked to make repository lookups as efficient as possible - check out Iglu's [[repository resolution algorithm]] for details
+* The `vendorPrefixes` and `priority` have been tweaked to make repository lookups as efficient as possible - check out Iglu's [[repository resolution algorithm]] for details. Note that a lower priority number means that the repo is ranked higher in terms of priority. E.g. a repo ranked '0' will supercede a repo ranked '1'.
 
 ## Example 2: just one embedded repository
 
