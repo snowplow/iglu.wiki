@@ -10,6 +10,7 @@ This page refers to version 0.1.0 of the Iglu ObjC client.
 - 2. [Initialization](#init)  
   - 2.1 [Importing the library](#importing)
   - 2.2 [JSON-based initialization](#json-init)
+- 3. [Validating JSON](#validation)
 
 <a name="overview" />
 ## 1. Overview
@@ -64,3 +65,28 @@ SPIClient * client = [[SPIClient alloc] initWithUrlPath:@"https://raw.githubuser
 ```
 
 [Back to top](#top)
+
+<a name="validation" />
+## 3 Validating JSON
+
+Once you have successfully created a client you can start validating your self-describing JSON.
+
+**NOTE:** All JSONs must first be parsed into an NSDictionary before they can be validated.
+
+To parse your JSON String as an `NSDictionary` you can use `SPIUtilities` like so:
+
+```objective-c
+NSDictionary * jsonDictionary = [SPIUtilities parseJsonString:yourStringHere];
+```
+
+To validate your JSON:
+
+```objective-c
+BOOL result = [client validateJson:jsonDictionary withBundle:nil];
+```
+
+The above command is telling the client to:
+* Check the JSON is a valid self-describing JSON
+* To not check any embedded repos as the bundle argument is `nil`
+
+Currently the only output from the client will be a `YES` or `NO` response as the underlying library does not support error printing as of yet.
