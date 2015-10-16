@@ -16,11 +16,12 @@ For more information on the rules governing resolving schemas from multiple repo
 <a name="choose" />
 ## 2. Available Iglu clients
 
-There is currently only one Iglu client library implemented:
+There are currently two Iglu client libraries implemented:
 
 | **Repo server**  | **Description**                                          | **Status**       |
 |:-----------------|:---------------------------------------------------------|:-----------------|
 | [[Scala client]] | An Iglu client and resolver for Scala (2.10)             | Production-ready |
+| [[Objc client]]  | An Iglu client and resolver for OSX (10.9+) & iOS (7+)   | Not-Released     |
 
 Back to [[Iglu technical documentation]].
 
