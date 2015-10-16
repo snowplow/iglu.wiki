@@ -90,3 +90,5 @@ The above command is telling the client to:
 * To not check any embedded repos as the bundle argument is `nil`
 
 Currently the only output from the client will be a `YES` or `NO` response as the underlying library does not support error printing as of yet.
+
+To validate against an embedded repo simply pass in the appropriate bundle argument for the file you expect to find.
