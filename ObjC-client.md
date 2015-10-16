@@ -54,15 +54,17 @@ For example; grabbing your resolver-config from a local source and creating the 
 NSString * resolverAsString = [SPIUtilities getStringWithFilePath:@"your_iglu_resolver.json" 
                                                      andDirectory:@"Your_Directory" 
                                                         andBundle:[NSBundle bundleForClass:[self class]]];
-SPIClient * client = [[SPIClient alloc] initWithJsonString:resolverAsString];
+SPIClient * client = [[SPIClient alloc] initWithJsonString:resolverAsString andBundles:nil];
 ```
 
 To create a client from a URL:
 
 ```objective-c
 // The URL is passed as an NSString
-SPIClient * client = [[SPIClient alloc] initWithUrlPath:@"https://raw.githubusercontent.com/snowplow/snowplow/master/3-enrich/config/iglu_resolver.json"];
+SPIClient * client = [[SPIClient alloc] initWithUrlPath:@"https://raw.githubusercontent.com/snowplow/snowplow/master/3-enrich/config/iglu_resolver.json" andBundles:nil];
 ```
+
+The `andBundle:` argument of the client init accepts an `NSMutableArray` of bundle objects.  These objects will be used to search for files for any embedded repositories you include.
 
 [Back to top](#top)
 
@@ -82,13 +84,11 @@ NSDictionary * jsonDictionary = [SPIUtilities parseToJsonWithString:yourStringHe
 To validate your JSON:
 
 ```objective-c
-BOOL result = [client validateJson:jsonDictionary withBundle:nil];
+BOOL result = [client validateJson:jsonDictionary];
 ```
 
 The above command is telling the client to:
 * Check the JSON is a valid self-describing JSON
-* To not check any embedded repos as the bundle argument is `nil`
+* Check the JSON validates against it's own schema
 
 Currently the only output from the client will be a `YES` or `NO` response as the underlying library does not support error printing as of yet.
-
-To validate against an embedded repo simply pass in the appropriate bundle argument for the file you expect to find.
