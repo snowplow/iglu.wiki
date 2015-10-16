@@ -66,6 +66,12 @@ SPIClient * client = [[SPIClient alloc] initWithUrlPath:@"https://raw.githubuser
 
 The `andBundle:` argument of the client init accepts an `NSMutableArray` of bundle objects.  These objects will be used to search for files for any embedded repositories you include.
 
+To add to the available bundles you can use:
+
+```objective-c
+[client addToBundles:yourBundleObject];
+```
+
 [Back to top](#top)
 
 <a name="validation" />
@@ -92,3 +98,5 @@ The above command is telling the client to:
 * Check the JSON validates against it's own schema
 
 Currently the only output from the client will be a `YES` or `NO` response as the underlying library does not support error printing as of yet.
+
+[Back to top](#top)
