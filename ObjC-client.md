@@ -51,9 +51,9 @@ For example; grabbing your resolver-config from a local source and creating the 
 #import "SPIUtilities.h"
 
 // Create Client
-NSString * resolverAsString = [SPIUtilities getJSONAsStringWithFilePath:@"your_iglu_resolver.json" 
-                                                           andDirectory:@"Your_Directory" 
-                                                              andBundle:[NSBundle bundleForClass:[self class]]];
+NSString * resolverAsString = [SPIUtilities getStringWithFilePath:@"your_iglu_resolver.json" 
+                                                     andDirectory:@"Your_Directory" 
+                                                        andBundle:[NSBundle bundleForClass:[self class]]];
 SPIClient * client = [[SPIClient alloc] initWithJsonString:resolverAsString];
 ```
 
@@ -76,7 +76,7 @@ Once you have successfully created a client you can start validating your self-d
 To parse your JSON String as an `NSDictionary` you can use `SPIUtilities` like so:
 
 ```objective-c
-NSDictionary * jsonDictionary = [SPIUtilities parseJsonString:yourStringHere];
+NSDictionary * jsonDictionary = [SPIUtilities parseToJsonWithString:yourStringHere];
 ```
 
 To validate your JSON:
