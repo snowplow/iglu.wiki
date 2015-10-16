@@ -10,6 +10,7 @@
   - 2.2 [Dependencies](#dependencies)
 - 3. [Setup](#setup)
   - 3.1 [CocoaPods](#cocoapods)
+  - 3.2 [Manual Setup](#manual)
 
 <a name="overview" />
 ## 1. Overview
@@ -56,7 +57,7 @@ pod 'SnowplowIgluClient'
 
 [Back to top](#top)
 
-<a name="manual-setup" />
+<a name="manual" />
 ### 3.2 Manual Setup
 
 If you prefer not to use CocoaPods, you can grab the client from our [GitHub repo](https://github.com/snowplow/iglu-objc-client.git) and import it into your project.
@@ -108,8 +109,6 @@ Alternatively you can also include the standard Snowplow repository in your reso
 ```
 
 This will allow the client to download the required schemas at runtime.
-
-[Back to top](#top)
 
 Done? Now read the [Obj-C client API](Objc-client) to start using the Obj-C client.
 
