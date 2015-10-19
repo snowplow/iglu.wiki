@@ -27,12 +27,12 @@ Assuming you have completed the [[Objc client setup]] for your Objective-C proje
 <a name="importing" />
 ### 2.1 Importing the library
 
-All interactions are handled through the ObjC client's `SPIClient` class.
+All interactions are handled through the ObjC client's `IGLUClient` class.
 
 Import the header for the client like so:
 
 ```objective-c
-#import "SPIClient.h"
+#import "IGLUClient.h"
 ```
 
 You are now ready to create your Obj-C Client.  
@@ -48,20 +48,20 @@ For example; grabbing your resolver-config from a local source and creating the 
 
 ```objective-c
 // Import the Utilities header
-#import "SPIUtilities.h"
+#import "IGLUUtilities.h"
 
 // Create Client
-NSString * resolverAsString = [SPIUtilities getStringWithFilePath:@"your_iglu_resolver.json" 
-                                                     andDirectory:@"Your_Directory" 
-                                                        andBundle:[NSBundle bundleForClass:[self class]]];
-SPIClient * client = [[SPIClient alloc] initWithJsonString:resolverAsString andBundles:nil];
+NSString * resolverAsString = [IGLUUtilities getStringWithFilePath:@"your_iglu_resolver.json" 
+                                                      andDirectory:@"Your_Directory" 
+                                                         andBundle:[NSBundle bundleForClass:[self class]]];
+IGLUClient * client = [[IGLUClient alloc] initWithJsonString:resolverAsString andBundles:nil];
 ```
 
 To create a client from a URL:
 
 ```objective-c
 // The URL is passed as an NSString
-SPIClient * client = [[SPIClient alloc] initWithUrlPath:@"https://raw.githubusercontent.com/snowplow/snowplow/master/3-enrich/config/iglu_resolver.json" andBundles:nil];
+IGLUClient * client = [[IGLUClient alloc] initWithUrlPath:@"https://raw.githubusercontent.com/snowplow/snowplow/master/3-enrich/config/iglu_resolver.json" andBundles:nil];
 ```
 
 The `andBundle:` argument of the client init accepts an `NSMutableArray` of bundle objects.  These objects will be used to search for files for any embedded repositories you include.
@@ -81,10 +81,10 @@ Once you have successfully created a client you can start validating your self-d
 
 **NOTE:** All JSONs must first be parsed into an NSDictionary before they can be validated.
 
-To parse your JSON String as an `NSDictionary` you can use `SPIUtilities` like so:
+To parse your JSON String as an `NSDictionary` you can use `IGLUUtilities` like so:
 
 ```objective-c
-NSDictionary * jsonDictionary = [SPIUtilities parseToJsonWithString:yourStringHere];
+NSDictionary * jsonDictionary = [IGLUUtilities parseToJsonWithString:yourStringHere];
 ```
 
 To validate your JSON:
