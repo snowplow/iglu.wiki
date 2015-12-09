@@ -93,7 +93,15 @@ Wait for the deployment to finish before continuing.
 
 ### Manually upload a super API key to the database
 
-First randomly generate a UUID to use as your super API key. (You can use the uuidgen program for this.)
+First randomly generate a UUID to use as your super API key. You can use the [uuidgen](http://man7.org/linux/man-pages/man1/uuidgen.1.html) program for this, or you can use the following command:
+
+```
+&lt; /dev/urandom |
+tr -dc '0-9a-f' |
+fold -w 32 |
+head -n 1 |
+sed 's/\\(.\\{8\\}\\)\\(.\\{4\\}\\)\\(.\\{4\\}\\)\\(.\\{4\\}\\)\\(.\\{12\\}\\)/\\1-\\2-\\3-\\4-\\5/'
+```
 
 Connect to the database:
 
