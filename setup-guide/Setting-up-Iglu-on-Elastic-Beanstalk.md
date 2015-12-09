@@ -4,6 +4,10 @@ This is a guide to deploying Iglu Server on Elastic Beanstalk.
 
 *This documentation refers to a version of Iglu which has not yet been publically released.*
 
+### Create the jar to deploy
+
+In the Iglu source code, navigate to the `2-repositories/scala-repo-server` directory and run `./create-beanstalk-jar.sh`. This will create a file called "iglu-server.jar" in the working directory.
+
 ### Create the security group for the RDS instance
 
 In the EC2 UI, click on "Security Groups" in the column on the left. Choose "Create Security Group". The name and description of this security group can be anything. You can choose to put it in any VPC, but for this guide we will assume you use the default VPC.
