@@ -10,3 +10,4 @@
   - [2.2: A JVM-embedded repo](JVM-embedded-repo-setup)
   - [2.3: Iglu Central](Iglu-Central-setup)  
   - [2.4: Scala repository server](Scala-repo-server-setup)
+- [[Setting up Iglu on Elastic Beanstalk]]
