@@ -21,7 +21,7 @@ We will make this security group less permissive later, once we know which sourc
 
 In the RDS UI, choose "Launch a DB Instance". Select "PostgresSQL" as the instance engine.
 
-Enable Multi-AZ Deployment if you are planning to use Iglu in production
+Enable Multi-AZ Deployment if you are planning to use Iglu in production.
 
 Set DB Engine Version to 9.4.4. Choose the DB Instance Class according to your expected load.
 
@@ -39,17 +39,17 @@ Choose "Web Server Environment".
 #### Environment Type
 
 Set "Predefined configuration" to "Java".
-If you want to use Iglu in production, change "Environment type" to "Load balancing, auto scaling"
+If you want to use Iglu in production, change "Environment type" to "Load balancing, auto scaling".
 
 #### Application Version
 
 For now, choose "Sample application". We will substitute in our Iglu jar once we have finished setting up the environment.
 
-Select "Choose file" and choose your local copy of the jar
+Select "Choose file" and choose your local copy of the jar.
 
 #### Environment Information
 
-Change the Environment Information fields if you want to
+Change the Environment Information fields if you want to.
 
 #### Additional Resources
 
