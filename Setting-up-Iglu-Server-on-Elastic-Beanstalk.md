@@ -6,7 +6,7 @@ This is a guide to deploying Iglu Server on Elastic Beanstalk.
 
 ### Create the jar to deploy
 
-In the Iglu source code, navigate to the `2-repositories/scala-repo-server` directory and run `./create-beanstalk-jar.sh`. This will create a file called "iglu-server.jar" in the working directory.
+Download the latest copy of our Iglu Server as listed on our [[Hosted assets]] wiki page.
 
 ### Create the security group for the RDS instance
 
@@ -49,7 +49,7 @@ If you want to use Iglu in production, change "Environment type" to "Load balanc
 
 For now, choose "Sample application". We will substitute in our Iglu jar once we have finished setting up the environment.
 
-Select "Choose file" and choose your local copy of the jar.
+Select "Choose file" and choose your local copy of the Iglu Server jar.
 
 #### Environment Information
 
