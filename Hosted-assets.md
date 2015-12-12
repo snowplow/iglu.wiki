@@ -1,8 +1,9 @@
-To simplify setting up and running Iglu, the Snowplow Analytics team provide public hosting for some of the Iglu sub-components. These hosted assets are publically available through Amazon Web Services (CloudFront and S3), and using them is free for Snowplow community members.
+To simplify setting up and running Iglu, the Snowplow Analytics team provide public hosting for some of the Iglu sub-components. These hosted assets are publically available through:
 
-As we release new versions of these assets, we will leave old versions unchanged on their existing URLs - so you won't have to upgrade your own Iglu installation or deployment processes unless you want to.
+* Snowplow's [snowplow-generic] [bintray] public Bintray repository
+* Appropriate programming language-specific package repositories (e.g. Maven, CocoaPods)
 
-**Disclaimer: While Snowplow Analytics Ltd will make every reasonable effort to host these assets, we will not be liable for any failure to provide this service. All of the hosted assets listed below are freely available via [our GitHub repository] [iglu-repo] and you are encouraged to host them yourselves.** 
+**Disclaimer: While Snowplow Analytics Ltd will make every reasonable effort to host these assets, we will not be liable for any failure to provide this service. All of the source code for the hosted assets listed below is freely available through Snowplow's [snowplow] [github-org] GitHub organization, and you are encouraged to build these assets from source yourselves.** 
 
 The **current versions** of the assets hosted by the Snowplow Analytics team are as follows:
 
@@ -26,5 +27,8 @@ As well as these hosted assets for running Iglu, the Snowplow Analytics team als
 
 Please see the [[Artifact repositories]] wiki page for more information.
 
+[bintray]: https://bintray.com/snowplow/snowplow-generic
+
 [iglu-repo]: https://github.com/snowplow/iglu
+[snowplow-org]: https://github.com/snowplow
 [scala-repo-server-dl]: http://d3usn368cyagrg.cloudfront.net/2-repositories/scala-repo-server/iglu-server-0.1.0
