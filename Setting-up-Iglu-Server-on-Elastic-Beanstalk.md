@@ -15,10 +15,11 @@ In the EC2 UI, click on "Security Groups" in the column on the left. Choose "Cre
 
 Add a new rule to the security group with these parameters:
 
-Type: PostgresSQL  
-Protocol: TCP  
-Port Range: 5432  
-Source: 0.0.0.0/0
+* Direction: Inbound
+* Type: PostgresSQL  
+* Protocol: TCP  
+* Port Range: 5432  
+* Source: 0.0.0.0/0
 
 We will make this security group less permissive later, once we know which sources to whitelist and no longer need to manually insert the initial super API key.
 
