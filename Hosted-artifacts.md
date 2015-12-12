@@ -9,7 +9,10 @@ The current artifacts published by the Snowplow Analytics team are as follows:
 
 ## 1. Clients
 
-No hosted assets currently.
+| Client      | Hosting        |
+|-------------|----------------|
+| Objective-C | [CocoaPods](http://cocoadocs.org/docsets/SnowplowIgluClient/) |
+| Scala       | Snowplow Maven (http://maven.snplow.com/releases/)|
 
 ## 2. Repositories
 
