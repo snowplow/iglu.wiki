@@ -21,12 +21,6 @@ The Scala Repository Server is packaged as a fat jarfile and hosted on Bintray:
 
 Browse to this [link] [scala-repo-server-dl] and download the zipfile for the latest stable (i.e. non-rc) version.
 
-## See also
-
-As well as these hosted assets for running Iglu, the Snowplow Analytics team also make code components and libraries available through Ruby and Java artifact repositories.
-
-Please see the [[Artifact repositories]] wiki page for more information.
-
 [bintray]: https://bintray.com/snowplow/snowplow-generic
 
 [iglu-repo]: https://github.com/snowplow/iglu
