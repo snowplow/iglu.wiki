@@ -1,6 +1,6 @@
 To simplify setting up and running Iglu, the Snowplow Analytics team provide public hosting for some of the Iglu sub-components. These hosted assets are publically available through:
 
-* Snowplow's [snowplow-generic] [bintray] public Bintray repository
+* Snowplow's [snowplow-generic] [bintray] Bintray repository
 * Appropriate programming language-specific package repositories (e.g. Maven, CocoaPods)
 
 **Disclaimer: While Snowplow Analytics Ltd will make every reasonable effort to host these assets, we will not be liable for any failure to provide this service. All of the source code for the hosted assets listed below is freely available through Snowplow's [snowplow] [snowplow-org] GitHub organization, and you are encouraged to build these assets from source yourselves.** 
