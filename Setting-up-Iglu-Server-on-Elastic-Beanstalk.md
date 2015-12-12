@@ -6,7 +6,7 @@ This is a guide to deploying Iglu Server on Elastic Beanstalk.
 
 ### Create the jar to deploy
 
-Download the latest copy of our Iglu Server as listed on our [[Hosted assets]] wiki page.
+Download the latest copy of our Iglu Server as listed on our [[Hosted artifacts]] wiki page.
 
 ### Create the security group for the RDS instance
 
