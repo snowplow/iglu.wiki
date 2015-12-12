@@ -5,7 +5,7 @@ To simplify setting up and running Iglu, the Snowplow Analytics team provide pub
 
 **Disclaimer: While Snowplow Analytics Ltd will make every reasonable effort to host these artifacts, we will not be liable for any failure to provide this service. All of the source code for the hosted assets listed below is freely available through Snowplow's [snowplow] [snowplow-org] GitHub organization, and you are encouraged to build these artifacts from source yourselves.** 
 
-The **current versions** of the artifacts published by the Snowplow Analytics team are as follows:
+The current artifacts published by the Snowplow Analytics team are as follows:
 
 ## 1. Clients
 
