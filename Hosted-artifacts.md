@@ -9,6 +9,8 @@ The current artifacts published by the Snowplow Analytics team are as follows:
 
 ## 1. Clients
 
+All client libraries are hosted on their respective package repositories:
+
 | Client      | Hosting        |
 |-------------|----------------|
 | Objective-C | [CocoaPods](http://cocoadocs.org/docsets/SnowplowIgluClient/) |
