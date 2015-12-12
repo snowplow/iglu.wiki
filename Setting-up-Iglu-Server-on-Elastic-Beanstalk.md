@@ -89,10 +89,6 @@ Set the following environment properties:
 
 * RDS_PORT: the port for your RDS database, probably 5432
 
-Wait for the RDS instance you created to finish initializing.
-
-Then return to the dashboard, select "Upload and Deploy", and upload your Iglu jar file.
-
 Wait for the deployment to finish before continuing.
 
 ### Manually upload a super API key to the database
