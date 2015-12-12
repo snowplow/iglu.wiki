@@ -81,7 +81,7 @@ Set the following environment properties:
 
 * RDS_DB_NAME: the name of your RDS database
  
-* RDS_HOSTNAME: the endpoint for your RDS database
+* RDS_HOSTNAME: the endpoint for your RDS database, without the `:port` on the end
  
 * RDS_USERNAME: the username for your RDS database
 
