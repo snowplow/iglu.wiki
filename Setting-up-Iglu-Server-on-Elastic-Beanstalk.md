@@ -4,7 +4,7 @@ This is a guide to deploying Iglu Server on Elastic Beanstalk.
 
 *This documentation refers to a version of Iglu which has not yet been publically released.*
 
-### Create the jar to deploy
+### Retrieve the fatjar to deploy
 
 * Download the latest copy of our Iglu Server as listed on our [[Hosted artifacts]] wiki page
 * Unzip it
