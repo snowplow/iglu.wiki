@@ -2,8 +2,8 @@
 
 This is a guide to deploying Iglu Server on Amazon Web Services using:
 
-* Elastic Beanstalk
 * Amazon RDS
+* Elastic Beanstalk
 
 *This documentation refers to a version of Iglu which has not yet been publically released.*
 
