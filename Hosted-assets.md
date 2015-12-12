@@ -3,7 +3,7 @@ To simplify setting up and running Iglu, the Snowplow Analytics team provide pub
 * Snowplow's [snowplow-generic] [bintray] public Bintray repository
 * Appropriate programming language-specific package repositories (e.g. Maven, CocoaPods)
 
-**Disclaimer: While Snowplow Analytics Ltd will make every reasonable effort to host these assets, we will not be liable for any failure to provide this service. All of the source code for the hosted assets listed below is freely available through Snowplow's [snowplow] [github-org] GitHub organization, and you are encouraged to build these assets from source yourselves.** 
+**Disclaimer: While Snowplow Analytics Ltd will make every reasonable effort to host these assets, we will not be liable for any failure to provide this service. All of the source code for the hosted assets listed below is freely available through Snowplow's [snowplow] [snowplow-org] GitHub organization, and you are encouraged to build these assets from source yourselves.** 
 
 The **current versions** of the assets hosted by the Snowplow Analytics team are as follows:
 
