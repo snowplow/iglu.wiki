@@ -49,9 +49,7 @@ If you want to use Iglu in production, change "Environment type" to "Load balanc
 
 #### Application Version
 
-For now, choose "Sample application". We will substitute in our Iglu jar once we have finished setting up the environment.
-
-Select "Choose file" and choose your local copy of the Iglu Server jar.
+For "Source", choose "Upload your own", select the "Choose file"/"Browse" button and select your local copy of the Iglu Server fatjar.
 
 #### Environment Information
 
@@ -65,7 +63,7 @@ You don't need to make any changes here.
 
 You can customize these settings. Set an EC2 key pair if you want to be able to login to your instances.
 
-#### Envionment Tags
+#### Environment Tags
 
 Set any tags you want here.
 
