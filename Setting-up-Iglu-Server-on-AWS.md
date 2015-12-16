@@ -12,6 +12,8 @@ This is a guide to deploying Iglu Server on Amazon Web Services using:
 * Download the latest copy of our Iglu Server as listed on our [[Hosted artifacts]] wiki page
 * Unzip it
 
+You can alternatively build the jar from the source. In the Iglu repository, navigate to the `2-repositories/scala-repo-server` directory and run `./create-beanstalk-jar.sh`. This will create a file called "iglu-server.jar" in the working directory.
+
 ### Create the security group for the RDS instance
 
 In the EC2 UI, click on "Security Groups" in the column on the left. Choose "Create Security Group". The name and description of this security group can be anything. You can choose to put it in any VPC, but for this guide we will assume you use the default VPC.
