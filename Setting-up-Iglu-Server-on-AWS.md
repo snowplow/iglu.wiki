@@ -138,7 +138,7 @@ sed 's/\(.\{8\}\)\(.\{4\}\)\(.\{4\}\)\(.\{4\}\)\(.\{12\}\)/\1-\2-\3-\4-\5/'
 Connect to the database:
 
 ```
-psql RDS_DB_NAME --host=RDS_HOST --port 5432 -U RDS_USERNAME
+psql --dbname=RDS_DB_NAME --host=RDS_HOST --port=5432 --user=RDS_USERNAME
 ```
 
 Insert your password when prompted. Then execute the following command:
