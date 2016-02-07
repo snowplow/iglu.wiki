@@ -28,8 +28,6 @@ This is a guide to deploying an Iglu Server on Amazon Web Services using:
 * Download the latest copy of our Iglu Server as listed on our [[Hosted artifacts]] wiki page
 * Extract the fatjar
 
-Alternatively you can build the jar from the source. In the Iglu repository, navigate to the `2-repositories/scala-repo-server` directory and run `./create-beanstalk-jar.sh`. This will create a file called "iglu-server.jar" in the working directory.
-
 [Back to top](#top)
 
 <a name="rds-setup" />
