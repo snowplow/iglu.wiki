@@ -45,7 +45,7 @@ Navigate to the VPC UI, click on the "Start VPC Wizard" button then select the "
 
 Fill in the "VPC name" field and press the "Create VPC" button in the bottom right corner.
 
-This will create a VPC with one public subnet that you can launch instances within.
+This will create a VPC with one public subnet that you can launch instances within.  Make sure to write down the VPC ID as we will need to reference this later on.
 
 [Back to top](#top)
 
@@ -82,7 +82,7 @@ Set DB Engine Version to 9.4.4. Choose the DB Instance Class according to your e
 
 Set the DB Instance Identifier, Master Username and Master Password to strings of your choice. __Make a note__ of these choices as you will need them when configuring the application in ElasticBeanstalk.
 
-On the next screen, Configure Advanced Settings, leave Publicly Accessible as Yes.
+On the next screen, Configure Advanced Settings, set the VPC to the one created previously and leave Publicly Accessible as Yes
 
 [Back to top](#top)
 
@@ -126,7 +126,7 @@ Change the Environment Information fields if you want to.
 #### 4.2.6 Additional Resources
 
 * We have already created our RDS database instance, so leave that option unchecked.
-* xxx
+* Check "Create this environment inside a VPC".
 
 #### 4.2.7 Configuration Details
 
@@ -138,7 +138,14 @@ Set any tags you want here.
 
 #### 4.2.9 VPC Configuration
 
-**JOSH TO ADD.**
+Select the VPC based on the ID you wrote down before.  Then select the subnets that can be used to launch instances.
+
+__NOTE__: By default only one subnet will be available from this guide.  If you want to deploy into multiple availability zones you will need to:
+
+* Create more subnets within your VPC
+* Associate all of these subnets to the VPCs public route table
+
+For a guide on adding subnets please refer to [Amazons documentation](http://docs.aws.amazon.com/AmazonVPC/latest/UserGuide/VPC_Subnets.html#AddaSubnet).
 
 #### 4.2.10 Permissions
 
