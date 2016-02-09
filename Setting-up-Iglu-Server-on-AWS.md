@@ -6,6 +6,7 @@
 
 - 1. [Overview](#overview)
 - 2. [VPC setup](#vpc-setup)
+  - 2.1. [Create a VPC](#vpc-wizard)
 - 3. [RDS setup part 1](#rds-setup)
   - 3.1. [Create a security group](#rds-sg)
   - 3.2. [Create an RDS instance](#rds-instance)
