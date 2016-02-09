@@ -5,19 +5,22 @@
 ## Contents
 
 - 1. [Overview](#overview)
-- 2. [RDS setup part 1](#rds-setup)
-  - 2.1. [Create a security group](#rds-sg)
-  - 2.2. [Create an RDS instance](#rds-instance)
-- 3. [ElasticBeanstalk setup](#ebs-setup)
-  - 3.1. [Download the Iglu Server jar](#download-fatjar)
-  - 3.2. [Create the Beanstalk application](#beanstalk-app)
-  - 3.3. [Configure Elastic Beanstalk with the RDS details](#beanstalk-rds)
-- 4. [RDS setup part 2](#final-setup)
-  - 4.1. [Upload a superuser API key](#rds-superuser-key)
-  - 4.2. [Tighten RDS security permissions](#tighten-rds-perms)
-- 5. [Testing](#testing)
-  - 5.1 [Getting a schema](#test-get)
-  - 5.2 [Adding a schema](#test-put)
+- 2. [VPC setup](#vpc-setup)
+- 3. [RDS setup part 1](#rds-setup)
+  - 3.1. [Create a security group](#rds-sg)
+  - 3.2. [Create an RDS instance](#rds-instance)
+- 4. [Elastic Beanstalk setup](#beanstalk-setup)
+  - 4.1. [Download the Iglu Server jar](#download-fatjar)
+  - 4.2. [Create the Elastic Beanstalk application](#beanstalk-app)
+  - 4.3. [Configure Elastic Beanstalk with the RDS details](#beanstalk-rds)
+- 5. [RDS setup part 2](#final-setup)
+  - 5.1. [Upload a superuser API key](#rds-superuser-key)
+  - 5.2. [Tighten RDS security permissions](#tighten-rds-perms)
+- 6. [Testing](#testing)
+  - 6.1. [Getting a schema](#test-get)
+  - 6.2. [Adding a schema](#test-put)
+  - 6.3. [Listing all public schemas](#test-list)
+  - 6.3. [Deleting a schema](#test-delete)
 
 <a name="overview" />
 ## 1. Overview
@@ -29,11 +32,18 @@ This is a guide to deploying an Iglu Server on Amazon Web Services using:
 
 [Back to top](#top)
 
+<a name="vpc-setup" />
+## 2. VPC setup
+
+We strongly recommend setting up both components of Iglu Server (the database and the web server) inside an Amazon VPC.
+
+**JOSH TO ADD**
+
 <a name="rds-setup" />
-## 2. RDS setup part 1
+## 3. RDS setup part 1
 
 <a name="rds-sg" />
-### 2.1 Create a security group
+### 3.1 Create a security group
 
 In the EC2 UI, click on "Security Groups" in the column on the left.
 
@@ -52,7 +62,7 @@ We will make this security group less permissive later, once we know which sourc
 [Back to top](#top)
 
 <a name="rds-instance" />
-### 2.2 Create an RDS instance
+### 3.2 Create an RDS instance
 
 In the RDS UI, choose "Launch a DB Instance". Select "PostgresSQL" as the instance engine.
 
@@ -66,11 +76,11 @@ On the next screen, Configure Advanced Settings, leave Publicly Accessible as Ye
 
 [Back to top](#top)
 
-<a name="ebs-setup" />
-## 3. ElasticBeanstalk setup
+<a name="beanstalk-setup" />
+## 4. Elastic Beanstalk setup
 
 <a name="download-fatjar" />
-### 3.1 Download the Iglu Server jar
+### 4.1 Download the Iglu Server jar
 
 * Download the latest copy of our Iglu Server as listed on our [[Hosted artifacts]] wiki page
 * Unzip the fatjar
@@ -78,48 +88,53 @@ On the next screen, Configure Advanced Settings, leave Publicly Accessible as Ye
 [Back to top](#top)
 
 <a name="beanstalk-app" />
-### 3.2 Create the Beanstalk application
+### 4.2 Create the Elastic Beanstalk application
 
-In the Beanstalk UI, click the Create New Application button top-right, which will launch a wizard taking you through the following screens:
+In the Elastic Beanstalk UI, click the Create New Application button top-right, which will launch a wizard taking you through the following screens:
 
-#### 3.2.1 Application Info
+#### 4.2.1 Application Info
 
 Enter the Application Name and Description.
 
-#### 3.2.2 New Environment
+#### 4.2.2 New Environment
 
 Click the Create web server button under "Web Server Environment".
 
-#### 3.2.3 Environment Type
+#### 4.2.3 Environment Type
 
 * Set "Predefined configuration" to "Java"
 * If you want to use Iglu in production, leave "Environment type" as "Load balancing, auto scaling", otherwise switch to "Singel instance"
 
-#### 3.2.4 Application Version
+#### 4.2.4 Application Version
 
 For "Source", choose "Upload your own", then select the "Choose file"/"Browse" button and select your local copy of the Iglu Server fatjar.
 
-#### 3.2.5 Environment Information
+#### 4.2.5 Environment Information
 
 Change the Environment Information fields if you want to.
 
-#### 3.2.6 Additional Resources
+#### 4.2.6 Additional Resources
 
-You don't need to make any changes here - we have already created our RDS database instance, so leave that option unchecked.
+* We have already created our RDS database instance, so leave that option unchecked.
+* xxx
 
-#### 3.2.7 Configuration Details
+#### 4.2.7 Configuration Details
 
 You can customize these settings. Choose an instance type appropriate to the level of load you expect. Set an EC2 key pair if you want to be able to login to your instances.
 
-#### 3.2.8 Environment Tags
+#### 4.2.8 Environment Tags
 
 Set any tags you want here.
 
-#### 3.2.9 Permissions
+#### 4.2.9 VPC Configuration
+
+**JOSH TO ADD.**
+
+#### 4.2.10 Permissions
 
 You don't need to make any changes here.
 
-#### 3.2.10 Review
+#### 4.2.11 Review
 
 Finally, select "Launch" to launch the application.
 
@@ -143,10 +158,10 @@ __Wait__ for the deployment to finish before continuing.
 [Back to top](#top)
 
 <a name="final-setup" />
-## 4. RDS setup part 2
+## 5. RDS setup part 2
 
 <a name="rds-superuser-key" />
-### 4.1 Upload a superuser API key to the database
+### 5.1 Upload a superuser API key to the database
 
 On initial boot, Iglu Server initializes a `apikeys` table in your associated RDS database. We now need to add a superuser API key into this table.
 
@@ -174,8 +189,35 @@ You can now disconnect.
 [Back to top](#top)
 
 <a name="tighten-rds" />
-### 4.2 Tighten RDS security permissions
+### 5.2 Tighten RDS security permissions
 
-Edit the security group you originally created to only allow access from the ElasticBeanstalk cluster. To do this, go to the EC2 console and find the security group for an instance in your Beanstalk cluster and note its security group. Then edit the RDS security group, changing the Source from "0.0.0.0/0" to the id of the EC2 security group.
+Now let's update the security group for your RDS database instance to only allow access from the Elastic Beanstalk cluster:
+
+* In the Beanstalk UI for your app, click on "Configuration", then "Instances", and note down the entry under "EC2 security groups"
+* In the RDS UI for your instance, click on "See details", click on the entry listed against "Security Groups", then click on the "Inbound" taband the Source from "0.0.0.0/0" to the id of the EC2 security group.
 
 [Back to top](#top)
+
+<a name="testing" />
+## 6. Testing
+
+<a name="test-get" />
+### 6.1 Getting a schema
+
+The Iglu Server initially contains just one JSON Schema, which you can fetch like so:
+
+```
+$ curl -X GET "${beanstalk_uri}/api/schemas/com.snowplowanalytics.self-desc/schema/jsonschema/1-0-0"
+{
+  "$schema" : "http://json-schema.org/draft-04/schema#",
+  "description" : "Meta-schema for self-describing JSON schema",
+  "self" : {
+    "vendor" : "com.snowplowanalytics.self-desc",
+    "name" : "schema",
+    "format" : "jsonschema",
+    "version" : "1-0-0"
+  },
+  ...
+```
+
+**ALEX TO ADD**
