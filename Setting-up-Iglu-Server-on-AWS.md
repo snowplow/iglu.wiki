@@ -5,15 +5,15 @@
 ## Contents
 
 - 1. [Overview](#overview)
-- 2. [RDS setup](#rds-setup)
+- 2. [RDS setup part 1](#rds-setup)
   - 2.1. [Create a security group](#rds-sg)
   - 2.2. [Create an RDS instance](#rds-instance)
-  - 2.3. [Upload a superuser API key](#rds-superuser-key)
 - 3. [ElasticBeanstalk setup](#ebs-setup)
   - 3.1. [Download the Iglu Server jar](#download-fatjar)
   - 3.2. [Create the Beanstalk application](#beanstalk-app)
-- 4. [Final setup](#final-setup)
-  - 4.1. [Tighten RDS security permissions](#tighten-rds-perms)
+- 4. [RDS setup part 2](#final-setup)
+  - 4.1. [Upload a superuser API key](#rds-superuser-key)
+  - 4.2. [Tighten RDS security permissions](#tighten-rds-perms)
 - 5. [Testing](#testing)
   - 5.1 [Getting a schema](#test-get)
   - 5.2 [Adding a schema](#test-put)
@@ -29,7 +29,7 @@ This is a guide to deploying an Iglu Server on Amazon Web Services using:
 [Back to top](#top)
 
 <a name="rds-setup" />
-## 2. RDS setup
+## 2. RDS setup part 1
 
 <a name="rds-sg" />
 ### 2.1 Create a security group
@@ -62,32 +62,6 @@ Set DB Engine Version to 9.4.4. Choose the DB Instance Class according to your e
 Set the DB Instance Identifier, Master Username and Master Password to strings of your choice. __Make a note__ of these choices as you will need them when configuring the application in ElasticBeanstalk.
 
 On the next screen, Configure Advanced Settings, leave Publicly Accessible as Yes.
-
-[Back to top](#top)
-
-<a name="rds-superuser-key" />
-### 2.3 Upload a superuser API key to the database
-
-First randomly generate a UUID to use as your super API key. You can use the [uuidgen](http://man7.org/linux/man-pages/man1/uuidgen.1.html) program for this:
-
-```bash
-$ uuidgen
-ED55F8AD-B657-4637-908D-124D3A7A25A7
-```
-
-Connect to the database:
-
-```bash
-psql $RDS_DB_NAME --host=$RDS_HOST --port=5432 --user=$RDS_USERNAME
-```
-
-Insert your password when prompted. Then execute the following command:
-
-```sql
-INSERT INTO apikeys (uid, vendor_prefix, permission, createdat) VALUES ('ED55F8AD-B657-4637-908D-124D3A7A25A7','.','super',current_timestamp);
-```
-
-You can now disconnect.
 
 [Back to top](#top)
 
@@ -162,10 +136,38 @@ __Wait__ for the deployment to finish before continuing.
 [Back to top](#top)
 
 <a name="final-setup" />
-## 4. Final setup
+## 4. RDS setup part 2
+
+<a name="rds-superuser-key" />
+### 4.1 Upload a superuser API key to the database
+
+On initial boot, Iglu Server initializes a `apikeys` table in your associated RDS database. We now need to add a superuser API key into this table.
+
+First randomly generate a UUID to use as your superuser API key. You can use the [uuidgen](http://man7.org/linux/man-pages/man1/uuidgen.1.html) program for this:
+
+```bash
+$ uuidgen
+ED55F8AD-B657-4637-908D-124D3A7A25A7
+```
+
+Connect to the database:
+
+```bash
+psql $RDS_DB_NAME --host=$RDS_HOST --port=5432 --user=$RDS_USERNAME
+```
+
+Insert your password when prompted. Then execute the following command:
+
+```sql
+INSERT INTO apikeys (uid, vendor_prefix, permission, createdat) VALUES ('ED55F8AD-B657-4637-908D-124D3A7A25A7','.','super',current_timestamp);
+```
+
+You can now disconnect.
+
+[Back to top](#top)
 
 <a name="tighten-rds" />
-### 4.1 Tighten RDS security permissions
+### 4.2 Tighten RDS security permissions
 
 Edit the security group you originally created to only allow access from the ElasticBeanstalk cluster. To do this, go to the EC2 console and find the security group for an instance in your Beanstalk cluster and note its security group. Then edit the RDS security group, changing the Source from "0.0.0.0/0" to the id of the EC2 security group.
 
