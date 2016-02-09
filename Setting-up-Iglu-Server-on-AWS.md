@@ -156,7 +156,7 @@ You don't need to make any changes here.
 Finally, select "Launch" to launch the application.
 
 <a name="beanstalk-rds" />
-### 3.3 Configure Elastic Beanstalk with the RDS details
+### 4.3 Configure Elastic Beanstalk with the RDS details
 
 **In the Beanstalk UI sidebar for your environment, wait until you see a Red status of "Degraded" before proceeding. Don't worry about "Degraded" - it simply means that the Iglu Server can't start because it cannot access the RDS database yet.**
 
