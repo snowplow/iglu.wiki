@@ -193,8 +193,12 @@ You can now disconnect.
 
 Now let's update the security group for your RDS database instance to only allow access from the Elastic Beanstalk cluster:
 
+**JOSH TO UPDATE**
+
 * In the Beanstalk UI for your app, click on "Configuration", then "Instances", and note down the entry under "EC2 security groups"
 * In the RDS UI for your instance, click on "See details", click on the entry listed against "Security Groups", then click on the "Inbound" taband the Source from "0.0.0.0/0" to the id of the EC2 security group.
+
+**JOSH TO UPDATE**
 
 [Back to top](#top)
 
