@@ -47,6 +47,8 @@ Fill in the "VPC name" field and press the "Create VPC" button in the bottom rig
 
 This will create a VPC with one public subnet that you can launch instances within.
 
+[Back to top](#top)
+
 <a name="rds-setup" />
 ## 3. RDS setup part 1
 
