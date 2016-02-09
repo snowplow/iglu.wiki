@@ -126,7 +126,9 @@ Finally, select "Launch" to launch the application.
 <a name="beanstalk-rds" />
 ### 3.3 Configure Elastic Beanstalk with the RDS details
 
-In the Beanstalk UI sidebar for your environment, select "Configuration" and edit the "Software Configuration" settings.
+**In the Beanstalk UI sidebar for your environment, wait until you see a Green status of "Ready" before proceeding.**
+
+Now select "Configuration" and edit the "Software Configuration" settings.
 
 Under "Environment Properties", add the following environment properties:
 
