@@ -126,17 +126,17 @@ Finally, select "Launch" to launch the application.
 <a name="beanstalk-rds" />
 ### 3.3 Configure Elastic Beanstalk with the RDS details
 
-**In the Beanstalk UI sidebar for your environment, wait until you see a Green status of "Ready" before proceeding.**
+**In the Beanstalk UI sidebar for your environment, wait until you see a Red status of "Degraded" before proceeding. Don't worry about "Degraded" - it simply means that the Iglu Server can't start because it cannot access the RDS database yet.**
 
 Now select "Configuration" and edit the "Software Configuration" settings.
 
 Under "Environment Properties", add the following environment properties:
 
-* RDS_DB_NAME: the name of your RDS database
-* RDS_USERNAME: the username for your RDS database
-* RDS_PASSWORD: the password for your RDS database
-* RDS_HOSTNAME: the endpoint for your RDS database, without the `:port` on the end
-* RDS_PORT: the port for your RDS database, probably 5432
+* `RDS_DB_NAME`: the name of your RDS database
+* `RDS_USERNAME`: the username for your RDS database
+* `RDS_PASSWORD`: the password for your RDS database
+* `RDS_HOSTNAME`: the endpoint for your RDS database, without the `:port` on the end
+* `RDS_PORT`: the port for your RDS database, probably 5432
 
 __Wait__ for the deployment to finish before continuing.
 
