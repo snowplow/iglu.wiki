@@ -11,6 +11,7 @@
 - 3. [ElasticBeanstalk setup](#ebs-setup)
   - 3.1. [Download the Iglu Server jar](#download-fatjar)
   - 3.2. [Create the Beanstalk application](#beanstalk-app)
+  - 3.3. [Configure Elastic Beanstalk with the RDS details](#beanstalk-rds)
 - 4. [RDS setup part 2](#final-setup)
   - 4.1. [Upload a superuser API key](#rds-superuser-key)
   - 4.2. [Tighten RDS security permissions](#tighten-rds-perms)
@@ -72,30 +73,31 @@ On the next screen, Configure Advanced Settings, leave Publicly Accessible as Ye
 ### 3.1 Download the Iglu Server jar
 
 * Download the latest copy of our Iglu Server as listed on our [[Hosted artifacts]] wiki page
-* Extract the fatjar
+* Unzip the fatjar
 
 [Back to top](#top)
 
 <a name="beanstalk-app" />
 ### 3.2 Create the Beanstalk application
 
-#### 3.2.1 XXX
+In the Beanstalk UI, click the Create New Application button top-right, which will launch a wizard taking you through the following screens:
 
-In the Beanstalk UI, select Create New Application.
-Set the Application Name and Description.
+#### 3.2.1 Application Info
+
+Enter the Application Name and Description.
 
 #### 3.2.2 New Environment
 
-Choose "Web Server Environment".
+Click the Create web server button under "Web Server Environment".
 
 #### 3.2.3 Environment Type
 
-Set "Predefined configuration" to "Java".
-If you want to use Iglu in production, change "Environment type" to "Load balancing, auto scaling".
+* Set "Predefined configuration" to "Java"
+* If you want to use Iglu in production, leave "Environment type" as "Load balancing, auto scaling", otherwise switch to "Singel instance"
 
 #### 3.2.4 Application Version
 
-For "Source", choose "Upload your own", select the "Choose file"/"Browse" button and select your local copy of the Iglu Server fatjar.
+For "Source", choose "Upload your own", then select the "Choose file"/"Browse" button and select your local copy of the Iglu Server fatjar.
 
 #### 3.2.5 Environment Information
 
@@ -103,11 +105,11 @@ Change the Environment Information fields if you want to.
 
 #### 3.2.6 Additional Resources
 
-You don't need to make any changes here.
+You don't need to make any changes here - we have already created our RDS database instance, so leave that option unchecked.
 
 #### 3.2.7 Configuration Details
 
-You can customize these settings. Set an EC2 key pair if you want to be able to login to your instances.
+You can customize these settings. Choose an instance type appropriate to the level of load you expect. Set an EC2 key pair if you want to be able to login to your instances.
 
 #### 3.2.8 Environment Tags
 
@@ -117,13 +119,16 @@ Set any tags you want here.
 
 You don't need to make any changes here.
 
+#### 3.2.10 Review
+
 Finally, select "Launch" to launch the application.
 
-#### 3.2.10 Configure Elastic Beanstalk with the RDS details
+<a name="beanstalk-rds" />
+### 3.3 Configure Elastic Beanstalk with the RDS details
 
 In the Beanstalk UI sidebar for your environment, select "Configuration" and edit the "Software Configuration" settings.
 
-Set the following environment properties:
+Under "Environment Properties", add the following environment properties:
 
 * RDS_DB_NAME: the name of your RDS database
 * RDS_USERNAME: the username for your RDS database
