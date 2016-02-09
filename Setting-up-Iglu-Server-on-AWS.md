@@ -205,7 +205,7 @@ You can now disconnect.
 
 [Back to top](#top)
 
-<a name="tighten-rds" />
+<a name="tighten-rds-perms" />
 ### 5.2 Tighten RDS security permissions
 
 Now let's update the security group for your RDS database instance to only allow access from the Elastic Beanstalk cluster:
