@@ -37,7 +37,14 @@ This is a guide to deploying an Iglu Server on Amazon Web Services using:
 
 We strongly recommend setting up both components of Iglu Server (the database and the web server) inside an Amazon VPC.
 
-**JOSH TO ADD**
+<a name="vpc-wizard" />
+### 2.1 Create a VPC
+
+Navigate to the VPC UI, click on the "Start VPC Wizard" button then select the "VPC with a Single Public Subnet" option.
+
+Fill in the "VPC name" field and press the "Create VPC" button in the bottom right corner.
+
+This will create a VPC with one public subnet that you can launch instances within.
 
 <a name="rds-setup" />
 ## 3. RDS setup part 1
