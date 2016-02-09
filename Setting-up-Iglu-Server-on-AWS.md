@@ -14,6 +14,9 @@
   - 3.2. [Create the Beanstalk application](#beanstalk-app)
 - 4. [Final setup](#final-setup)
   - 4.1. [Tighten RDS security permissions](#tighten-rds-perms)
+- 5. [Testing](#testing)
+  - 5.1 [Getting a schema](#test-get)
+  - 5.2 [Adding a schema](#test-put)
 
 <a name="overview" />
 ## 1. Overview
@@ -31,7 +34,9 @@ This is a guide to deploying an Iglu Server on Amazon Web Services using:
 <a name="rds-sg" />
 ### 2.1 Create a security group
 
-In the EC2 UI, click on "Security Groups" in the column on the left. Choose "Create Security Group". The name and description of this security group can be anything. You can choose to put it in any VPC, but for this guide we will assume you are using the default VPC.
+In the EC2 UI, click on "Security Groups" in the column on the left.
+
+Choose "Create Security Group". The name and description of this security group can be anything. You can choose to put it in any VPC, but for this guide we will assume you are using the default VPC.
 
 Add a new rule to the security group with these parameters:
 
@@ -56,31 +61,30 @@ Set DB Engine Version to 9.4.4. Choose the DB Instance Class according to your e
 
 Set the DB Instance Identifier, Master Username and Master Password to strings of your choice. __Make a note__ of these choices as you will need them when configuring the application in ElasticBeanstalk.
 
+On the next screen, Configure Advanced Settings, leave Publicly Accessible as Yes.
+
 [Back to top](#top)
 
 <a name="rds-superuser-key" />
 ### 2.3 Upload a superuser API key to the database
 
-First randomly generate a UUID to use as your super API key. You can use the [uuidgen](http://man7.org/linux/man-pages/man1/uuidgen.1.html) program for this, or you can use the following command:
+First randomly generate a UUID to use as your super API key. You can use the [uuidgen](http://man7.org/linux/man-pages/man1/uuidgen.1.html) program for this:
 
 ```bash
-$ < /dev/urandom |
-tr -dc '0-9a-f' |
-fold -w 32 |
-head -n 1 |
-sed 's/\(.\{8\}\)\(.\{4\}\)\(.\{4\}\)\(.\{4\}\)\(.\{12\}\)/\1-\2-\3-\4-\5/'
+$ uuidgen
+ED55F8AD-B657-4637-908D-124D3A7A25A7
 ```
 
 Connect to the database:
 
 ```bash
-psql --dbname=RDS_DB_NAME --host=RDS_HOST --port=5432 --user=RDS_USERNAME
+psql $RDS_DB_NAME --host=$RDS_HOST --port=5432 --user=$RDS_USERNAME
 ```
 
 Insert your password when prompted. Then execute the following command:
 
 ```sql
-INSERT INTO apikeys (uid, vendor_prefix, permission, createdat) VALUES ('$YOUR_UUID','.','super',current_timestamp);
+INSERT INTO apikeys (uid, vendor_prefix, permission, createdat) VALUES ('ED55F8AD-B657-4637-908D-124D3A7A25A7','.','super',current_timestamp);
 ```
 
 You can now disconnect.
