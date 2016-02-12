@@ -49,7 +49,7 @@ HOST/api/schemas/validate/format?schema={ "some": "schema" }
 curl \
   HOST/api/schemas/validate/jsonschema \
   -X GET
-  -H "api_key: your_api_key"
+  -H "apikey: your_apikey"
   --data-urlencode "schema={ \"schema\": \"to be validated\" }"
 ```
 
@@ -87,7 +87,7 @@ HOST/api/schemas/validate/vendor/name/format/version?instance={ "some": "instanc
 curl \
   HOST/api/schemas/validate/com.acme/ad_click/jsonschema/1-0-0 \
   -X GET \
-  -H "api_key: your_api_key" \
+  -H "apikey: your_apikey" \
   --data-urlencode "instance={ \"instance\": \"to be validated\" }"
 ```
 

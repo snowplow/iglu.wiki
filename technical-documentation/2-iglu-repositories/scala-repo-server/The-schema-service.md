@@ -63,7 +63,7 @@ As an example, using the request body:
 curl \
   HOST/api/schemas/com.acme/ad_click/jsonschema/1-0-0 \
   -X POST
-  -H "api_key: your_api_key"
+  -H "apikey: your_apikey"
   -d "{ \"your\": \"json\" }"
 ```
 
@@ -73,7 +73,7 @@ Or, through a query parameter:
 curl \
   HOST/api/schemas/com.acme/ad_click/jsonschema/1-0-0 \
   -X POST
-  -H "api_key: your_api_key"
+  -H "apikey: your_apikey"
   --data-urlencode "schema={ \"your\": \"json\" }"
   -d "isPublic=true"
 ```
@@ -104,7 +104,7 @@ For example:
 curl \
   HOST/api/schemas/com.acme/ad_click/jsonschema/1-0-0 \
   -X PUT \
-  -H "api_key: your_api_key" \
+  -H "apikey: your_apikey" \
   -d "{ \"your\": \"new json\" }"
 ```
 
@@ -124,7 +124,7 @@ request:
 curl \
   HOST/api/schemas/com.acme/ad_click/jsonschema/1-0-0 \
   -X GET \
-  -H "api_key: your_api_key"
+  -H "apikey: your_apikey"
 ```
 
 The JSON response should look like this:
@@ -177,7 +177,7 @@ not need the schema itself:
 curl \
   HOST/api/schemas/com.acme/ad_click/jsonschema/1-0-0 \
   -X GET \
-  -H "api_key: your_api_key" \
+  -H "apikey: your_apikey" \
   -d "filter=metadata"
 ```
 
@@ -220,7 +220,7 @@ HOST/api/schemas/vendor
 curl \
   HOST/api/schemas/com.acme \
   -X GET \
-  -H "api_key: your_api_key"
+  -H "apikey: your_apikey"
 ```
 
 You will get back an array of every schema belonging to this vendor.
@@ -236,7 +236,7 @@ HOST/api/schemas/vendor1,vendor2
 curl \
   HOST/api/schemas/com.acme,uk.co.acme \
   -X GET \
-  -H "api_key: your_api_key"
+  -H "apikey: your_apikey"
 ```
 
 As expected, you will get back every schema belonging to `com.acme` or
@@ -257,7 +257,7 @@ HOST/api/schemas/vendor/name
 curl \
   HOST/api/schemas/com.acme/ad_click \
   -X GET \
-  -H "api_key: your_api_key"
+  -H "apikey: your_apikey"
 ```
 
 Or, get back every version of every format of multiple schemas:
@@ -270,7 +270,7 @@ HOST/api/schemas/vendor/name1,name2
 curl \
   HOST/api/schemas/com.acme/ad_click,ad_impression,ad_conversion \
   -X GET
-  -H "api_key: your_api_key"
+  -H "apikey: your_apikey"
 ```
 
 #### Format-based requests
@@ -286,7 +286,7 @@ HOST/api/schemas/vendor/name/format
 curl \
   HOST/api/schemas/com.acme/ad_click/jsonschema \
   -X GET
-  -H "api_key: your_api_key"
+  -H "apikey: your_apikey"
 ```
 
 If you want to retrieve every version of a schema in multiple formats:
@@ -295,7 +295,7 @@ If you want to retrieve every version of a schema in multiple formats:
 curl \
   HOST/api/schemas/com.acme/ad_click/jsonschema,jsontable \
   -X GET \
-  -H "api_key: your_api_key"
+  -H "apikey: your_apikey"
 ```
 
 #### Version-based requests
@@ -310,7 +310,7 @@ HOST/api/schemas/vendor/name/format/version1,version2
 curl \
   HOST/api/schemas/com.acme/ad_click/jsonschema/1-0-0,1-0-1 \
   -X GET \
-  -H "api_key: your_api_key"
+  -H "apikey: your_apikey"
 ```
 
 #### Combinations
@@ -323,7 +323,7 @@ If you want to retrieve two specific versions of two differents schemas:
 curl \
   HOST/api/schemas/com.acme/ad_click,link_click/jsonschema/1-0-0,1-0-1 \
   -X GET \
-  -H "api_key: your_api_key"
+  -H "apikey: your_apikey"
 ```
 
 If you want to retrieve a specific version of a specific schema in two different
@@ -333,7 +333,7 @@ formats:
 curl \
   HOST/api/schemas/com.acme/ad_click/jsonschema,jsontable/1-0-0 \
   -X GET \
-  -H "api_key: your_api_key"
+  -H "apikey: your_apikey"
 ```
 
 Or let’s say you want to compare your schema with a company which has made their
@@ -343,7 +343,7 @@ schema public:
 curl \
   HOST/api/schemas/com.snowplow.snowplowanalytics,com.acme/ad_click/jsonschema/1-0-0 \
   -X GET \
-  -H "api_key: your_api_key"
+  -H "apikey: your_apikey"
 ```
 
 #### Retrieving multiple disjoint schemas
@@ -359,7 +359,7 @@ HOST/api/schemas/vendor1/name1/format1/version1,vendor2/name2/format2/version2
 curl \
   HOST/api/schemas/com.snowplowanalytics.snowplow/ad_click/jsonschema/1-0-0,com.acme/ad_click/jsonschema/1-0-0 \
   -X GET \
-  -H "api_key: your_api_key"
+  -H "apikey: your_apikey"
 ```
 
 #### Public schemas
@@ -374,7 +374,7 @@ HOST/api/schemas/public
 curl \
   HOST/api/schemas/public \
   -X GET \
-  -H "api_key: your_api_key"
+  -H "apikey: your_apikey"
 ```
 
 #### Metadata filter

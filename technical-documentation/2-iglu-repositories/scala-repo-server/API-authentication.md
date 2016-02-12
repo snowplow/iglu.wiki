@@ -5,7 +5,7 @@
 In order to use both the [schema service](The-schema-service) and the
 [validation service](Schema-validation-and-the-validation-service#service) you
 will need an API key which will have to be passed as a HTTP header named
-`api_key` with each and every one of your request to those services.
+`apikey` with each and every one of your request to those services.
 
 To get those API keys, you will need to request them to the administrator of the
 Iglu repository you are using. This administrator should give you back two keys:
@@ -40,7 +40,7 @@ which starts with `com.acme`:
 curl \
   HOST/api/schemas/com.acme.project1/ad_click/jsonschema/1-0-0 \
   -X POST \
-  -H "api_key: 86da37e8-fdac-406a-8c71-3ae964e75882" \
+  -H "apikey: 86da37e8-fdac-406a-8c71-3ae964e75882" \
   -d "{ \"your\": \"json\" }"
 ```
 
@@ -50,5 +50,5 @@ And you will be able to retrieve this schema with either one of those API keys:
 curl \
   HOST/api/schemas/com.acme.project1/ad_click/jsonschema/1-0-0 \
   -X GET \
-  -H "api_key: 663ee2a1-98a2-4a85-a05b-20f343e4961d"
+  -H "apikey: 663ee2a1-98a2-4a85-a05b-20f343e4961d"
 ```

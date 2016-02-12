@@ -7,7 +7,7 @@ generate API keys for your clients through the API key generation service.
 
 To generate a pair of read and write API keys for a specific vendor prefix
 simply send a `POST` request to this URL using your super API key in an
-`api_key` HTTP header:
+`apikey` HTTP header:
 
 ```
 HOST/api/auth/keygen
@@ -25,7 +25,7 @@ For example, through a query parameter:
 curl \
   HOST/api/auth/keygen \
   -X POST \
-  -H "api_key: your_super_api_key" \
+  -H "apikey: your_super_apikey" \
   -d "vendor_prefix=com.acme"
 ```
 
@@ -53,7 +53,7 @@ For example:
 curl \
   HOST/api/auth/keygen \
   -X DELETE \
-  -H "api_key: your_super_api_key" \
+  -H "apikey: your_super_apikey" \
   -d "key=some-uuid"
 ```
 
@@ -69,7 +69,7 @@ HOST/api/auth/keygen?vendor_prefix=some.vendor.prefix
 curl \
   HOST/api/auth/keygen \
   -X DELETE \
-  -H "api_key: your_super_api_key" \
+  -H "apikey: your_super_apikey" \
   -d "vendor_prefix=some.vendor.prefix"
 ```
 
