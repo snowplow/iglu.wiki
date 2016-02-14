@@ -164,11 +164,11 @@ Now select "Configuration" and edit the "Software Configuration" settings.
 
 Under "Environment Properties", add the following environment properties:
 
-* `RDS_DB_NAME`: the name of your RDS database
-* `RDS_USERNAME`: the username for your RDS database
-* `RDS_PASSWORD`: the password for your RDS database
-* `RDS_HOSTNAME`: the endpoint for your RDS database, without the `:port` on the end
-* `RDS_PORT`: the port for your RDS database, probably 5432
+* `IGLU_PG_DBNAME`: the name of your RDS database
+* `IGLU_PG_USERNAME`: the username for your RDS database
+* `IGLU_PG_PASSWORD`: the password for your RDS database
+* `IGLU_PG_HOSTNAME`: the endpoint for your RDS database, without the `:port` on the end
+* `IGLU_PG_PORT`: the port for your RDS database, probably 5432
 
 __Wait__ for the deployment to finish before continuing.
 
