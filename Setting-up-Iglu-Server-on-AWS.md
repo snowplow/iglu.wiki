@@ -47,6 +47,21 @@ Fill in the "VPC name" field and press the "Create VPC" button in the bottom rig
 
 This will create a VPC with one public subnet that you can launch instances within.  Make sure to write down the VPC ID as we will need to reference this later on.
 
+Next press the "Subnets" button in the sidebar and select the "Create Subnet" button, as we will need two subnets for this tutorial.
+
+* Set the "Name Tag" as `Public subnet 2`.
+* Set the "VPC" to the VPC you just created.
+* Set the availability zone to something different than the first Public Subnet.
+* Set the CIDR block to `10.0.1.0/24`
+* Press "Yes, Create"
+
+Next press the "Route Tables" button in the sidebar.  Next you will need find the Route Table belongs to your VPC and also already has a Subnet Association.
+
+Once you have found the correct Route Table, select it and navigate to the "Subnet Associations" tab.
+
+* Press the "Edit" button.
+* Select the unassociated Subnet and then hit save. 
+
 [Back to top](#top)
 
 <a name="rds-setup" />
