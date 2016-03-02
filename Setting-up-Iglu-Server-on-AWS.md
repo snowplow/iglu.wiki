@@ -57,15 +57,17 @@ This will create a VPC with one public subnet that you can launch instances with
 
 In the EC2 UI, click on "Security Groups" in the column on the left.
 
-Choose "Create Security Group". The name and description of this security group can be anything. You can choose to put it in any VPC, but for this guide we will assume you are using the default VPC.
+Choose "Create Security Group". The name and description of this security group can be anything. Put it into the VPC you created in 2.1 Create a VPC.
 
-Add a new rule to the security group with these parameters:
+Add a new Inbound rule to the security group with these parameters:
 
 * Direction: Inbound
 * Type: PostgresSQL  
 * Protocol: TCP  
 * Port Range: 5432  
 * Source: 0.0.0.0/0
+
+Don't add any Outbound rules.
 
 We will make this security group less permissive later, once we know which sources to whitelist and no longer need to manually insert the initial super API key.
 
@@ -82,7 +84,10 @@ Set DB Engine Version to 9.4.4. Choose the DB Instance Class according to your e
 
 Set the DB Instance Identifier, Master Username and Master Password to strings of your choice. __Make a note__ of these choices as you will need them when configuring the application in ElasticBeanstalk.
 
-On the next screen, Configure Advanced Settings, set the VPC to the one created previously and leave Publicly Accessible as Yes
+On the next screen, Configure Advanced Settings:
+
+* Set the VPC to the one created previously and leave Publicly Accessible as Yes
+* Set the VPC Security Group(s) to the one created previously
 
 [Back to top](#top)
 
