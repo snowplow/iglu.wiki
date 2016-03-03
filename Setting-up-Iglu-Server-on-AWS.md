@@ -19,9 +19,8 @@
   - 5.2. [Tighten RDS security permissions](#tighten-rds-perms)
 - 6. [Testing](#testing)
   - 6.1. [Getting a schema](#test-get)
-  - 6.2. [Adding a schema](#test-put)
+  - 6.2. [Adding a public schema](#test-put)
   - 6.3. [Listing all public schemas](#test-list)
-  - 6.3. [Deleting a schema](#test-delete)
 
 <a name="overview" />
 ## 1. Overview
@@ -41,26 +40,32 @@ We strongly recommend setting up both components of Iglu Server (the database an
 <a name="vpc-wizard" />
 ### 2.1 Create a VPC
 
-Navigate to the VPC UI, click on the "Start VPC Wizard" button then select the "VPC with a Single Public Subnet" option.
+Navigate to the VPC UI, click on the "Create VPC" button.
 
-Fill in the "VPC name" field and press the "Create VPC" button in the bottom right corner.
+On the next screen, fill in the "Name tag". the CIDR block (e.g. `10.0.0.0/16`) and press the "Yes, Create" button in the bottom right corner. Enable DNS Hostnames on the VPC.
 
-This will create a VPC with one public subnet that you can launch instances within.  Make sure to write down the VPC ID as we will need to reference this later on.
+Make sure to write down the VPC ID as we will need to reference this later on.
 
 Next press the "Subnets" button in the sidebar and select the "Create Subnet" button, as we will need two subnets for this tutorial.
 
-* Set the "Name Tag" as `Public subnet 2`.
+* Set the "Name Tag" as `Public subnet 1`.
 * Set the "VPC" to the VPC you just created.
 * Set the availability zone to something different than the first Public Subnet.
-* Set the CIDR block to `10.0.1.0/24`
+* Set the CIDR block to `10.0.0.0/24` or similar
 * Press "Yes, Create"
 
-Next press the "Route Tables" button in the sidebar.  Next you will need find the Route Table belongs to your VPC and also already has a Subnet Association.
+Repeat the above for a second subnet, this time with the CIDR block set to `10.0.1.0/24` or similar.
+
+Next create an Internet Gateway and attach it to your VPC.
+
+Following this press the "Route Tables" button in the sidebar.  Next you will need find the Route Table belongs to your VPC.
 
 Once you have found the correct Route Table, select it and navigate to the "Subnet Associations" tab.
 
 * Press the "Edit" button.
-* Select the unassociated Subnet and then hit save. 
+* Select both of the unassociated Subnet and then hit save. 
+
+You will also need to associate your VPC's Internet Gateway to `0.0.0.0/0` under Routes. 
 
 [Back to top](#top)
 
@@ -133,7 +138,7 @@ Click the Create web server button under "Web Server Environment".
 #### 4.2.3 Environment Type
 
 * Set "Predefined configuration" to "Java"
-* If you want to use Iglu in production, leave "Environment type" as "Load balancing, auto scaling", otherwise switch to "Singel instance"
+* If you want to use Iglu in production, leave "Environment type" as "Load balancing, auto scaling", otherwise switch to "Single instance"
 
 #### 4.2.4 Application Version
 
@@ -184,6 +189,7 @@ Now select "Configuration" and edit the "Software Configuration" settings.
 
 Under "Environment Properties", add the following environment properties:
 
+* `IGLU_PORT`: set this to 5000 for Beanstalk
 * `IGLU_PG_DBNAME`: the name of your RDS database
 * `IGLU_PG_USERNAME`: the username for your RDS database
 * `IGLU_PG_PASSWORD`: the password for your RDS database
@@ -220,6 +226,8 @@ Insert your password when prompted. Then execute the following command:
 ```sql
 INSERT INTO apikeys (uid, vendor_prefix, permission, createdat) VALUES ('ED55F8AD-B657-4637-908D-124D3A7A25A7','.','super',current_timestamp);
 ```
+
+**Please note that the `uid` will be inserted into the database in lower-case.**
 
 You can now disconnect.
 
@@ -262,4 +270,46 @@ $ curl -X GET "${beanstalk_uri}/api/schemas/com.snowplowanalytics.self-desc/sche
   ...
 ```
 
-**ALEX TO ADD**
+[Back to top](#top)
+
+<a name="test-put" />
+### 6.2 Adding a public schema
+
+First we need to create a user who can create schemas for this vendor prefix:
+
+```
+$ curl -X POST "${beanstalk_uri}/api/auth/keygen?vendor_prefix=com.example_company" -H "apikey: ${apikey}"
+{
+  "read" : "223812b2-4c12-4d92-ac31-0b9f84628f1a",
+  "write" : "202ea1eb-7b12-4e0e-ae99-2a0d672feb1b"
+}
+$ wget https://raw.githubusercontent.com/snowplow/example-event-dictionary/master/schemas/com.example_company/example_event/jsonschema/1-0-0
+$ curl -X POST -d @1-0-0 "${beanstalk_uri}/api/schemas/com.example_company/example_event/jsonschema/1-0-0?isPublic=true" -H "apikey: 202ea1eb-7b12-4e0e-ae99-2a0d672feb1b"
+{
+  "status" : 201,
+  "message" : "Schema successfully added",
+  "location" : "/api/schemas/com.example_company/example_event/jsonschema/1-0-0"
+}
+```
+
+[Back to top](#top)
+
+<a name="test-list" />
+### 6.3 Listing all public schemas
+
+The Iglu Server now contains two public JSON Schemas:
+
+```
+$ curl -X GET "${beanstalk_uri}/api/schemas/public"
+[ {
+  "$schema" : "http://json-schema.org/draft-04/schema#",
+  "description" : "Meta-schema for self-describing JSON schema",
+...
+, {
+  "$schema" : "http://iglucentral.com/schemas/com.snowplowanalytics.self-desc/schema/jsonschema/1-0-0#",
+  "description" : "Schema for an example event",
+...
+} ]
+```
+
+[Back to top](#top)
