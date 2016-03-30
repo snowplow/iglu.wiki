@@ -37,3 +37,4 @@ Back to [[Iglu technical documentation]].
 [iglu-repos-img]: technical-documentation/images/iglu-repos.png
 [iglucentral-website]: http://iglucentral.com/
 [snowplow-website]: http://snowplowanalytics.com/
+[snowplow-wiki]: https://github.com/snowplow/snowplow/wiki
