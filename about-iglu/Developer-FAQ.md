@@ -20,9 +20,9 @@ There is no reason why Iglu cannot be extended to support self-describing [XML S
 <a name="authoring"/>
 ## How do I write a self-describing JSON?
 
-As a first step, make sure that you are comfortable creating "plain" JSON Schemas - check out [this great guide] [json-schema-pdf] for details.
+As a first step, make sure that you can operate "plain" JSON Schemas - check out [this great guide] [json-schema-pdf] for details. Nowadays you may not want to write JSON Schema manually, in that case [Schema Guru] [schema-guru] ([Web UI][http://schemaguru.snowplowanalytics.com/]) can be used. It is a tool for automatic JSON Schema derivation, which also can make Schemas self-describing. Schema Guru is pretty intelligent tool, but it's always better to be able to review result Schemas.
 
-Then, read the wiki pages describing:
+Also following wiki pages can be useful:
 
 * [[Self-describing-JSONs]]
 * [[Self-describing-JSON-Schemas]]
@@ -54,6 +54,7 @@ Get in touch with us and ask it! Check out our [[Talk to us]] page for different
 [xml-schema]: http://en.wikipedia.org/wiki/XML_Schema_%28W3C%29
 [avro]: http://avro.apache.org/docs/1.7.6/spec.html
 
+[schema-guru]: https://github.com/snowplow/schema-guru
 [iglu-central-issue-7]: https://github.com/snowplow/iglu-central/issues/7
 [iglu-issue-9]: https://github.com/snowplow/iglu/issues/9
 [json-schema-pdf]: http://spacetelescope.github.io/understanding-json-schema/UnderstandingJSONSchema.pdf
