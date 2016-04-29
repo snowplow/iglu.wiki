@@ -10,9 +10,8 @@
   - 2.2 [Dependencies](#dependencies)
 - 3. [Setup](#setup)
   - 3.1 [Hosting](#hosting)
-  - 3.2 [Maven](#maven)
+  - 3.2 [SBT](#sbt)
   - 3.3 [Gradle](#gradle)
-  - 3.4 [SBT](#sbt)
 
 <a name="overview" />
 ## 1. Overview
