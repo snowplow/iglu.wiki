@@ -6,7 +6,7 @@
 
 - 1. [Overview](#overview)  
 - 2. [Integration options](#integration-options)
-  - 2.1 [Tracker compatibility](#compatibility)  
+  - 2.1 [Compatibility](#compatibility)  
   - 2.2 [Dependencies](#dependencies)
 - 3. [Setup](#setup)
   - 3.1 [Hosting](#hosting)
@@ -20,8 +20,7 @@
 The [Scala client](https://github.com/snowplow/iglu-scala-client) is an Iglu client and schema resolver implemented in Scala.
 
 Setting up the Scala client to use from your own code is straightforward.
-
-Ready? Let's get started.
+For actual examples of initialization you can look at [[Scala client]] page.
 
 [Back to top](#top)
 
@@ -55,14 +54,14 @@ The current version of the Scala client is 0.4.0.
 <a name="sbt" />
 ### 3.2 SBT
 
-The Snowplow Java Tracker is also usable from Scala. Add this to your SBT config:
+Add this to your SBT config:
 
 ```scala
 // Resolvers
 val snowplowRepo = "SnowPlow Repo" at "http://maven.snplow.com/releases/"
 
 // Dependency
-val snowplowTracker = "com.snowplowanalytics"  % "iglu-scala-client"  % "0.4.0"
+val igluClient = "com.snowplowanalytics"  % "iglu-scala-client"  % "0.4.0"
 ```
 
 <a name="gradle" />
@@ -84,7 +83,7 @@ Then add into the same file:
 ```groovy
 dependencies {
     ...
-    // Snowplow Java Tracker
+    // Iglu client
     compile 'com.snowplowanalytics:iglu-scala-client:0.4.0'
 }
 ```

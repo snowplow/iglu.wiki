@@ -53,7 +53,7 @@ Type classes is advanced Scala technique. Basically, by instantiating type class
 In our case this behavior is `extracting SchemaKey` and `attaching SchemaKey`.
 But what is more important that as with usual instances, you can provide several type class instances parametrized by `JValue` type, which means instances of `JValue` can `extract SchemaKey` by different ways.
 
-You probably already noticed that described above entities (`SchemaKey`, `SchemaVer`, `SchemaCriterion`, `SelfDescribing`, `InnateSelfDescribing` are completely detached from what they represent: [Schema](Self-describing-JSON-Schemas) or [data](Self-describing-JSONs) described by Schema. 
+You probably already noticed that described above entities (`SchemaKey`, `SchemaVer`, `SchemaCriterion`, `SelfDescribing`, `InnateSelfDescribing` are completely detached from what they represent: [Schema](Self-describing-JSON-Schemas) or [data](Self-describing-JSONs) described by Schema.
 For example, for following two JSONs we need to use different instances of `InnateSelfDescribing` (or `SelfDescribing` if you just want to extract key):
 
 ```json
@@ -132,6 +132,11 @@ InnateSelfDescribingSchema(key, simpleSchema).normalize == InnateSelfDescribingS
 ## Examples
 
 All example implementations of type class instances and all other features of Iglu Scala Core can be found in test suite.
+
+## Setup
+
+Scala Iglu Core can be used as a depency in Scala and Java projects.
+Artifact has been compiled for Scala 2.10 and 2.11.
 
 Back to [[Iglu core]].
 
