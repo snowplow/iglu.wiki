@@ -57,10 +57,10 @@ Add this to your SBT config:
 
 ```scala
 // Resolvers
-val snowplowRepo = "SnowPlow Repo" at "http://maven.snplow.com/releases/"
+val snowplowRepo = "Snowplow Repo" at "http://maven.snplow.com/releases/"
 
 // Dependency
-val igluClient = "com.snowplowanalytics"  % "iglu-scala-client"  % "0.4.0"
+val igluClient = "com.snowplowanalytics" %% "iglu-scala-client"  % "0.4.0"
 ```
 
 <a name="gradle" />
