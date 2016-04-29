@@ -45,7 +45,7 @@ On the other side, any type with `InnateSelfDescribing` type class instance is a
 To better distinguish `SelfDescribing` and `InnateSelfDescribing` behaviors its better to understand where they're applied.
 
 * `InnateSelfDescribing` is useful in places where we need to construct Self-describing entities (trackers), thus we need to inject `SchemaKey`.
-* `SelfDescribing` is useful in places where we're deconstructing data or Schemas (validation, filtering, shredding), thus we need to extract `SchemaKey`.
+* `SelfDescribing` is useful in places where we're deconstructing [data](Self-Describing-JSONs) or [Schemas](Self-describing-JSON-Schemas) (validation, filtering, shredding), thus we need to extract `SchemaKey`.
 
 ## Generality
 
@@ -53,7 +53,8 @@ Type classes is advanced Scala technique. Basically, by instantiating type class
 In our case this behavior is `extracting SchemaKey` and `attaching SchemaKey`.
 But what is more important that as with usual instances, you can provide several type class instances parametrized by `JValue` type, which means instances of `JValue` can `extract SchemaKey` by different ways.
 
-You probably already noticed that described above entities (`SchemaKey`, `SchemaVer`, `SchemaCriterion`, `SelfDescribing`, `InnateSelfDescribing` are completely detached from what they represent: Schema or data described by Schema. For example, for following two JSONs we need to use different instances of `InnateSelfDescribing` (or `SelfDescribing`):
+You probably already noticed that described above entities (`SchemaKey`, `SchemaVer`, `SchemaCriterion`, `SelfDescribing`, `InnateSelfDescribing` are completely detached from what they represent: [Schema](Self-describing-JSON-Schemas) or [data](Self-describing-JSONs) described by Schema. 
+For example, for following two JSONs we need to use different instances of `InnateSelfDescribing` (or `SelfDescribing` if you just want to extract key):
 
 ```json
 {
@@ -128,7 +129,11 @@ val simpleSchema = parseJson("""{
 InnateSelfDescribingSchema(key, simpleSchema).normalize == InnateSelfDescribingSchema
 ```
 
-Back to [[Iglu technical documentation]].
+## Examples
+
+All example implementations of type class instances and all other features of Iglu Scala Core can be found in test suite.
+
+Back to [[Iglu core]].
 
 [circe]: http://circe.io
 [json4s]: http://json4s.org/
