@@ -31,7 +31,7 @@ Ready? Let's get started.
 <a name="compatibility" />
 ### 2.1 Client compatibility
 
-The Scala client has been compiled against Scala 2.10.
+The Scala client has been compiled against Scala 2.10 and 2.11. However, it has a [scalaz 7.0][scalaz] dependency, which means if your project using Scala 2.11 and scalaz as well you need to use [binary-compatible][scalaz-maven] version of scalaz (7.0.8 is most recent).
 
 [Back to top](#top)
 
@@ -50,7 +50,7 @@ To minimize jar bloat, we have tried to keep external dependencies to a minimum.
 
 The Scala client is published to Snowplow's [hosted Maven repository] [maven-snplow], which should make it easy to add it as a dependency into your own Java app.
 
-The current version of the Scala client is 0.1.0.
+The current version of the Scala client is 0.4.0.
 
 <a name="sbt" />
 ### 3.2 SBT
@@ -62,7 +62,7 @@ The Snowplow Java Tracker is also usable from Scala. Add this to your SBT config
 val snowplowRepo = "SnowPlow Repo" at "http://maven.snplow.com/releases/"
 
 // Dependency
-val snowplowTracker = "com.snowplowanalytics"  % "iglu-scala-client"  % "0.1.0"
+val snowplowTracker = "com.snowplowanalytics"  % "iglu-scala-client"  % "0.4.0"
 ```
 
 <a name="gradle" />
@@ -85,7 +85,7 @@ Then add into the same file:
 dependencies {
     ...
     // Snowplow Java Tracker
-    compile 'com.snowplowanalytics:iglu-scala-client:0.1.0'
+    compile 'com.snowplowanalytics:iglu-scala-client:0.4.0'
 }
 ```
 
@@ -96,3 +96,5 @@ Done? Now read the [Scala client API](Scala-client) to start using the Scala cli
 
 [maven-snplow]: http://maven.snplow.com
 [json4s-repo]: https://github.com/json4s/json4s
+[scalaz]: https://github.com/scalaz/scalaz
+[scalaz-maven]: http://search.maven.org/#search%7Cgav%7C1%7Cg%3A%22org.scalaz%22%20AND%20a%3A%22scalaz_2.11%22
