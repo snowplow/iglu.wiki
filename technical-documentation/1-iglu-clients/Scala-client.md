@@ -2,15 +2,14 @@
 
 [**HOME**](Home) > [**IGLU TECHNICAL DOCUMENTATION**](Iglu-technical-documentation) > [**IGLU CLIENTS**](Iglu clients) > Scala client
 
-This page refers to version 0.1.0 of the Iglu Scala client.
+This page refers to version 0.4.0 of the Iglu Scala client.
 
 ## Contents
 
 - 1. [Overview](#overview)  
 - 2. [Initialization](#init)  
-  - 2.1 [Importing the library](#importing)
-  - 2.2 [Direct initialization](#direct-init)
-  - 2.3 [JSON-based initialization](#json-init)
+  - 2.1 [Direct initialization](#direct-init)
+  - 2.2 [JSON-based initialization](#json-init)
 
 <a name="overview" />
 ## 1. Overview
@@ -24,34 +23,56 @@ This client library should be straightforward to use if you are comfortable with
 
 Assuming you have completed the [[Scala client setup]] for your Scala project, you are now ready to initialize the Scala client.
 
-Rest of guide to come.
-
-Back to [[Iglu clients]].
-
-<a name="importing" />
-### 2.1 Importing the library
+<a name="direct-init" />
+### 2.1 Direct initialization
 
 For now, all interactions are handled through the Scala client's `Resolver` case class.
-
-Import the Scala client's `Resolver` into your Scala code like so:
+You can instantiate it with following code.
 
 ```scala
-
+import com.snowplowanalytics.iglu.client._
+import com.snowplowanalytics.iglu.client.repositories.HttpRepositoryRef
+val igluCentral = RepositoryRefConfig("Iglu central", 0, "com.snowplowanalytics")
+val httpRepository = HttpRepositoryRef(igluCentral, "http://iglucentral.com")
+val resolver = Resolver(500, List(httpRepository))
 ```
 
-That's it - you are now ready to initialize a `Resolver` instance. There are two ways of doing so:
+That's it - you now have a `Resolver` configured similar to our [example configuration][resolver-example].
 
-1. Directly initialize a `Resolver` instance
-2. Use the `parse` method in the `Resolver` singleton to initialize a `Resolver` instance from a JSON configuration
+<a name="json-init" />
+### 2.2 JSON-based initialization
 
-<a name="direct-init" />
-### 2.2 Direct initialization
+Scala Iglu Client uses Json4s library to work with JSON and scalaz to handle errors.
+You can initialize `Resolver` with configuration based on plain JSON.
 
-Section to come.
+```scala
+import scalaz.Validation
+import org.json4s.jackson.parseJson
+import com.snowplowanalytics.iglu.client.Resolver
 
-<a name="direct-init" />
-### 2.3 JSON-based initialization
+val jsonConfiguration: JValue = parseJson("""
+|{
+|  "schema": "iglu:com.snowplowanalytics.iglu/resolver-config/jsonschema/1-0-1",
+|  "data": {
+|    "cacheSize": 500,
+|    "repositories": [
+|      {
+|        "name": "Iglu Central",
+|        "priority": 0,
+|        "vendorPrefixes": [ "com.snowplowanalytics" ],
+|        "connection": {
+|          "http": {
+|            "uri": "http://iglucentral.com"
+|          }
+|        }
+|      }
+|    ]
+|  }
+|}""".stripMargin)
 
-Section to come.
+val resolver: Validation[String, Resolver] = Resolver.parse(jsonConfiguration)
+```
 
 [Back to top](#top)
+
+[resolver-example]: https://github.com/snowplow/iglu/wiki/Iglu-client-configuration#standard-configuration
