@@ -35,6 +35,11 @@ More information can be found in dedicated wiki page: [[SchemaVer]].
 Last core data structure is `SchemaCriterion` which is a default way to filter Self-describing entities.
 Basically it represent `SchemaKey` divided into six parts, where last three (MODEL, REVISION, ADDITION) *can* be unfilled, thus one can match all entities regardless parts which remain unfilled.
 
+### Other
+
+Iglu is still in active development and new data structures may be added soon.
+Next entity added to Iglu will probably be a [format][issue-147] allowing make a guess about `SchemaVer` of data.
+
 `SchemaCriterion` also must contain regular expression, `parse` and `asString` (unfilled parts replaced with asterisks) functions. One other required function is `matches` which accepts `SchemaCriterion` and `SchemaKey` and returning boolean value indicating if key was matched.
 
 ## Implementations
@@ -42,5 +47,7 @@ Basically it represent `SchemaKey` divided into six parts, where last three (MOD
 Currently we have only upcoming [[Scala Iglu Core]] which can be considered as reference implementation.
 Among described above data structures it includes type classes and container classes to improve type-safety.
 These type classes and containers are completely optional in other implementations.
+
+[issue-147]: https://github.com/snowplow/iglu/issues/147
 
 Back to [[Iglu technical documentation]].
