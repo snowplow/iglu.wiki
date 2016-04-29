@@ -31,7 +31,7 @@ Ready? Let's get started.
 <a name="compatibility" />
 ### 2.1 Client compatibility
 
-The Scala client has been compiled against Scala 2.10 and 2.11. However, it has a [scalaz 7.0] dependency, which means if your project using Scala 2.11 and scalaz as well you need to use [binary-compatible][scalaz-maven] version of scalaz.
+The Scala client has been compiled against Scala 2.10 and 2.11. However, it has a [scalaz 7.0][scalaz] dependency, which means if your project using Scala 2.11 and scalaz as well you need to use [binary-compatible][scalaz-maven] version of scalaz.
 
 [Back to top](#top)
 
