@@ -19,14 +19,14 @@ Type classes:
 
 * SelfDescribing
 * InnateSelfDescribing
-* RenderInstance
+* RenderData
 * RenderSchema
 * ToInstance
 * ToSchema
 
 Data structures:
 
-* SelfDescribingInstance
+* SelfDescribingData
 * SelfDescribingSchema
 
 ### SelfDescribing
@@ -124,7 +124,7 @@ val simpleSchema = parseJson("""{
 		"value": { "type": "string" }
 	}
 }""")
-// We can be sure it won't be rendered as instance
+// We can be sure it won't be rendered as data
 InnateSelfDescribingSchema(key, simpleSchema).render == InnateSelfDescribingSchema
 ```
 
