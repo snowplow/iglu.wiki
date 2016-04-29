@@ -19,9 +19,9 @@ Type classes:
 
 * SelfDescribing
 * InnateSelfDescribing
-* RenderData
-* RenderSchema
-* ToInstance
+* NormalizeData
+* NormalizeSchema
+* ToData
 * ToSchema
 
 Data structures:
@@ -51,7 +51,7 @@ To better distinguish `SelfDescribing` and `InnateSelfDescribing` behaviors its 
 
 Type classes is advanced Scala technique. Basically, by instantiating type class trait parametrized by some concrete type `E` you're defining behavior for this type `E` (let's say `JValue`).
 In our case this behavior is `extracting SchemaKey` and `attaching SchemaKey`.
-But what is more important that as with usual instances, you can provide several type class instances parametrized by some `JValue` type, or instances of `JValue` can `extract SchemaKey` by different ways.
+But what is more important that as with usual instances, you can provide several type class instances parametrized by `JValue` type, which means instances of `JValue` can `extract SchemaKey` by different ways.
 
 You probably already noticed that described above entities (`SchemaKey`, `SchemaVer`, `SchemaCriterion`, `SelfDescribing`, `InnateSelfDescribing` are completely detached from what they represent: Schema or data described by Schema. For example, for following two JSONs we need to use different instances of `InnateSelfDescribing` (or `SelfDescribing`):
 
@@ -93,13 +93,13 @@ There's two suggestions to eliminate confusion and increase compile-time relianc
 
 ## Container types
 
-Container types `SelfDescribingSchema` and `SelfDescribingData` are basically pairs of SchemaKey and its data (either instance or Schema itself).
+Container types `SelfDescribingData` and `SelfDescribingSchema` are basically pairs of SchemaKey and its content (either data or Schema itself).
 Using it you can be sure that some compile-time unknown `JValue` will not accidentally turn into JSON Schema and you can safely pass around `InnateSelfDescribingSchema` and `InnateSelfDescribingData`.
 
-To add even more reliability you can mark your instances of `InnateSelfDescribing` as `ToInstance` or `ToSchema` and have `toInstance` or `toSchema` methods respectively.
-Using this methods feels much more safe than simply invoke `getSchemaKey` because it is actually impossible to have in scope `InnateSelfDescribing` instance marked as `ToSchema` and invoke `toInstance`.
+To add even more reliability you can mark your instances of `InnateSelfDescribing` as `ToData` or `ToSchema` and have `toData` or `toSchema` methods respectively.
+Using this methods feels much more safe than simply invoke `getSchemaKey` because it is actually impossible to have in scope `InnateSelfDescribing` instance marked as `ToSchema` and invoke `toData`.
 
-Last two type classes related to container types are: `NormalizeInstance` and `NormalizeSchema`.
+Last two type classes related to container types are: `NormalizeData` and `NormalizeSchema`.
 Having these defined in scope you can bring back container types to its original form:
 
 ```scala
@@ -125,7 +125,7 @@ val simpleSchema = parseJson("""{
 	}
 }""")
 // We can be sure it won't be rendered as data
-InnateSelfDescribingSchema(key, simpleSchema).render == InnateSelfDescribingSchema
+InnateSelfDescribingSchema(key, simpleSchema).normalize == InnateSelfDescribingSchema
 ```
 
 Back to [[Iglu technical documentation]].
