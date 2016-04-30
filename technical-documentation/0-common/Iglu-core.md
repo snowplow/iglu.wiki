@@ -35,7 +35,7 @@ More information can be found in dedicated wiki page: [[SchemaVer]].
 Last core data structure is `SchemaCriterion` which is a default way to filter Self-describing entities.
 Basically it represent `SchemaKey` divided into six parts, where last three (MODEL, REVISION, ADDITION) *can* be unfilled, thus one can match all entities regardless parts which remain unfilled.
 
-`SchemaCriterion` also must contain regular expression, `parse` and `asString` (unfilled parts replaced with asterisks) functions. One other required function is `matches` which accepts `SchemaCriterion` and `SchemaKey` and returning boolean value indicating if key was matched.
+`SchemaCriterion` also must contain regular expression, `parse` and `asString` (unfilled parts replaced with asterisks) functions. One other required function is `matches` which accepts `SchemaCriterion` and `SchemaKey` and returning boolean value indicating if key was matched. Bear in mind that criterions matching versions like `.../*-1-*` or `.../*-*-0` are absolutely valid, they're useful if want to match all initial Schemas.
 
 ### Other
 
