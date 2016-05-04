@@ -18,7 +18,7 @@ We currently have two Iglu "repo" technologies available for deploying your Iglu
 |:-----------------------------------------|:-------------|:-----------------------------------------------------------|:-----------------|
 | [Static repo](Static-repo)               | Remote       | An Iglu repository server structured as a static website   | Production-ready |
 | [JVM-embedded repo](JVM-embedded-repo)   | Embedded     | An Iglu repository embedded in a Java or Scala application | Production-ready |
-| [Scala repository server](Scala-repo-server)    | Remote       | An Iglu repository server structured as a RESTful API      | Beta  |
+| [Scala repository server](Scala-repo)    | Remote       | An Iglu repository server structured as a RESTful API      | Beta  |
 
 <a name="setup" />
 ## 2. Setup your repository technology
