@@ -10,9 +10,9 @@ Scala Iglu Core currently consists of three data structures fundamental for all 
 
 These simple data structures and related functions for parsing and validation must be implemented in any Iglu core library for other programming languages. More detailed explanation can be found on [[Iglu-core]] wiki page.
 
-## Auxiliary features
+## Scala-specific features
 
-Also, scala-core provides few more data structures and type classes making use of core structures more convenient and type-safe.
+Also, scala-core provides few more auxiliary data structures and type classes specific for Scala language, making use of core structures more convenient and type-safe.
 Usage and implementation of these type classes as well as implementation of similar features for other languages are completely optional (if make sense for other languages at all).
 
 Type classes:
