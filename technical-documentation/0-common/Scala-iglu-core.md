@@ -133,12 +133,35 @@ InnateSelfDescribingSchema(key, simpleSchema).normalize == InnateSelfDescribingS
 
 All example implementations of type class instances and all other features of Iglu Scala Core can be found in test suite.
 
+<a name="setup" />
 ## Setup
 
-Scala Iglu Core can be used as a depency in Scala and Java projects.
-Artifact has been compiled for Scala 2.10 and 2.11.
+Scala Iglu Core can be used as a dependency in Scala and Java projects.
+Artifact has been compiled for Scala 2.10 and 2.11. The current version is 0.1.0.
+
+Scala Iglu Core is published to Maven Central and can be added to SBT-project using following configuration:
+
+```scala
+// Dependency
+val igluClient = "com.snowplowanalytics" %% "iglu-core"  % "0.1.0"
+```
+
+The current version of the Iglu Core is 0.1.0.
+
+As well as core entities we also have published instances for Iglu Core type classes for several most popular libraries. 
+So if you are using some particular JSON library, you can add corresponding Iglu implementation. 
+Currently we support following:
+
+```scala
+val igluCirce = "com.snowplowanalytics" %% "iglu-core-circe"  % "0.1.0"
+val igluJson4s = "com.snowplowanalytics" %% "iglu-core-json4s"  % "0.1.0"
+```
+
+All of above artifacts have same version as Iglu Core and should be compatible across all source-compatible versions of their dependencies.
+
 
 Back to [[Iglu core]].
 
 [circe]: http://circe.io
 [json4s]: http://json4s.org/
+[snowplow-maven]: http://maven.snplow.com
