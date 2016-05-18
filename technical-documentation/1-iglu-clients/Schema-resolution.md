@@ -1,6 +1,6 @@
 <a name="top" />
 
-[**HOME**](Home) > [**IGLU TECHNICAL DOCUMENTATION**](Iglu-technical-documentation) > [**IGLU CLIENTS**](Iglu clients) > Schema Resolution Algorithm
+[**HOME**](Home) > [**IGLU TECHNICAL DOCUMENTATION**](Iglu-technical-documentation) > [**IGLU CLIENTS**](Iglu clients) > Schema Resolution
 
 This page describes the Schema resolution algorithm which is standard for all Iglu clients.
 Currently only [Iglu Scala client][scala-client] fully follow this algorithm, while other clients may miss some parts, but we're working on making their behavior consistent.
