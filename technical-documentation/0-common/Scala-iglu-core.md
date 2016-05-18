@@ -10,9 +10,9 @@ Scala Iglu Core currently consists of three data structures fundamental for all 
 
 These simple data structures and related functions for parsing and validation must be implemented in any Iglu core library for other programming languages. More detailed explanation can be found on [[Iglu-core]] wiki page.
 
-## Auxiliary features
+## Scala-specific features
 
-Also, scala-core provides few more data structures and type classes making use of core structures more convenient and type-safe.
+Also, scala-core provides few more auxiliary data structures and type classes specific for Scala language, making use of core structures more convenient and type-safe.
 Usage and implementation of these type classes as well as implementation of similar features for other languages are completely optional (if make sense for other languages at all).
 
 Type classes:
@@ -44,8 +44,10 @@ On the other side, any type with `InnateSelfDescribing` type class instance is a
 
 To better distinguish `SelfDescribing` and `InnateSelfDescribing` behaviors its better to understand where they're applied.
 
-* `InnateSelfDescribing` is useful in places where we need to construct Self-describing entities (trackers), thus we need to inject `SchemaKey`.
-* `SelfDescribing` is useful in places where we're deconstructing [data](Self-Describing-JSONs) or [Schemas](Self-describing-JSON-Schemas) (validation, filtering, shredding), thus we need to extract `SchemaKey`.
+* `InnateSelfDescribing` is useful in applications where we need to construct Self-describing entities (in other words, we need to inject `SchemaKey`). These applications include: Tracking SDKs and Schema-derivation tools.
+* `SelfDescribing` is useful in applications where we're deconstructing [data](Self-Describing-JSONs) or [Schemas](Self-describing-JSON-Schemas) (in other words we need to extract `SchemaKey`). These applications can be anything where we need to validate, filter or shred entities.
+
+Easy to notice that `SelfDescribing` is more widely applicable. That's why it is "weakest" type class, which means it makes less assumptions about data and therefore easier to implement than `InnateSelfDescribing`.
 
 ## Generality
 

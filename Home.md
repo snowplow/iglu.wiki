@@ -5,7 +5,7 @@ A schema repository (sometimes called a registry) is like npm or Maven or git bu
 ## Quick navigation
 
 | About Iglu             | Project & Community              | Setup Guide          | Technical Documentation                  |
-|----------------------------|---------------------------------|-------------------------------|---------------------------|
+|:--------------------------:|:-------------------------------:|:-----------------------------:|:-------------------------:|
 | [[/images/help.png]] | [[/images/users.png]] | [[/images/tools.png]] | [[/images/database.png]] |
 | **[[About Iglu|Iglu-overview]]** | **[[Project & Community|Iglu-project-and-community]]**       | **[[Setup Guide|Setting-up-Iglu]]** | **[[Technical Documentation|Iglu-technical-documentation]]** |
 | Introducing Iglu - why we built it and what it does | About the open-source project, our community and how to contribute | A step-by-step guide to running Iglu | Detailed technical documentation on Iglu |

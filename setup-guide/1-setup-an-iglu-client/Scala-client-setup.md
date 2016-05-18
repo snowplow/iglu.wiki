@@ -10,9 +10,8 @@
   - 2.2 [Dependencies](#dependencies)
 - 3. [Setup](#setup)
   - 3.1 [Hosting](#hosting)
-  - 3.2 [Maven](#maven)
+  - 3.2 [SBT](#sbt)
   - 3.3 [Gradle](#gradle)
-  - 3.4 [SBT](#sbt)
 
 <a name="overview" />
 ## 1. Overview
@@ -58,10 +57,10 @@ Add this to your SBT config:
 
 ```scala
 // Resolvers
-val snowplowRepo = "SnowPlow Repo" at "http://maven.snplow.com/releases/"
+val snowplowRepo = "Snowplow Repo" at "http://maven.snplow.com/releases/"
 
 // Dependency
-val igluClient = "com.snowplowanalytics"  % "iglu-scala-client"  % "0.4.0"
+val igluClient = "com.snowplowanalytics" %% "iglu-scala-client"  % "0.4.0"
 ```
 
 <a name="gradle" />
