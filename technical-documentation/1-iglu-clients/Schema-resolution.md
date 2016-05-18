@@ -41,7 +41,7 @@ Below we'll refer to this hard-coded priority by `classPriority` and to user-def
 Usually, the "safer" registry - the higher `classPriority` it has, so local repositories are more preferable than remote.
 
 <a name="cache" />
-## 1.3 Cache
+### 1.3 Cache
 
 All Iglu clients use internal cache to store registry responses.
 By virtue of it, it is absolutely safe to launch Hadoop/Spark jobs with Iglu client embedded as it will not generate enormous amount of IO calls.
