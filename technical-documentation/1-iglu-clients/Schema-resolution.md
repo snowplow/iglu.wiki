@@ -3,7 +3,7 @@
 [**HOME**](Home) > [**IGLU TECHNICAL DOCUMENTATION**](Iglu-technical-documentation) > [**IGLU CLIENTS**](Iglu clients) > Schema Resolution Algorithm
 
 This page describes the Schema resolution algorithm which is standard for all Iglu clients.
-Currently only [[Iglu Scala client]] fully follow this algorithm, while other clients may miss some parts, but we're working on making their behavior consistent.
+Currently only [Iglu Scala client][scala-client] fully follow this algorithm, while other clients may miss some parts, but we're working on making their behavior consistent.
 
 ## Contents
 
@@ -56,7 +56,7 @@ This eviction it turn happens only if cache map reached its limit (defined in `c
 
 Overall, Schema Resolution algorithm can be described by following flowchart:
 
-[[/images/schema-resolution-algorithm.png]]
+[[/images/schema-resolution-flowchart.png]]
 
 Few important things to note:
 
@@ -81,4 +81,5 @@ Think of it as ascending list of number: `[1,2,3,4]` - smaller will be always fi
 
 [Back to top](#top)
 
+[scala-client]: https://github.com/snowplow/iglu/wiki/Scala-client
 [resolver-config]: https://github.com/snowplow/iglu-central/tree/master/schemas/com.snowplowanalytics.iglu/resolver-config/jsonschema
