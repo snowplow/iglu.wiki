@@ -20,10 +20,10 @@ In above example you can validate registry with `igluctl lint /path/to/schema/re
 
 Few common cases where it can help:
 
-* JSON Schema has inconsistent self-describing information and path on filesystem.
+* JSON Schema has inconsistent self-describing information and path on filesystem
 * JSON Schema has invalid `$schema` keyword. It should be always set to iglu-specific, while users tend to set it to Draft v4 or even to self-referencing Iglu URI
 * JSON Schema is invalid against its standard (empty `required`, string `maximum` and similar)
-* JSON Schema contains properties which are controveral to each other, like `{"type": "integer", "maxLength": 0}` or `{"maximum": 0, "minimum": 10'}`. These schemas are inherently useless as JSON instance they could validate doesn't exist at all.
+* JSON Schema contains properties which contradict each other, like `{"type": "integer", "maxLength": 0}` or `{"maximum": 0, "minimum": 10'}`. These schemas are inherently useless as there is no JSON instance they can validate
 
 Above cases can very hard to spot without specialized tools as they're still valid JSONs and in last case it is even valid JSON Schema!
 
