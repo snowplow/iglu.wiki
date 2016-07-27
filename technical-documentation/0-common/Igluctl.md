@@ -28,7 +28,7 @@ Few common cases where it can help:
 Above cases can very hard to spot without specialized tools as they're still valid JSONs and in last case it is even valid JSON Schema!
 
 `lint` has only one option - `--skip-warnings` which will omit warnings like unknown properties.
-However it is strongly adviced to not use this option.
+However we strongly advise to not use this option.
 
 `igluctl lint` will exit with status code 1 if encounter at least one error.
 
