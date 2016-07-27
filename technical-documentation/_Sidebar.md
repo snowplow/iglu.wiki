@@ -8,6 +8,7 @@
   - [0.3 SchemaVer](SchemaVer)
   - [0.4 Schema resolution](Schema-resolution)
   - [0.5 Iglu core](Iglu-core)
+  - [0.6 Igluctl](Igluctl)
 - [1. Iglu clients](Iglu-clients)
   - [1.1 Scala client](Scala-client)
   - [1.2 Objective C client](ObjC-client)

@@ -2,6 +2,21 @@
 
 [**HOME**](Home) > [**IGLU TECHNICAL DOCUMENTATION**](Iglu-technical-documentation) > Igluctl
 
+This page refers to Igluctl 0.1.0.
+
+## Contents
+
+- 1. [Overview](#overview)  
+- 2. [lint](#lint)  
+- 3. [static generate](#static-generate)
+  - 3.1 [Migrations](#migrations)
+  - 3.2 [Union types](#union-types)
+  - 3.3 [Other options](#other-options)
+- 4. [static push](#static-push)
+
+<a name="overview" />
+## 1. Overview
+
 Iglu provides a CLI application, called igluctl which allows you to perform most common tasks on Iglu registry.
 So far, it consists of two subcommands: `static` and `lint`, whereas former itself contains two subcommands `generate` and `push`, so overall structure of commands looks like following:
 
@@ -11,12 +26,13 @@ So far, it consists of two subcommands: `static` and `lint`, whereas former itse
   * `push` - push set of JSON Schemas from static registry to full-featured (Scala Registry for example) one
 
 
-## lint
+<a name="lint" />
+## 2. lint
 
 `igluctl lint` can check JSON Schemas for various subtle (and not) errors very common for schemaing process.
 
 It should be used against static registry with correct filepaths like `/path/to/schema/registry/schemas/com.acme/event/jsonschema/1-0-0`.
-In above example you can validate registry with `igluctl lint /path/to/schema/registry/schemas/` or `igluctl lint /path/to/schema/` or just `igluctl lint /path/to/schema/registry/schemas/com.acme/event/` in case if you want to check only subset of schemas.
+In above example you can validate registry with `igluctl lint /path/to/schema/registry/schemas/` or `igluctl lint /path/to/schema/registries/` or just `igluctl lint /path/to/schema/registry/schemas/com.acme/event/` in case if you want to check only subset of schemas.
 
 Few common cases where it can help:
 
@@ -32,11 +48,12 @@ However we strongly advise to not use this option.
 
 `igluctl lint` will exit with status code 1 if encounter at least one error.
 
-## static generate
+<a name="static-generate" />
+## 3. static generate
 
 `igluctl static generate` generates DDL files (`CREATE TABLE` statements) and necessary migration scripts (`ALTER TABLE`) for various data storages 
 (for now only [Redshift] [redshift] is supported). 
-This command was previously known as `schema-guru ddl`, but has been moved into iglu in r5 release.
+This command previously was a part of [Schema Guru][schema-guru] and was known as `schema-guru ddl`, but has been moved into iglu in r5 release.
 
 ```bash
 $ ./igluctl static generate {{input}}
@@ -48,7 +65,8 @@ You also can specify directory for output (current dir is used as default):
 $ ./igluctl static generate --output {{ddl_dir}} {{input}}
 ```
 
-### Migrations
+<a name="migrations" />
+### 3.1 Migrations
 
 If you specified as input a directory with several Self-describing JSON Schemas belonging to a single REVISION, Igluctl will also generate a migration scripts.
 So, you can migratte any of previous tables to any of subsequent.
@@ -68,9 +86,10 @@ You will have following migrations as output:
 This migrations (and all subsequent table definitions) are aware of column order and it will never put a new column in the middle of table, 
 so you can safely alter your tables while they belong to a single REVISION.
 
-### Union types
+<a name="union-types" />
+### 3.2 Union types
 
-The most embarrassing part of shifting from dynamic-typed world to static-typed is union types, like this in JSON Schema: ``["integer", "string"]``.
+The most embarrassing part of shifting from dynamic-typed world to static-typed is union types, like following: ``["integer", "string"]``.
 How to represent them in SQL DDL? It's a taught question and we think there's no perfect solution.
 Thus we provide you two options. 
 By default union types will be transformed as most general ``VARCHAR(4096)``.
@@ -78,7 +97,8 @@ But there's another way - you can split column with product types into separate 
 for example property `model` with type `["string", "integer"]` will be transformed into two columns ``mode_string`` and ``model_integer``.
 This behavior can be achieved with `--split-product-types`.
 
-### Other options
+<a name="other-options" />
+### 3.3 Other options
 
 If you're not a Snowplow Platform user, don't use [Self-describing Schema] [self-describing] or just don't want anything Iglu-specific, you can produce raw DDL:
 
@@ -89,21 +109,22 @@ $ ./igluctl static generate --raw {{input}}
 But bear in mind that Self-describing Schemas bring many benefits. 
 For example, raw Schemas will not preserve an order for your columns (it's just impossible!) and also you will not have a migrations.
 
-You may also want to get JSONPaths file for Redshift's **[COPY] [redshift-copy]** command. 
+You may also want to get JSONPaths file for Redshift's [COPY] [redshift-copy] command. 
 It will place ``jsonpaths`` dir alongside with ``sql``:
 
 ```bash
 $ ./igluctl static generate --with-json-paths {{input}}
 ```
 
-If there's no clues about it (like ``maxLength``) 4096 will be used, which is still arbitrary value.
-You can also specify this default value:
+If there's no clues about string length (like ``maxLength``) 4096 will be used as default, which is still arbitrary value.
+You can also specify this your own VARCHAR size used by default:
 
 ```bash
 $ ./igluctl static generate --varchar-size 32 {{input}}
 ```
 
-You can also specify Redshift Schema for your table. For non-raw mode `atomic` used as default.
+You can also specify Redshift Schema for your table (don't confuse database [schema][db-schema] and schemas like JSON).
+For non-raw mode `atomic` used as default.
 
 ```bash
 $ ./igluctl static generate --raw --schema business {{input}}
@@ -118,10 +139,26 @@ To change this behavior you may specify ``--force`` flag.
 $ ./igluctl static generate --force {{input}}
 ```
 
-## static push
+<a name="static-push" />
+## 4. static push
 
-`igluctl static push` 
+`igluctl static push` was previously known as Registry Syncer shell-script (was deleted in r5).
+Using it you can syncronize your static Iglu registry with full-featured Scala Iglu Registry (or any other that can accept HTTP PUT requests).
+In other words, it just uploads JSON Schemas from local machine to remote server.
 
-[issue-147]: https://github.com/snowplow/iglu/issues/147
+It accept three required arguments:
+
+* `host` - Scala Iglu Registry host name or IP address with optional port
+* `apikey` - master API key, used to create temporary write and read keys
+* `path` - path to your static registry
+
+You can find out more about `apikey` and how to get on [Scala Registry Setup Guide][scala-registry-setup].
+
+
+[redshift]: http://docs.aws.amazon.com/redshift/latest/mgmt/welcome.html
+[redshift-copy]: http://docs.aws.amazon.com/redshift/latest/dg/r_COPY.html
+[scala-registry-setup]: https://github.com/snowplow/iglu/wiki/Scala-repo-server-setup
+[db-schema]: http://docs.aws.amazon.com/redshift/latest/dg/r_Schemas_and_tables.html
+[schema-guru]: http://github.com/snowplow/schema-guru
+
 Back to [[Iglu technical documentation]].
-
