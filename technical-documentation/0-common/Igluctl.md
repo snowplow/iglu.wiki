@@ -173,6 +173,7 @@ You can find out more about `apikey` and how to get on [Scala Registry Setup Gui
 
 [redshift]: http://docs.aws.amazon.com/redshift/latest/mgmt/welcome.html
 [redshift-copy]: http://docs.aws.amazon.com/redshift/latest/dg/r_COPY.html
+[self-describing]: https://github.com/snowplow/iglu/wiki/Self-describing-JSON-Schemas
 [self-desc-schema]: http://iglucentral.com/schemas/com.snowplowanalytics.self-desc/schema/jsonschema/1-0-0#
 [scala-registry-setup]: https://github.com/snowplow/iglu/wiki/Scala-repo-server-setup
 [db-schema]: http://docs.aws.amazon.com/redshift/latest/dg/r_Schemas_and_tables.html
