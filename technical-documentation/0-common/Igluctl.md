@@ -7,12 +7,13 @@ This page refers to Igluctl 0.1.0.
 ## Contents
 
 - 1. [Overview](#overview)  
-- 2. [lint](#lint)  
-- 3. [static generate](#static-generate)
-  - 3.1 [Migrations](#migrations)
-  - 3.2 [Union types](#union-types)
-  - 3.3 [Other options](#other-options)
-- 4. [static push](#static-push)
+- 2. [Quickstart](#quickstart)
+- 3. [lint](#lint)  
+- 4. [static generate](#static-generate)
+  - 4.1 [Migrations](#migrations)
+  - 4.2 [Union types](#union-types)
+  - 4.3 [Other options](#other-options)
+- 5. [static push](#static-push)
 
 <a name="overview" />
 ## 1. Overview
@@ -25,9 +26,24 @@ So far, it consists of two subcommands: `static` and `lint`, whereas former itse
   + `generate` - generate DDLs and migrations (only for Redshift now) from set of JSON Schemas
   * `push` - push set of JSON Schemas from static registry to full-featured (Scala Registry for example) one
 
+<a name="start" />
+## 2. Quickstart
+
+Download the latest Igluctl from Bintray:
+
+```bash
+$ wget http://dl.bintray.com/snowplow/snowplow-generic/igluctl_0.1.0.zip
+$ unzip -j igluctl_0.1.0.zip
+```
+
+Now you can use executable fat jar:
+
+```bash
+$ ./igluctl --help
+```
 
 <a name="lint" />
-## 2. lint
+## 3. lint
 
 `igluctl lint` can check JSON Schemas for various subtle (and not) errors very common for schemaing process.
 
@@ -49,7 +65,7 @@ However we strongly advise to not use this option.
 `igluctl lint` will exit with status code 1 if encounter at least one error.
 
 <a name="static-generate" />
-## 3. static generate
+## 4. static generate
 
 `igluctl static generate` generates DDL files (`CREATE TABLE` statements) and necessary migration scripts (`ALTER TABLE`) for various data storages 
 (for now only [Redshift] [redshift] is supported). 
@@ -66,7 +82,7 @@ $ ./igluctl static generate --output {{ddl_dir}} {{input}}
 ```
 
 <a name="migrations" />
-### 3.1 Migrations
+### 4.1 Migrations
 
 If you specified as input a directory with several Self-describing JSON Schemas belonging to a single REVISION, Igluctl will also generate a migration scripts.
 So, you can migratte any of previous tables to any of subsequent.
@@ -87,7 +103,7 @@ This migrations (and all subsequent table definitions) are aware of column order
 so you can safely alter your tables while they belong to a single REVISION.
 
 <a name="union-types" />
-### 3.2 Union types
+### 4.2 Union types
 
 The most embarrassing part of shifting from dynamic-typed world to static-typed is union types, like following: ``["integer", "string"]``.
 How to represent them in SQL DDL? It's a taught question and we think there's no perfect solution.
@@ -98,7 +114,7 @@ for example property `model` with type `["string", "integer"]` will be transform
 This behavior can be achieved with `--split-product-types`.
 
 <a name="other-options" />
-### 3.3 Other options
+### 4.3 Other options
 
 If you're not a Snowplow Platform user, don't use [Self-describing Schema] [self-describing] or just don't want anything Iglu-specific, you can produce raw DDL:
 
@@ -140,7 +156,7 @@ $ ./igluctl static generate --force {{input}}
 ```
 
 <a name="static-push" />
-## 4. static push
+## 5. static push
 
 `igluctl static push` was previously known as Registry Syncer shell-script (was deleted in r5).
 Using it you can syncronize your static Iglu registry with full-featured Scala Iglu Registry (or any other that can accept HTTP PUT requests).
