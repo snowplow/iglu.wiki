@@ -26,7 +26,7 @@ So far, it consists of two subcommands: `static` and `lint`, whereas former itse
   + `generate` - generate DDLs and migrations (only for Redshift now) from set of JSON Schemas
   * `push` - push set of JSON Schemas from static registry to full-featured (Scala Registry for example) one
 
-<a name="start" />
+<a name="quickstart" />
 ## 2. Quickstart
 
 Download the latest Igluctl from Bintray:
@@ -53,9 +53,9 @@ In above example you can validate registry with `igluctl lint /path/to/schema/re
 Few common cases where it can help:
 
 * JSON Schema has inconsistent self-describing information and path on filesystem
-* JSON Schema has invalid `$schema` keyword. It should be always set to iglu-specific, while users tend to set it to Draft v4 or even to self-referencing Iglu URI
+* JSON Schema has invalid `$schema` keyword. It should be always set to [iglu-specific][self-describing-schema], while users tend to set it to Draft v4 or even to self-referencing Iglu URI
 * JSON Schema is invalid against its standard (empty `required`, string `maximum` and similar)
-* JSON Schema contains properties which contradict each other, like `{"type": "integer", "maxLength": 0}` or `{"maximum": 0, "minimum": 10'}`. These schemas are inherently useless as there is no JSON instance they can validate
+* JSON Schema contains properties which contradict each other, like `{"type": "integer", "maxLength": 0}` or `{"maximum": 0, "minimum": 10'}`. These schemas are inherently useless as for some valiators there is no JSON instance they can validate
 
 Above cases can very hard to spot without specialized tools as they're still valid JSONs and in last case it is even valid JSON Schema!
 
@@ -68,7 +68,7 @@ However we strongly advise to not use this option.
 ## 4. static generate
 
 `igluctl static generate` generates DDL files (`CREATE TABLE` statements) and necessary migration scripts (`ALTER TABLE`) for various data storages 
-(for now only [Redshift] [redshift] is supported). 
+(for now only [Redshift][redshift] is supported). 
 This command previously was a part of [Schema Guru][schema-guru] and was known as `schema-guru ddl`, but has been moved into iglu in r5 release.
 
 ```bash
@@ -108,9 +108,9 @@ so you can safely alter your tables while they belong to a single REVISION.
 The most embarrassing part of shifting from dynamic-typed world to static-typed is union types, like following: ``["integer", "string"]``.
 How to represent them in SQL DDL? It's a taught question and we think there's no perfect solution.
 Thus we provide you two options. 
-By default union types will be transformed as most general ``VARCHAR(4096)``.
+First one is default - union types will be transformed as most general ``VARCHAR(4096)``.
 But there's another way - you can split column with product types into separate ones with it's types as postfix, 
-for example property `model` with type `["string", "integer"]` will be transformed into two columns ``mode_string`` and ``model_integer``.
+for example property `model` with type `["string", "integer"]` will be transformed into two columns ``model_string`` and ``model_integer``.
 This behavior can be achieved with `--split-product-types`.
 
 <a name="other-options" />
@@ -123,7 +123,7 @@ $ ./igluctl static generate --raw {{input}}
 ```
 
 But bear in mind that Self-describing Schemas bring many benefits. 
-For example, raw Schemas will not preserve an order for your columns (it's just impossible!) and also you will not have a migrations.
+For example, raw Schemas will not preserve an order for your columns (it's just impossible as it doesn't know about previous revisions) and also you will not have a migrations.
 
 You may also want to get JSONPaths file for Redshift's [COPY] [redshift-copy] command. 
 It will place ``jsonpaths`` dir alongside with ``sql``:
@@ -132,7 +132,7 @@ It will place ``jsonpaths`` dir alongside with ``sql``:
 $ ./igluctl static generate --with-json-paths {{input}}
 ```
 
-If there's no clues about string length (like ``maxLength``) 4096 will be used as default, which is still arbitrary value.
+If there's no clues about string length (like ``maxLength``), 4096 will be used as default, which is still arbitrary value.
 You can also specify this your own VARCHAR size used by default:
 
 ```bash
@@ -173,6 +173,7 @@ You can find out more about `apikey` and how to get on [Scala Registry Setup Gui
 
 [redshift]: http://docs.aws.amazon.com/redshift/latest/mgmt/welcome.html
 [redshift-copy]: http://docs.aws.amazon.com/redshift/latest/dg/r_COPY.html
+[self-desc-schema]: http://iglucentral.com/schemas/com.snowplowanalytics.self-desc/schema/jsonschema/1-0-0#
 [scala-registry-setup]: https://github.com/snowplow/iglu/wiki/Scala-repo-server-setup
 [db-schema]: http://docs.aws.amazon.com/redshift/latest/dg/r_Schemas_and_tables.html
 [schema-guru]: http://github.com/snowplow/schema-guru
