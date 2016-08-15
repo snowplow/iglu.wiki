@@ -170,6 +170,9 @@ It accept three required arguments:
 
 You can find out more about `apikey` and how to get on [Scala Registry Setup Guide][scala-registry-setup].
 
+```bash
+$ ./igluctl static push /path/to/static/registry iglu.acme.com:8822 f81d4fae-7dec-11d0-a765-00a0c91e6bf6
+```
 
 [redshift]: http://docs.aws.amazon.com/redshift/latest/mgmt/welcome.html
 [redshift-copy]: http://docs.aws.amazon.com/redshift/latest/dg/r_COPY.html
