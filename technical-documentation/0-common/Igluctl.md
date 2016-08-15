@@ -164,7 +164,7 @@ In other words, it just uploads JSON Schemas from local machine to remote server
 
 It accept three required arguments:
 
-* `host` - Scala Iglu Registry host name or IP address with optional port
+* `host` - Scala Iglu Registry host name or IP address with optional port. It should conform pattern `host:port` **without** http:// prefix.
 * `apikey` - master API key, used to create temporary write and read keys
 * `path` - path to your static registry
 
