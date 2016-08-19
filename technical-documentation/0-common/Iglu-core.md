@@ -9,7 +9,7 @@ To have consistent data structures and behavior among different applications, we
 ## Basic data structures
 
 All languages have their own unique features and particular Iglu Core implementation may or may not use these features.
-One common rule for all Iglu core implementation is to have as less dependencies as possible, ideally zero.
+One common rule for all Iglu core implementation is to have as little dependencies as possible, ideally zero.
 Another rule is to implement listed below basic data structures (in form of classes, structs, ADTs or any other appropriate form) and functions.
 
 ### SchemaKey
