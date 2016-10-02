@@ -85,7 +85,7 @@ $ ./igluctl static generate --output {{ddl_dir}} {{input}}
 ### 4.1 Migrations
 
 If you specified as input a directory with several Self-describing JSON Schemas belonging to a single REVISION, Igluctl will also generate a migration scripts.
-So, you can migratte any of previous tables to any of subsequent.
+So, you can migrate any of previous tables to any of subsequent.
 
 For example, having following list of Self-describing JSON Schemas as input:
 
