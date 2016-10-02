@@ -43,21 +43,32 @@ $ ./igluctl --help
 ```
 
 <a name="lint" />
-## 3. lint
+## 3. `lint`
 
-`igluctl lint` can check JSON Schemas for various subtle (and not) errors very common for schemaing process.
+`igluctl lint` validates JSON Schemas.
 
-It should be used against static registry with correct filepaths like `/path/to/schema/registry/schemas/com.acme/event/jsonschema/1-0-0`.
-In above example you can validate registry with `igluctl lint /path/to/schema/registry/schemas/` or `igluctl lint /path/to/schema/registries/` or just `igluctl lint /path/to/schema/registry/schemas/com.acme/event/` in case if you want to check only subset of schemas.
+It is designed to be run against schema registries with a folder structure that follows the [iglu-example-schema-registry](https://github.com/snowplow/iglu-example-schema-registry).
 
-Few common cases where it can help:
+You can validate *all* the schemas in the registry:
+
+```
+$ /path/to/igluctl lint /path/to/schema/registry/schemas
+```
+
+Alternatively you can validate an individual schema e.g.:
+
+```
+$ /path/to/igluctl lint /path/to/schema/registry/schemas/com.example_company/example_event/jsonschema/1-0-0
+```
+
+Examples of errors that are identified:
 
 * JSON Schema has inconsistent self-describing information and path on filesystem
 * JSON Schema has invalid `$schema` keyword. It should be always set to [iglu-specific][self-describing-schema], while users tend to set it to Draft v4 or even to self-referencing Iglu URI
 * JSON Schema is invalid against its standard (empty `required`, string `maximum` and similar)
 * JSON Schema contains properties which contradict each other, like `{"type": "integer", "maxLength": 0}` or `{"maximum": 0, "minimum": 10'}`. These schemas are inherently useless as for some valiators there is no JSON instance they can validate
 
-Above cases can very hard to spot without specialized tools as they're still valid JSONs and in last case it is even valid JSON Schema!
+The above cases can very hard to spot without a specialized tool as they are still valid JSONs and in last case it is even valid JSON Schemas - so will validate against a standard JSON schema validator.
 
 `lint` has only one option - `--skip-warnings` which will omit warnings like unknown properties.
 However we strongly advise to not use this option.
@@ -65,10 +76,10 @@ However we strongly advise to not use this option.
 `igluctl lint` will exit with status code 1 if encounter at least one error.
 
 <a name="static-generate" />
-## 4. static generate
+## 4. `static generate`
 
-`igluctl static generate` generates DDL files (`CREATE TABLE` statements) and necessary migration scripts (`ALTER TABLE`) for various data storages 
-(for now only [Redshift][redshift] is supported). 
+`igluctl static generate` generates corresponding [Redshift][redshift] DDL files (`CREATE TABLE` statements) and migration scripts (`ALTER TABLE` statements).
+
 This command previously was a part of [Schema Guru][schema-guru] and was known as `schema-guru ddl`, but has been moved into iglu in r5 release.
 
 ```bash
@@ -82,36 +93,35 @@ $ ./igluctl static generate --output {{ddl_dir}} {{input}}
 ```
 
 <a name="migrations" />
-### 4.1 Migrations
+### 4.1 Generating migration Redshift table scripts to accommodate updated schema versions
 
-If you specified as input a directory with several Self-describing JSON Schemas belonging to a single REVISION, Igluctl will also generate a migration scripts.
-So, you can migrate any of previous tables to any of subsequent.
+If an input directory is specified with several self-describing JSON schemas with a single REVISION, Igluctl will generate migration scripts to update (`ALTER`) Redshift tables for older schema versions to support the latest schema version.
 
-For example, having following list of Self-describing JSON Schemas as input:
+For example, having the following Self-describing JSON Schemas as an input:
 
 * schemas/com.acme/click_event/1-0-0
 * schemas/com.acme/click_event/1-0-1
 * schemas/com.acme/click_event/1-0-2
 
-You will have following migrations as output:
+Igluctl will generate the following migration scripts:
 
 * sql/com.acme/click_event/1-0-0/1-0-1 to alter table from 1-0-0 to 1-0-1
 * sql/com.acme/click_event/1-0-0/1-0-2 to alter table from 1-0-0 to 1-0-2
 * sql/com.acme/click_event/1-0-1/1-0-2 to alter table from 1-0-1 to 1-0-2
 
-This migrations (and all subsequent table definitions) are aware of column order and it will never put a new column in the middle of table, 
-so you can safely alter your tables while they belong to a single REVISION.
+This migrations (and all subsequent table definitions) are aware of column order and will ensure that new columns are added at the end of the table definition. This means that the tables can be updated in-place with single `ALTER TABLE` statements.
 
 <a name="union-types" />
-### 4.2 Union types
+### 4.2 Handling union types
 
-The most embarrassing part of shifting from dynamic-typed world to static-typed is union types, like following: ``["integer", "string"]``.
-How to represent them in SQL DDL? It's a taught question and we think there's no perfect solution.
-Thus we provide you two options. 
-First one is default - union types will be transformed as most general ``VARCHAR(4096)``.
-But there's another way - you can split column with product types into separate ones with it's types as postfix, 
-for example property `model` with type `["string", "integer"]` will be transformed into two columns ``model_string`` and ``model_integer``.
-This behavior can be achieved with `--split-product-types`.
+One of the more problematic scenarios to handle when generating Redshift table definitions is handling `UNION` field types e.g. ``["integer", "string"]``.
+
+How should these be represented in SQL DDL? It's a tough question and we believe there is no perfect solution.
+
+Igluctl provides two options: 
+
+1. Union types will be transformed as most general. In the above example (union of an integer and string type) the corresponding Redshift column will be a ``VARCHAR(4096)``. This is the default behaviour.
+2. Alternative approach: split the column with product types into separate ones with it's types as postfix. In the case of a field with type `["string", "integer"]` two corresponding columns will be generated in Redshift: ``model_string`` and ``model_integer``. To get Igluctl to split columns add the following flag: `--split-product-types`.
 
 <a name="other-options" />
 ### 4.3 Other options
@@ -132,7 +142,8 @@ It will place ``jsonpaths`` dir alongside with ``sql``:
 $ ./igluctl static generate --with-json-paths {{input}}
 ```
 
-If there's no clues about string length (like ``maxLength``), 4096 will be used as default, which is still arbitrary value.
+If there's no clues about string length (e.g. ``maxLength`` specifications in the schema), Igluctl will set the length of `VARCHAR` columns to 4096 by default
+.
 You can also specify this your own VARCHAR size used by default:
 
 ```bash
@@ -158,9 +169,8 @@ $ ./igluctl static generate --force {{input}}
 <a name="static-push" />
 ## 5. static push
 
-`igluctl static push` was previously known as Registry Syncer shell-script (was deleted in r5).
-Using it you can syncronize your static Iglu registry with full-featured Scala Iglu Registry (or any other that can accept HTTP PUT requests).
-In other words, it just uploads JSON Schemas from local machine to remote server.
+
+`igluctl static push` publishes schemas stored locally to a remote [Scala Iglu Registry][scala-iglu-registry].
 
 It accept three required arguments:
 
@@ -181,5 +191,6 @@ $ ./igluctl static push /path/to/static/registry iglu.acme.com:8822 f81d4fae-7de
 [scala-registry-setup]: https://github.com/snowplow/iglu/wiki/Scala-repo-server-setup
 [db-schema]: http://docs.aws.amazon.com/redshift/latest/dg/r_Schemas_and_tables.html
 [schema-guru]: http://github.com/snowplow/schema-guru
+[scala-iglu-registry]: https://github.com/snowplow/iglu/tree/master/2-repositories/scala-repo-server
 
 Back to [[Iglu technical documentation]].
