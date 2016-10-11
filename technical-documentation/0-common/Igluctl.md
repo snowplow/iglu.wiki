@@ -2,7 +2,7 @@
 
 [**HOME**](Home) > [**IGLU TECHNICAL DOCUMENTATION**](Iglu-technical-documentation) > Igluctl
 
-This page refers to Igluctl 0.1.0.
+This page refers to Igluctl 0.2.0.
 
 ## Contents
 
@@ -14,6 +14,7 @@ This page refers to Igluctl 0.1.0.
   - 4.2 [Union types](#union-types)
   - 4.3 [Other options](#other-options)
 - 5. [static push](#static-push)
+- 6. [static s3cp](#static-s3cp)
 
 <a name="overview" />
 ## 1. Overview
@@ -23,8 +24,10 @@ So far, it consists of two subcommands: `static` and `lint`, whereas former itse
 
 * `lint` - validate set of JSON Schemas for syntax and consistency of their properties
 * `static` - work with static Iglu registry
-  + `generate` - generate DDLs and migrations (only for Redshift now) from set of JSON Schemas
+  * `generate` - generate DDLs and migrations (only for Redshift now) from set of JSON Schemas
   * `push` - push set of JSON Schemas from static registry to full-featured (Scala Registry for example) one
+  * `s3cp` - copy JSONPaths or schemas to S3 bucket
+
 
 <a name="quickstart" />
 ## 2. Quickstart
@@ -32,8 +35,8 @@ So far, it consists of two subcommands: `static` and `lint`, whereas former itse
 Download the latest Igluctl from Bintray:
 
 ```bash
-$ wget http://dl.bintray.com/snowplow/snowplow-generic/igluctl_0.1.0.zip
-$ unzip -j igluctl_0.1.0.zip
+$ wget http://dl.bintray.com/snowplow/snowplow-generic/igluctl_0.2.0.zip
+$ unzip -j igluctl_0.2.0.zip
 ```
 
 Now you can use executable fat jar:
@@ -61,6 +64,12 @@ Above cases can very hard to spot without specialized tools as they're still val
 
 `lint` has only one option - `--skip-warnings` which will omit warnings like unknown properties.
 However we strongly advise to not use this option.
+
+Since 0.2.0 version `lint` command has also `--severityLevel` option to
+restrict linting up to certain level of strictness:
+
+* First level (default) - only incorrect schemas refused
+* Second level - string/numeric properties without min/max constraints are refused. This helps to determine if `static generate` command can determine correct restrictions.
 
 `igluctl lint` will exit with status code 1 if encounter at least one error.
 
@@ -143,7 +152,7 @@ You can also specify Redshift Schema for your table (don't confuse database [sch
 For non-raw mode `atomic` used as default.
 
 ```bash
-$ ./igluctl static generate --raw --schema business {{input}}
+$ ./igluctl static generate --raw --dbschema business {{input}}
 ```
 
 Some users do not full rely on Igluctl for DDL generation and edit their DDLs manually.
@@ -167,6 +176,33 @@ It accept three required arguments:
 * `host` - Scala Iglu Registry host name or IP address with optional port
 * `apikey` - master API key, used to create temporary write and read keys
 * `path` - path to your static registry
+
+You can find out more about `apikey` and how to get on [Scala Registry Setup Guide][scala-registry-setup].
+
+<a name="static-s3cp" />
+## 5. static s3cp
+
+`igluctl static s3cp` is basically a wrapper around AWS Java SDK and closely
+follows semantics of `aws s3 cp` command from AWS CLI (you don't have to install
+it!). It enables you to upload JSON Schemas or any other files to chosen S3 
+bucket. Note that it doesn't perform any syntax/linting checks as it suited to
+work like simple cp command.
+
+`igluctl static s3cp` accepts two required arguments and several options:
+
+* `input` - path to your files. Required.
+* `bucket` - S3 bucket name. Required.
+* `s3path` - optional S3 path to prepend your input root. Usually you don't need it.
+* `accessKeyId` - your AWS Access Key Id. This may or or may not be required, depending on your preferred authentication option.
+* `secretAccessKey` - your AWS Secret Access Key. This may or or may not be required, depending on your preferred authentication option.
+* `profile` - your AWS profile name. This may or or may not be required, depending on your preferred authentication option.
+* `region` - AWS S3 region. Default: `us-west-2`
+
+`igluctl static s3cp` tries to closely follow AWS CLI authentication process.
+First it checks if profile name or `accessKeyId`/`secretAccessKey` pair provided and uses it.
+If netither of above provided - it looks into `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` environment variables.
+If above aren't available as well - it ` ~/.aws/config` file.
+If all above failed - it exits with error.
 
 You can find out more about `apikey` and how to get on [Scala Registry Setup Guide][scala-registry-setup].
 
