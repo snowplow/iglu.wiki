@@ -44,7 +44,7 @@ Next entity added to Iglu will probably be a [format][issue-147] allowing make a
 
 ## Implementations
 
-Currently we have only upcoming [[Scala Iglu Core]] which can be considered as reference implementation.
+Currently we have only [[Scala Iglu Core]] which can be considered as reference implementation.
 Among described above data structures it includes type classes and container classes to improve type-safety.
 These type classes and containers are completely optional in other implementations.
 
