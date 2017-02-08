@@ -12,6 +12,7 @@
 - [1. Iglu clients](Iglu-clients)
   - [1.1 Scala client](Scala-client)
   - [1.2 Objective C client](ObjC-client)
+  - [1.3 Ruby client](Ruby-client)
 - [2. Iglu repositories](Iglu-repositories)
   - [2.1 Static repo](Static-repo)
   - [2.2 JVM-embedded repo](JVM-embedded-repo)

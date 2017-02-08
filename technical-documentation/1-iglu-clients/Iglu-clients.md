@@ -21,7 +21,8 @@ There are currently two Iglu client libraries implemented:
 | **Repo server**  | **Description**                                          | **Status**       |
 |:-----------------|:---------------------------------------------------------|:-----------------|
 | [[Scala client]] | An Iglu client and resolver for Scala (2.10 and 2.11)    | Production-ready |
-| [[Objc client]]  | An Iglu client and resolver for OSX (10.9+) & iOS (7+)   | Not-Released     |
+| [[Objc client]]  | An Iglu client and resolver for OSX (10.9+) & iOS (7+)   | Production-ready |
+| [[Ruby client]]  | An Iglu client and resolver for Ruby and JRuby           | Production-ready |
 
 Back to [[Iglu technical documentation]].
 
