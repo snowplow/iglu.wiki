@@ -4,7 +4,7 @@
 
 All Iglu clients are configurable using a standard JSON, which is itself a self-describing JSON. You can check out the JSON Schema here:
 
-[http://iglucentral.com/schemas/com.snowplowanalytics.iglu/resolver-config/jsonschema/1-0-1] [resolver-config-schema]
+[http://iglucentral.com/schemas/com.snowplowanalytics.iglu/resolver-config/jsonschema/1-0-2] [resolver-config-schema]
 
 ## Standard configuration
 
@@ -12,7 +12,7 @@ The standard configuration for a "vanilla" Iglu client which **only** uses Iglu 
 
 ```json
 {
-  "schema": "iglu:com.snowplowanalytics.iglu/resolver-config/jsonschema/1-0-1",
+  "schema": "iglu:com.snowplowanalytics.iglu/resolver-config/jsonschema/1-0-2",
   "data": {
     "cacheSize": 500,
     "repositories": [
@@ -38,7 +38,8 @@ A few notes:
 * `name` and `connection` should be self-evident
 * `priority` and `vendorPrefixes` help the resolver to know which repository to check first for a given schema. For details see Iglu's [[repository resolution algorithm]]
 
-In many cases this standard configuration will be sufficient for your application. For example, you will find this Iglu configuration embedded in the Snowplow [EmrEtlRunner's configuration file] [emr-etl-runner-config].
+In many cases this standard configuration will be sufficient for your application. 
+For example, you will find this Iglu configuration embedded in the Snowplow [EmrEtlRunner's configuration file] [emr-etl-runner-config].
 
 However, if you have [setup your own Iglu repository](Setting-up-an-Iglu-repository), then you will have to update your Iglu client's configuration so that it knows about the new repository. Read on for two examples:
 
@@ -52,7 +53,7 @@ Check out the JSON:
 
 ```json
 {
-  "schema": "iglu:com.snowplowanalytics.iglu/resolver-config/jsonschema/1-0-0",
+  "schema": "iglu:com.snowplowanalytics.iglu/resolver-config/jsonschema/1-0-2",
   "data": {
     "cacheSize": 1000,
     "repositories": [
@@ -95,7 +96,7 @@ Check out the JSON:
 
 ```json
 {
-  "schema": "iglu:com.snowplowanalytics.iglu/resolver-config/jsonschema/1-0-1",
+  "schema": "iglu:com.snowplowanalytics.iglu/resolver-config/jsonschema/1-0-2",
   "data": {
     "cacheSize": 10,
     "repositories": [
@@ -120,5 +121,5 @@ Some notes on this:
 * We have removed Iglu Central entirely - we will only search for schemas in the embedded Acme Iglu Repo
 * The embedded Acme Iglu Repo stores schemas in its host application's `/iglu-embed-path` resource path. See [setting up a JVM embedded repo](JVM-embedded-repo-setup) for an example
 
-[resolver-config-schema]: http://iglucentral.com/schemas/com.snowplowanalytics.iglu/resolver-config/jsonschema/1-0-1
+[resolver-config-schema]: http://iglucentral.com/schemas/com.snowplowanalytics.iglu/resolver-config/jsonschema/1-0-2
 [emr-etl-runner-config]: https://github.com/snowplow/snowplow/blob/master/3-enrich/emr-etl-runner/config/config.yml.sample

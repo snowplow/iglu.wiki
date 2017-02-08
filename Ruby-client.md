@@ -8,9 +8,10 @@ This page refers to version 0.1.0 of the Iglu Ruby client.
 
 - 1. [Overview](#overview)  
 - 2. [Initialization](#init)  
-  - 2.1 [Importing the library](#importing)
-  - 2.2 [JSON-based initialization](#json-init)
-- 3. [Validating JSON](#validation)
+  - 2.1 [Importing the library](#importing)  
+  - 2.2 [JSON-based initialization](#json-init)  
+- 3. [Validating JSON](#validation)  
+
 
 <a name="overview" />
 ## 1. Overview
@@ -27,76 +28,70 @@ Assuming you have completed the [[Ruby client setup]] for your Ruby project, you
 <a name="importing" />
 ### 2.1 Importing the library
 
-All interactions are handled through the ObjC client's `IGLUClient` class.
+All entities can be accessed by importing `iglu-client` package.
+Client is placed in `Iglu::Resolver` module, while core entities are in root `Iglu` module.
 
-Import the header for the client like so:
-
-```objective-c
-#import "IGLUClient.h"
-```
-
-You are now ready to create your Obj-C Client.  
+You are now ready to instantiate a Ruby Client.  
 
 <a name="json-init" />
 ### 2.2 JSON-based initialization
 
-You will need to supply either a resolver-config as an `NSString` or the URL to your resolver-config as an argument for the client.  If a valid resolver-config is not passed in the client will throw an **exception**.
+```ruby
+require 'iglu-client'
 
-To make this step a touch easier we have included several utility functions for getting `NSString's` from URLs and File Paths.
+resolver_config = {:schema => "iglu:com.snowplowanalytics.iglu/resolver-config/jsonschema/1-0-2",
+ :data => {
+   :cacheSize => 500,
+   :repositories => [{:name => "Iglu Central", :priority => 0, :vendorPrefixes => ["com.snowplowanalytics"], :connection => {:http => {:uri => "http://iglucentral.com"}}}]
+  }
+}
 
-For example; grabbing your resolver-config from a local source and creating the client could look like this:
-
-```objective-c
-// Import the Utilities header
-#import "IGLUUtilities.h"
-
-// Create Client
-NSString * resolverAsString = [IGLUUtilities getStringWithFilePath:@"your_iglu_resolver.json" 
-                                                      andDirectory:@"Your_Directory" 
-                                                         andBundle:[NSBundle bundleForClass:[self class]]];
-IGLUClient * client = [[IGLUClient alloc] initWithJsonString:resolverAsString andBundles:nil];
+resolver = Iglu::Resolver.parse(resolver_config)
 ```
 
-To create a client from a URL:
+Note that it is highly recommended to use JSONs as hashes with symbolized keys, you can use `JSON.parse(json, {:symbolized_names => true})` to parse JSON with all keys as symbols instead of strings.
 
-```objective-c
-// The URL is passed as an NSString
-IGLUClient * client = [[IGLUClient alloc] initWithUrlPath:@"https://raw.githubusercontent.com/snowplow/snowplow/master/3-enrich/config/iglu_resolver.json" andBundles:nil];
-```
-
-The `andBundle:` argument of the client init accepts an `NSMutableArray` of bundle objects.  These objects will be used to search for files for any embedded repositories you include.
-
-To add to the available bundles you can use:
-
-```objective-c
-[client addToBundles:yourBundleObject];
-```
 
 [Back to top](#top)
 
 <a name="validation" />
-## 3 Validating JSON
+## 3 Usage
+
+
+## 3.1 Validating JSON
 
 Once you have successfully created a client you can start validating your self-describing JSON.
 
-**NOTE:** All JSONs must first be parsed into an NSDictionary before they can be validated.
-
-To parse your JSON String as an `NSDictionary` you can use `IGLUUtilities` like so:
-
-```objective-c
-NSDictionary * jsonDictionary = [IGLUUtilities parseToJsonWithString:yourStringHere];
+```ruby
+json = resolver_config      # resolver config is plain self-describing JSON!
+resolver.validate(json)     # this will return same `json` value in case of success or throw IgluError in case of any failure
 ```
 
-To validate your JSON:
+Unlike Iglu Scala Client which never throws exceptions and return errors as values, Ruby client uses more common for dynamic languages approach,
+specifically it throws `IgluError` exception on any non-success case, like non-self-describing JSON, not found schema, connection error etc and returns plain value (same self-describing JSON) on success.
 
-```objective-c
-BOOL result = [client validateJson:jsonDictionary];
-```
+### 3.2 Other functionality
 
-The above command is telling the client to:
-* Check the JSON is a valid self-describing JSON
-* Check the JSON validates against it's own schema
+To just lookup schema without any self-describing JSON, you can use `lookup_schema` method, which accepts schema key as object or URI.
 
-Currently the only output from the client will be a `YES` or `NO` response as the underlying library does not support error printing as of yet.
+`iglu-ruby-client` gem also provides entities specific to [Iglu core's][iglu-core].
+Specifically, you can initialize and utilize entities such as schema key, self-describing data, SchemaVer etc.
+Same classes will be included in Iglu Ruby Core library when it'll be released.
+
+Ruby Client supports somewhat similar to [JVM embedded][embedded] registry. 
+It also can be constructed from `embedded` connection using path inside gems and JRuby jars (created using warbler) but it has few important differences with JVM embedded registry:
+
+* It can accept absolute filesystem paths
+* Paths are relative from ruby file where registry is initialized
+* There's no way to automatically merge all embedded registries, each should be created explicitly
+
+Our own's [bootstrap resolver][bootstrap-resolver] can be used as an example on how to use embedded regsitries in Ruby.
 
 [Back to top](#top)
+
+
+[iglu-core]: https://github.com/snowplow/iglu/wiki/Iglu-core
+[embedded]: https://github.com/snowplow/iglu/wiki/JVM-embedded-repo
+[bootstrap-resolver]: https://github.com/snowplow/iglu-ruby-client/blob/release/0.1.0/lib/iglu-client/bootstrap.rb
+
+

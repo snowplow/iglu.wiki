@@ -2,7 +2,7 @@
 
 [**HOME**](Home) > [**IGLU TECHNICAL DOCUMENTATION**](Iglu-technical-documentation) > [**IGLU CLIENTS**](Iglu clients) > Scala client
 
-This page refers to version 0.4.0 of the Iglu Scala client.
+This page refers to version 0.5.0 of the Iglu Scala client.
 
 ## Contents
 
@@ -52,7 +52,7 @@ import com.snowplowanalytics.iglu.client.Resolver
 
 val jsonConfiguration: JValue = parseJson("""
 |{
-|  "schema": "iglu:com.snowplowanalytics.iglu/resolver-config/jsonschema/1-0-1",
+|  "schema": "iglu:com.snowplowanalytics.iglu/resolver-config/jsonschema/1-0-2",
 |  "data": {
 |    "cacheSize": 500,
 |    "repositories": [

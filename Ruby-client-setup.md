@@ -30,6 +30,7 @@ Ready? Let's get started.
 ### 2.1 Client compatibility
 
 The Ruby client was tested with Ruby 2.0 - 2.4 and JRuby 9.0.5.0.
+
 [Back to top](#top)
 
 <a name="dependencies" />
@@ -84,9 +85,9 @@ $ gem build iglu-ruby-client.gemspec
 $ gem install iglu-ruby-client-0.1.0.gem
 ```
 
-Done? Now read the [Ruby client API](Ruby-client) to start using the Ruby client.
+Done? Now read the [Ruby client API](Ruby-client) to start using the Ruby client.  
 
-[Back to top](#top).
+[Back to top](#top).  
 [Back to Iglu setup](Setting-up-Iglu).
 
 [git]: http://git-scm.com/downloads

@@ -27,7 +27,7 @@ Once you have completed this static repo setup, then copy into your `/schemas` s
 Once you have done this, check that your schemas are publically accessible, for example:
 
 ```
-http://iglucentral.acme.com/schemas/com.snowplowanalytics.self-desc/instance/jsonschema/1-0-0
+http://iglucentral.acme.com/schemas/com.snowplowanalytics.self-desc/instance/jsonschema/1-0-2
 ```
 
 ## Update your Iglu client configuration
@@ -38,7 +38,7 @@ Given a standard Iglu client configuration:
 
 ```json
 {
-  "schema": "iglu:com.snowplowanalytics.iglu/resolver-config/jsonschema/1-0-0",
+  "schema": "iglu:com.snowplowanalytics.iglu/resolver-config/jsonschema/1-0-2",
   "data": {
     "cacheSize": 500,
     "repositories": [
@@ -61,7 +61,7 @@ Update it to point to your Iglu Central mirror:
 
 ```json
 {
-  "schema": "iglu:com.snowplowanalytics.iglu/resolver-config/jsonschema/1-0-0",
+  "schema": "iglu:com.snowplowanalytics.iglu/resolver-config/jsonschema/1-0-2",
   "data": {
     "cacheSize": 500,
     "repositories": [
