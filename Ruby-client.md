@@ -10,7 +10,10 @@ This page refers to version 0.1.0 of the Iglu Ruby client.
 - 2. [Initialization](#init)  
   - 2.1 [Importing the library](#importing)  
   - 2.2 [JSON-based initialization](#json-init)  
-- 3. [Validating JSON](#validation)  
+- 3. [Usage](#usage)  
+  - 3.1. [Validating JSONs](#validation)  
+  - 3.2. [Core entities](#core)  
+  - 3.2. [Embedded registry](#embedded)  
 
 
 <a name="overview" />
@@ -54,10 +57,10 @@ Note that it is highly recommended to use JSONs as hashes with symbolized keys, 
 
 [Back to top](#top)
 
-<a name="validation" />
+<a name="usage" />
 ## 3 Usage
 
-
+<a name="validation" />
 ## 3.1 Validating JSON
 
 Once you have successfully created a client you can start validating your self-describing JSON.
@@ -70,13 +73,23 @@ resolver.validate(json)     # this will return same `json` value in case of succ
 Unlike Iglu Scala Client which never throws exceptions and return errors as values, Ruby client uses more common for dynamic languages approach,
 specifically it throws `IgluError` exception on any non-success case, like non-self-describing JSON, not found schema, connection error etc and returns plain value (same self-describing JSON) on success.
 
-### 3.2 Other functionality
-
 To just lookup schema without any self-describing JSON, you can use `lookup_schema` method, which accepts schema key as object or URI.
+
+<a name="core" />
+### 3.2 Core entities
 
 `iglu-ruby-client` gem also provides entities specific to [Iglu core's][iglu-core].
 Specifically, you can initialize and utilize entities such as schema key, self-describing data, SchemaVer etc.
 Same classes will be included in Iglu Ruby Core library when it'll be released.
+
+```ruby
+schema_key = SchemaKey.new("com.acme", "event", "jsonschema", SchemaVer.new(1,0,2))
+# or 
+schema_key = SchemaKey.parse("iglu:com.acme/event/jsonschema/1-0-2")
+```
+
+<a name="embedded" />
+### 3.2 Embedded registry
 
 Ruby Client supports somewhat similar to [JVM embedded][embedded] registry. 
 It also can be constructed from `embedded` connection using path inside gems and JRuby jars (created using warbler) but it has few important differences with JVM embedded registry:
