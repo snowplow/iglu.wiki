@@ -52,7 +52,7 @@ resolver_config = {:schema => "iglu:com.snowplowanalytics.iglu/resolver-config/j
 resolver = Iglu::Resolver.parse(resolver_config)
 ```
 
-Note that it is highly recommended to use JSONs as hashes with symbolized keys, you can use `JSON.parse(json, {:symbolized_names => true})` to parse JSON with all keys as symbols instead of strings.
+Note that it is highly recommended to use JSONs as hashes with symbolized keys, you can use `JSON.parse(json, {:symbolize_names => true})` to parse JSON with all keys as symbols instead of strings.
 
 
 [Back to top](#top)
