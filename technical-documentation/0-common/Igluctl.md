@@ -96,13 +96,13 @@ restrict linting up to certain level of strictness:
 This command previously was a part of [Schema Guru][schema-guru] and was known as `schema-guru ddl`, but has been moved into iglu in r5 release.
 
 ```bash
-$ ./igluctl static generate {{input}}
+$ ./igluctl static generate $INPUT
 ```
 
 You also can specify directory for output (current dir is used as default):
 
 ```bash
-$ ./igluctl static generate --output {{ddl_dir}} {{input}}
+$ ./igluctl static generate --output $DDL_DIR $INPUT
 ```
 
 <a name="migrations" />
@@ -145,7 +145,7 @@ Igluctl provides two options:
 If you're not a Snowplow Platform user, don't use [Self-describing Schema][self-describing] or just don't want anything Iglu-specific, you can produce raw DDL:
 
 ```bash
-$ ./igluctl static generate --raw {{input}}
+$ ./igluctl static generate --raw $INPUT
 ```
 
 But bear in mind that Self-describing Schemas bring many benefits. 
@@ -155,7 +155,7 @@ You may also want to get JSONPaths file for Redshift's [COPY][redshift-copy] com
 It will place ``jsonpaths`` dir alongside with ``sql``:
 
 ```bash
-$ ./igluctl static generate --with-json-paths {{input}}
+$ ./igluctl static generate --with-json-paths $INPUT
 ```
 
 If there's no clues about string length (e.g. ``maxLength`` specifications in the schema), Igluctl will set the length of `VARCHAR` columns to 4096 by default
@@ -163,14 +163,14 @@ If there's no clues about string length (e.g. ``maxLength`` specifications in th
 You can also specify this your own VARCHAR size used by default:
 
 ```bash
-$ ./igluctl static generate --varchar-size 32 {{input}}
+$ ./igluctl static generate --varchar-size 32 $INPUT
 ```
 
 You can also specify Redshift Schema for your table (don't confuse database [schema][db-schema] and schemas like JSON).
 For non-raw mode `atomic` used as default.
 
 ```bash
-$ ./igluctl static generate --raw --dbschema business {{input}}
+$ ./igluctl static generate --raw --dbschema business $INPUT
 ```
 
 Some users do not full rely on Igluctl for DDL generation and edit their DDLs manually.
@@ -179,7 +179,7 @@ Instead Igluctl will print warning that file has been changed manually.
 To change this behavior you may specify ``--force`` flag.
 
 ```bash
-$ ./igluctl static generate --force {{input}}
+$ ./igluctl static generate --force $INPUT
 ```
 
 <a name="static-push" />
