@@ -6,17 +6,18 @@ This page refers to Igluctl 0.2.0.
 
 ## Contents
 
-- 1. [Overview](#overview)  
-- 2. [Quickstart](#quickstart)
-- 3. [lint](#lint)  
-- 4. [static generate](#static-generate)
-  - 4.1 [Migrations](#migrations)
-  - 4.2 [Union types](#union-types)
-  - 4.3 [Other options](#other-options)
-- 5. [static push](#static-push)
-- 6. [static s3cp](#static-s3cp)
+1. [Overview](#overview)  
+2. [Quickstart](#quickstart)
+3. [lint](#lint)  
+4. [static generate](#static-generate)  
+4.1 [Migrations](#migrations)  
+4.2 [Union types](#union-types)  
+4.3 [Other options](#other-options) 
+5. [static push](#static-push)  
+6. [static s3cp](#static-s3cp)  
 
 <a name="overview" />
+
 ## 1. Overview
 
 Iglu provides a CLI application, called igluctl which allows you to perform most common tasks on Iglu registry.
@@ -30,6 +31,7 @@ So far, it consists of two subcommands: `static` and `lint`, whereas former itse
 
 
 <a name="quickstart" />
+
 ## 2. Quickstart
 
 Download the latest Igluctl from Bintray:
@@ -46,6 +48,7 @@ $ ./igluctl --help
 ```
 
 <a name="lint" />
+
 ## 3. `lint`
 
 `igluctl lint` validates JSON Schemas.
@@ -85,6 +88,7 @@ restrict linting up to certain level of strictness:
 `igluctl lint` will exit with status code 1 if encounter at least one error.
 
 <a name="static-generate" />
+
 ## 4. `static generate`
 
 `igluctl static generate` generates corresponding [Redshift][redshift] DDL files (`CREATE TABLE` statements) and migration scripts (`ALTER TABLE` statements).
@@ -102,6 +106,7 @@ $ ./igluctl static generate --output {{ddl_dir}} {{input}}
 ```
 
 <a name="migrations" />
+
 ### 4.1 Generating migration Redshift table scripts to accommodate updated schema versions
 
 If an input directory is specified with several self-describing JSON schemas with a single REVISION, Igluctl will generate migration scripts to update (`ALTER`) Redshift tables for older schema versions to support the latest schema version.
@@ -121,6 +126,7 @@ Igluctl will generate the following migration scripts:
 This migrations (and all subsequent table definitions) are aware of column order and will ensure that new columns are added at the end of the table definition. This means that the tables can be updated in-place with single `ALTER TABLE` statements.
 
 <a name="union-types" />
+
 ### 4.2 Handling union types
 
 One of the more problematic scenarios to handle when generating Redshift table definitions is handling `UNION` field types e.g. ``["integer", "string"]``.
@@ -133,9 +139,10 @@ Igluctl provides two options:
 2. Alternative approach: split the column with product types into separate ones with it's types as postfix. In the case of a field with type `["string", "integer"]` two corresponding columns will be generated in Redshift: ``model_string`` and ``model_integer``. To get Igluctl to split columns add the following flag: `--split-product-types`.
 
 <a name="other-options" />
+
 ### 4.3 Other options
 
-If you're not a Snowplow Platform user, don't use [Self-describing Schema] [self-describing] or just don't want anything Iglu-specific, you can produce raw DDL:
+If you're not a Snowplow Platform user, don't use [Self-describing Schema][self-describing] or just don't want anything Iglu-specific, you can produce raw DDL:
 
 ```bash
 $ ./igluctl static generate --raw {{input}}
@@ -144,7 +151,7 @@ $ ./igluctl static generate --raw {{input}}
 But bear in mind that Self-describing Schemas bring many benefits. 
 For example, raw Schemas will not preserve an order for your columns (it's just impossible as it doesn't know about previous revisions) and also you will not have a migrations.
 
-You may also want to get JSONPaths file for Redshift's [COPY] [redshift-copy] command. 
+You may also want to get JSONPaths file for Redshift's [COPY][redshift-copy] command. 
 It will place ``jsonpaths`` dir alongside with ``sql``:
 
 ```bash
@@ -176,6 +183,7 @@ $ ./igluctl static generate --force {{input}}
 ```
 
 <a name="static-push" />
+
 ## 5. static push
 
 
@@ -187,13 +195,16 @@ It accept three required arguments:
 * `apikey` - master API key, used to create temporary write and read keys
 * `path` - path to your static registry
 
-You can find out more about `apikey` and how to get on [Scala Registry Setup Guide][scala-registry-setup].
+Also it accepts optional `--public` argument which makes schemas available without `apikey` header.
+
+You can find out more about Master API key`and how to get on [Scala Registry Setup Guide][scala-registry-setup].
 
 ```bash
 $ ./igluctl static push /path/to/static/registry iglu.acme.com:8822 f81d4fae-7dec-11d0-a765-00a0c91e6bf6
 ```
 
 <a name="static-s3cp" />
+
 ## 5. static s3cp
 
 `igluctl static s3cp` is basically a wrapper around AWS Java SDK and closely
@@ -221,7 +232,7 @@ If all above failed - it exits with error.
 [redshift]: http://docs.aws.amazon.com/redshift/latest/mgmt/welcome.html
 [redshift-copy]: http://docs.aws.amazon.com/redshift/latest/dg/r_COPY.html
 [self-describing]: https://github.com/snowplow/iglu/wiki/Self-describing-JSON-Schemas
-[self-desc-schema]: http://iglucentral.com/schemas/com.snowplowanalytics.self-desc/schema/jsonschema/1-0-0#
+[self-describing-schema]: http://iglucentral.com/schemas/com.snowplowanalytics.self-desc/schema/jsonschema/1-0-0#
 [scala-registry-setup]: https://github.com/snowplow/iglu/wiki/Scala-repo-server-setup
 [db-schema]: http://docs.aws.amazon.com/redshift/latest/dg/r_Schemas_and_tables.html
 [schema-guru]: http://github.com/snowplow/schema-guru
