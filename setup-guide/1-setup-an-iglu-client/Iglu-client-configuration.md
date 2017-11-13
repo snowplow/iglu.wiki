@@ -36,7 +36,7 @@ A few notes:
 * `cacheSize` determines how many individual schemas we will keep cached in our Iglu client (to save additional lookups)
 * `repositories` is a JSON array of repositories to look up schemas in
 * `name` and `connection` should be self-evident
-* `priority` and `vendorPrefixes` help the resolver to know which repository to check first for a given schema. For details see Iglu's [[repository resolution algorithm]]
+* `priority` and `vendorPrefixes` help the resolver to know which repository to check first for a given schema. For details see Iglu's [repository resolution algorithm](https://github.com/snowplow/iglu/wiki/Schema-resolution#priority)
 
 In many cases this standard configuration will be sufficient for your application. 
 For example, you will find this Iglu configuration embedded in the Snowplow [EmrEtlRunner's configuration file][emr-etl-runner-config].
