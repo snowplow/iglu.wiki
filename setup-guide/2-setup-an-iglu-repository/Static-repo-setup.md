@@ -23,7 +23,7 @@ We host static Iglu registry using Amazon S3, but you can choose any existing we
 
 You need to create a file structure for your JSON Schemas. Please check out the template we provide here:
 
-[https://github.com/snowplow/iglu/tree/master/2-repositories/static-registry/template] [static-repo-template]
+[https://github.com/snowplow/iglu/tree/master/2-repositories/static-registry/template][static-repo-template]
 
 Make the following changes:
 
@@ -40,7 +40,7 @@ Done? Now you are ready to host your files.
 
 ## 3. Host the files in your schema registry
 
-To host your static schema registry, follow the AWS guide, [Host a Static Website on Amazon Web Services] [aws-hosting-guide].
+To host your static schema registry, follow the AWS guide, [Host a Static Website on Amazon Web Services][aws-hosting-guide].
 
 To host your static schema on an alternative webserving platform, please consult the appropriate webserver documentation or talk to your Systems team.
 
