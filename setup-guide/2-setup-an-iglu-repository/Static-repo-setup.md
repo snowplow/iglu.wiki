@@ -12,11 +12,13 @@ Setup is simple:
 4. Update your Iglu client configuration
 
 <a name="choose" />
+
 ## 1. Choose a hosting partner
 
 We host static Iglu registry using Amazon S3, but you can choose any existing webserver your company is already using, such as Apache, IIS or Nginx.
 
 <a name="prepare" />
+
 ## 2. Prepare your files
 
 You need to create a file structure for your JSON Schemas. Please check out the template we provide here:
@@ -35,6 +37,7 @@ Writing JSON Schemas is out of scope for this setup guide - see [[Self-describin
 Done? Now you are ready to host your files.
 
 <a name="host" />
+
 ## 3. Host the files in your schema registry
 
 To host your static schema registry, follow the AWS guide, [Host a Static Website on Amazon Web Services] [aws-hosting-guide].
@@ -42,6 +45,7 @@ To host your static schema registry, follow the AWS guide, [Host a Static Websit
 To host your static schema on an alternative webserving platform, please consult the appropriate webserver documentation or talk to your Systems team.
 
 <a name="client-config" />
+
 ## 4. Update your Iglu client configuration
 
 Finally, update your Iglu client configuration so that it can resolve your new registry.
