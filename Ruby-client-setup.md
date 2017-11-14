@@ -29,7 +29,7 @@ Ready? Let's get started.
 <a name="compatibility" />
 ### 2.1 Client compatibility
 
-The Ruby client was tested with Ruby 2.0 - 2.4 and JRuby 9.0.5.0.
+The Ruby client was tested with Ruby `2.1`, `2.2`, `2.4`, `JRuby 9.0.5.0`  and `JRuby 9.1.6.0`.
 
 [Back to top](#top)
 
