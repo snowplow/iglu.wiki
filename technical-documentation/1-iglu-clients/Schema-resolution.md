@@ -1,20 +1,21 @@
 <a name="top" />
 
-[**HOME**](Home) > [**IGLU TECHNICAL DOCUMENTATION**](Iglu-technical-documentation) > [**IGLU CLIENTS**](Iglu clients) > Schema Resolution
+[**HOME**](Home) > [**IGLU TECHNICAL DOCUMENTATION**](Iglu-technical-documentation) > [**IGLU CLIENTS**](Iglu-clients) > Schema Resolution
 
 This page describes the Schema resolution algorithm which is standard for all Iglu clients.
 Currently only [Iglu Scala client][scala-client] fully follow this algorithm, while other clients may miss some parts, but we're working on making their behavior consistent.
 
 ## Contents
 
-- 1. [Prerequisites](#prerequisites)  
-  - 1.1 [Resolver](#resolver)
-  - 1.2 [Registries](#registries)
-  - 1.3 [Cache](#cache)
-- 2. [Lookup algorithm](#algorithm)  
-- 3. [Registry priority](#priority)  
+1. [Prerequisites](#prerequisites)  
+  1.1 [Resolver](#resolver)  
+  1.2 [Registries](#registries)  
+  1.3 [Cache](#cache)  
+2. [Lookup algorithm](#algorithm)  
+3. [Registry priority](#priority)  
 
 <a name="prerequisites" />
+
 ## 1. Prerequisites
 
 Before going further it is important to understand basic Iglu client configuration and essential concepts like Resolver, Registry (or Repository), Schema.
@@ -24,12 +25,14 @@ Iglu clients are configured via JSON object described in dedicated Schema called
 Here we'll be ussing JSON resolver configuration which is platform independent and most wide-spread.
 
 <a name="resolver" />
+
 ### 1.1 Resolver
 
 Resolver is an primary object of Iglu Client library, which contains all logic necessary to fetch requested Schema from appropriate registry (repository) and cache it properly.
 Resolver has two main properties: cache size (`cacheSize`) and list of registries (`repositories`).
 
 <a name="registries" />
+
 ### 1.2 Registries
 
 **NOTE:** term *repository* was deprecated. *Registry* is default term to use when referring to Schema storage. So far, we've not renamed all occurrences, so for now they can be used interchangeable.
@@ -41,6 +44,7 @@ Below we'll refer to this hard-coded priority by `classPriority` and to user-def
 Usually, the "safer" registry - the higher `classPriority` it has, so local repositories are more preferable than remote.
 
 <a name="cache" />
+
 ### 1.3 Cache
 
 All Iglu clients use internal cache to store registry responses.
@@ -52,6 +56,7 @@ Since Schema was successfuly fetched it will be stored until moment it get evict
 This eviction it turn happens only if cache map reached its limit (defined in `cacheSize`) and particular Schema wasn't requested for longer time than all other.
 
 <a name="algorithm" />
+
 ## 2. Lookup algorithm
 
 Overall, Schema Resolution algorithm can be described by following flowchart:
@@ -65,6 +70,7 @@ Few important things to note:
 * These "missing" and "needToRetry" values in cache are per-registry, not per-schema, which means if `registryA` responded "NotFound" for Schema `iglu:com.acme/event/jsonschema/1-0-0` and `registryB` responded with TimeoutError - resolver will immediately abandon `registryA` and keep try to query `registryB` for 3 more times.
 
 <a name="priority" />
+
 ## 3. Registry priority
 
 For each particular Schema lookup, registries will be prioritized.
