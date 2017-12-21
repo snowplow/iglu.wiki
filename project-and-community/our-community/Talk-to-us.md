@@ -4,6 +4,6 @@
 
 For now all communications are handled via the existing Snowplow channels.
 
-Check out Snowplow's own **[Talk to us] [talk-to-us]** page for different ways of getting in touch.
+Check out Snowplow's own **[Talk to us][talk-to-us]** page for different ways of getting in touch.
 
 [talk-to-us]: https://github.com/snowplow/snowplow/wiki/Talk-to-us
