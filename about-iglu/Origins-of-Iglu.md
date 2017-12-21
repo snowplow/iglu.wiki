@@ -2,13 +2,13 @@
 
 [**HOME**](Home) > [**ABOUT IGLU**](Iglu-overview) > [[Origins of Iglu]]
 
-When we created [Snowplow] [snowplow-wiki] at the beginning of 2012, it didn't need a lot of explanation - as an open source web analytics system, it fitted into a well-understood software category. Iglu is a much more unusual beast - what is a schema repository? Why did we create it? What is it useful for? We will endeavor to answer these questions on this page.
+When we created [Snowplow][snowplow-wiki] at the beginning of 2012, it didn't need a lot of explanation - as an open source web analytics system, it fitted into a well-understood software category. Iglu is a much more unusual beast - what is a schema repository? Why did we create it? What is it useful for? We will endeavor to answer these questions on this page.
 
 ## Our Snowplow use case
 
-We identified the need for a schema repository during our work adding support for unstructured events and custom contexts to [Snowplow] [snowplow-wiki].
+We identified the need for a schema repository during our work adding support for unstructured events and custom contexts to [Snowplow][snowplow-wiki].
 
-We made the design decision that whenever a developer or analyst wanted to send in any JSON to Snowplow, they should first create a [JSON Schema] [json-schema] for that event. (The reasons for that decision are out of scope but covered in [this presentation] [flexible-schemas-post].)
+We made the design decision that whenever a developer or analyst wanted to send in any JSON to Snowplow, they should first create a [JSON Schema][json-schema] for that event. (The reasons for that decision are out of scope but covered in [this presentation][flexible-schemas-post].)
 
 Here is an example JSON Schema for a `video_played` event:
 
