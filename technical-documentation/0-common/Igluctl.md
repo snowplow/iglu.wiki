@@ -2,7 +2,7 @@
 
 [**HOME**](Home) > [**IGLU TECHNICAL DOCUMENTATION**](Iglu-technical-documentation) > Igluctl
 
-This page refers to Igluctl 0.2.0.
+This page refers to Igluctl 0.3.0.
 
 ## Contents
 
@@ -37,14 +37,22 @@ So far, it consists of two subcommands: `static` and `lint`, whereas former itse
 Download the latest Igluctl from Bintray:
 
 ```bash
-$ wget http://dl.bintray.com/snowplow/snowplow-generic/igluctl_0.2.0.zip
-$ unzip -j igluctl_0.2.0.zip
+$ wget http://dl.bintray.com/snowplow/snowplow-generic/igluctl_0.3.0.zip
+$ unzip -j igluctl_0.3.0.zip
 ```
 
 Now you can use executable fat jar:
 
 ```bash
-$ ./igluctl --help
+$ ./igluctl-0.3.0.jar --help
+```
+
+Note that Igluctl supports only JRE/JDK8. Java 7 is not supported and at least `s3cp` does not work with Java 9.
+
+For brevity we'll be refer to it just as `igluctl`, without version, you can rename it as well:
+
+```bash
+$ mv igluctl-0.3.0.jar igluctl
 ```
 
 <a name="lint" />
@@ -84,6 +92,7 @@ restrict linting up to certain level of strictness:
 
 * First level (default) - only incorrect schemas refused
 * Second level - string/numeric properties without min/max constraints are refused. This helps to determine if `static generate` command can determine correct restrictions.
+* Third level - optional fields marked explicitly as `null`s
 
 `igluctl lint` will exit with status code 1 if encounter at least one error.
 

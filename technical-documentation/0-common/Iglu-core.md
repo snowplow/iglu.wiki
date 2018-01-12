@@ -14,7 +14,7 @@ Another rule is to implement the required basic data structures (in form of clas
 
 ### SchemaKey
 
-This data structure contains information about Schema for Self-describing entity. Where "entity" can be: JSON data, JSON Schema itself or data/schema for any datatype that can be self-describing.
+This data structure contains information about Self-describing datum, such as Snowplow unstructured event or context.
 
 It also should have related `parse` functions, which can parse `SchemaKey` from most common representation - Iglu URI (string with form of `iglu:com.acme/someschema/format/1-0-0`) and Iglu path (same, but without `iglu:` protocol part). Reverse `asString` function required as well.
 
@@ -22,11 +22,19 @@ This also can include appropriate regular expressions to extract and validate sc
 
 More information can be found in [[Self-describing JSON Schemas]] and [[Self-describing JSONs]] wiki pages.
 
+### SchemaMap
+
+This is almost isomorphic entity to `SchemaKey`, which also contains same information: vendor, name, format and version.
+But unlike `SchemaKey` it supposed to be attached only to Schemas instead of datums.
+In schemas same information usually has different representation and also version is always *full* opposed to datum's possibly *partial*.
+
 ### SchemaVer
 
-This is a part of `SchemaKey` with information about semantic Schema version, basically triplet of MODEL, REVISION, ADDITION.
+This is a part of `SchemaKey` and `SchemaMap` with information about semantic Schema version, basically triplet of MODEL, REVISION, ADDITION.
 
 Like, `SchemaKey` it should contain `parse` function with regular expressions as well as `asString` method.
+
+It can either *full* (e.g. `1-2-0`) or *partial* (e.g. `1-?-?`) suited for schema inference.
 
 More information can be found in dedicated wiki page: [[SchemaVer]].
 
