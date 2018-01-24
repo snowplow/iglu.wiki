@@ -15,7 +15,7 @@ You can choose to either:
 
 ## 2.1 Download the executable jarfile
 
-To get a local copy you can download the jarfile directly from **TO BE DEFINED**
+To get a local copy you can download the jarfile directly from [bintray](http://dl.bintray.com/snowplow/snowplow-generic/)
 
 ## 2.2 Compile from source
 
