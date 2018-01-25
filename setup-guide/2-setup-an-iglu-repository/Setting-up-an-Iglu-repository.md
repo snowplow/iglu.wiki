@@ -10,6 +10,7 @@ So far we support two types of Iglu repository:
 [[Iglu Central]] is an example of a hosted repository.
 
 <a name="choose" />
+
 ## 1. Choose a repository technology
 
 We currently have two Iglu "repo" technologies available for deploying your Iglu repository - follow the links to find out more:
@@ -21,6 +22,7 @@ We currently have two Iglu "repo" technologies available for deploying your Iglu
 | [Scala repository server](Scala-repo)    | Remote       | An Iglu repository server structured as a RESTful API      | Beta  |
 
 <a name="setup" />
+
 ## 2. Setup your repository technology
 
 1. [Setup a static repo](Static-repo-setup)
@@ -28,6 +30,7 @@ We currently have two Iglu "repo" technologies available for deploying your Iglu
 3. [Setup a Scala repository server](Scala-repo-server-setup)
 
 <a name="client-config" />
+
 ## 3. Update your Iglu client configuration
 
 Next, update your Iglu client configuration so that it can resolve your new repository.
