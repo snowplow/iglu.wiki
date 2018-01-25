@@ -5,6 +5,7 @@
 The schema service lets you interact with schemas with simple HTTP requests.
 
 <a name="post" />
+
 ### 1.1 POST requests
 
 Send a `POST` request to the schema service to publish new schemas to your
@@ -89,6 +90,7 @@ If everything works, you should get a JSON response like this one:
 ```
 
 <a name="put" />
+
 ### 1.2 PUT requests
 
 You can correct a possible mistake you would have made in a schema with a `PUT`
@@ -115,6 +117,7 @@ validated as a self-describing schema, you can learn more in the
 [schema validation wiki page](Schema-validation-and-the-validation-service).
 
 <a name="get" />
+
 ### 1.3 Single GET requests
 
 You can retrieve a schema previously added to the repository by making a `GET`
@@ -134,10 +137,10 @@ The JSON response should look like this:
   "$schema": "http://iglucentral.com/schemas/com.snowplowanalytics.self-desc/schema/jsonschema/1-0-0#",
   "description": "Schema for an Acme Inc ad click event",
   "self": {
-  "vendor": "com.acme",
-  "name": "ad_click",
-  "format": "jsonschema",
-  "version": "1-0-0"
+    "vendor": "com.acme",
+    "name": "ad_click",
+    "format": "jsonschema",
+    "version": "1-0-0"
   },
   "type": "object",
   "properties": {
@@ -202,6 +205,7 @@ You should get back:
 ```
 
 <a name="get" />
+
 ### 1.4 Multiple GET requests
 
 You can also retrieve multiple schemas in a single `GET` request, there are a
@@ -383,6 +387,7 @@ You can also add the aforementioned `filter=metadata` query parameter if you do
 not need whole schemas to any of the preceeding requests.
 
 <a name="swagger" />
+
 ### 1.5 Swagger support
 
 We have added [Swagger](https://helloreverb.com/developers/swagger) support to
