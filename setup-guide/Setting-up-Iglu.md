@@ -6,6 +6,7 @@ There are two potential steps in setting up Iglu - you may choose to either or b
 2. [Setup a repository](#step2)
 
 <a name="step1" />
+
 ## Step 1: Setup an Iglu client
 
 Iglu clients are used for interacting with Iglu server repos and for resolving schemas in embedded and remote Iglu schema repositories.
@@ -15,6 +16,7 @@ Iglu clients are used for interacting with Iglu server repos and for resolving s
 Already setup your Iglu client? Then also check out [step 2: setup a repository](#step2).
 
 <a name="step2" />
+
 ## Step 2: Setup an Iglu repository
 
 An Iglu repository acts as a store for data schemas, initially JSON Schemas.
