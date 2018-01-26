@@ -200,7 +200,7 @@ $ ./igluctl static generate --force $INPUT
 
 It accept three required arguments:
 
-* `host` - Scala Iglu Registry host name or IP address with optional port. It should conform pattern `host:port` **without** http:// prefix.
+* `host` - Scala Iglu Registry host name or IP address with optional port and endpoint. It should conform pattern `host:port/path` (or just `host`) **without** http:// prefix.
 * `apikey` - master API key, used to create temporary write and read keys
 * `path` - path to your static registry
 
@@ -209,7 +209,7 @@ Also it accepts optional `--public` argument which makes schemas available witho
 You can find out more about Master API key`and how to get on [Scala Registry Setup Guide][scala-registry-setup].
 
 ```bash
-$ ./igluctl static push /path/to/static/registry iglu.acme.com:8822 f81d4fae-7dec-11d0-a765-00a0c91e6bf6
+$ ./igluctl static push /path/to/static/registry iglu.acme.com:80/iglu-server f81d4fae-7dec-11d0-a765-00a0c91e6bf6
 ```
 
 <a name="static-s3cp" />
