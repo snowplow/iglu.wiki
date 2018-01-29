@@ -187,6 +187,18 @@ To change this behavior you may specify ``--force`` flag.
 $ ./igluctl static generate --force $INPUT
 ```
 
+It is possible to forget about ownership once table is created. It could be achieved within igluctl as following.
+
+```bash
+$ ./igluctl static generate $INPUT --set-owner <owner>
+```
+
+igluctl also has an option `--no-header` which will not place header comments into output DDL.
+
+```bash
+$ ./igluctl static generate $INPUT --no-header
+```
+
 <a name="static-push" />
 
 ## 5. static push
