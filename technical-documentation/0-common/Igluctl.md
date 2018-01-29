@@ -2,7 +2,7 @@
 
 [**HOME**](Home) > [**IGLU TECHNICAL DOCUMENTATION**](Iglu-technical-documentation) > Igluctl
 
-This page refers to Igluctl 0.3.0.
+This page refers to Igluctl 0.4.0.
 
 ## Contents
 
@@ -148,7 +148,7 @@ Igluctl provides two options:
 
 ### 4.3 Missing schema versions
 
-As of version 0.4.0, `static generate` command will check versions of schemas inside `input` as following:
+`static generate` command will check versions of schemas inside `input` as following:
 
 *  If user specified folder and one of schemas has no 1-0-0 or misses any other schemas in between (like it has 1-0-0 and 1-0-2) - refuse to do anything (but proceed with --force option)
 * If user specified full path to file with schema and this file is not 1-0-0 - just print a warning
