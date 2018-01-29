@@ -84,15 +84,11 @@ Examples of errors that are identified:
 
 The above cases can very hard to spot without a specialized tool as they are still valid JSONs and in last case it is even valid JSON Schemas - so will validate against a standard JSON schema validator.
 
-`lint` has only one option - `--skip-warnings` which will omit warnings like unknown properties.
-However we strongly advise to not use this option.
+`lint` has two options:
+* `--skip-warnings` which will omit warnings like unknown properties. However we strongly advise to not use this option.
+* `--skip-checks` which will lint without specified linters, given comma separated. By default, all linters are included. To see available linters and their explanations, ```$ /path/to/igluctl --help```
 
-Since 0.2.0 version `lint` command has also `--severityLevel` option to
-restrict linting up to certain level of strictness:
-
-* First level (default) - only incorrect schemas refused
-* Second level - string/numeric properties without min/max constraints are refused. This helps to determine if `static generate` command can determine correct restrictions.
-* Third level - optional fields marked explicitly as `null`s
+**--severityLevel option is deprecated as of version 0.4.0**
 
 `igluctl lint` will exit with status code 1 if encounter at least one error.
 
