@@ -10,9 +10,10 @@ This page refers to Igluctl 0.3.0.
 2. [Quickstart](#quickstart)
 3. [lint](#lint)  
 4. [static generate](#static-generate)  
-4.1 [Migrations](#migrations)  
-4.2 [Union types](#union-types)  
-4.3 [Other options](#other-options) 
+4.1 [Migrations](#migrations)<br>
+4.2 [Union types](#union-types)<br>
+4.3 [Missing schema versions](#missing-versions)<br>
+4.4 [Other options](#other-options)<br>
 5. [static push](#static-push)  
 6. [static s3cp](#static-s3cp)  
 
@@ -145,7 +146,15 @@ Igluctl provides two options:
 
 <a name="other-options" />
 
-### 4.3 Other options
+### 4.3 Missing schema versions
+
+As of version 0.4.0, `static generate` command will check versions of schemas inside `input` as following:
+
+*  If user specified folder and one of schemas has no 1-0-0 or misses any other schemas in between (like it has 1-0-0 and 1-0-2) - refuse to do anything (but proceed with --force option)
+* If user specified full path to file with schema and this file is not 1-0-0 - just print a warning
+* If user specified full path to file with schema and it is 1-0-0 - all good
+
+### 4.4 Other options
 
 If you're not a Snowplow Platform user, don't use [Self-describing Schema][self-describing] or just don't want anything Iglu-specific, you can produce raw DDL:
 
