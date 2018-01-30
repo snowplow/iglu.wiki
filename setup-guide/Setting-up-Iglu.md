@@ -1,4 +1,4 @@
-[**HOME**](Home) > [**SNOWPLOW SETUP GUIDE**](Setting-up-Snowplow)
+[**HOME**](Home) > [**Setting up Iglu**](Setting-up-Iglu)
 
 There are two potential steps in setting up Iglu - you may choose to either or both of them:
 

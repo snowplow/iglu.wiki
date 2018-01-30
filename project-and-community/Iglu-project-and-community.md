@@ -1,6 +1,6 @@
 <a name="top" />
 
-[**HOME**](Home) > [[Project and community](Iglu-project-and-community)
+[**HOME**](Home) > [Project and community](Iglu-project-and-community)
 
 The Snowplow Analytics team works with the open source community to deliver Iglu, the first schema repository for JSON Schema. We are proud to be involved in developing, releasing and nurturing open source projects, helping to build and sustain communities (of analysts as well as coders) around them.
 
@@ -14,8 +14,8 @@ Using Iglu in your open source project or company? Add yourself [to our list](Ou
 
 ## Improve Iglu
 
-* [Ticket system] [issues] - report bugs and make feature requests
-* [Iglu wiki] [wiki] - fork it to contribute documentation
+* [Ticket system][issues] - report bugs and make feature requests
+* [Iglu wiki][wiki] - fork it to contribute documentation
 
 [issues]: https://github.com/snowplow/iglu/issues
 [wiki]: https://github.com/snowplow/iglu/wiki
