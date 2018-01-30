@@ -5,6 +5,7 @@
 Iglu is built on a set of technical design decisions which are documented in this section. It is this set of design decisions that allow Iglu clients and repositories to interoperate.
 
 <a name="aspects" />
+
 ## Common architecture aspects
 
 Please review the following design documents:

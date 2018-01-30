@@ -22,7 +22,7 @@ http://iglucentral.acme.com
 
 Once you have completed this static repo setup, then copy into your `/schemas` sub-folder **all** of the schemas that you can find in GitHub here:
 
-[https://github.com/snowplow/iglu-central/tree/master/schemas] [iglu-central-repos]
+[https://github.com/snowplow/iglu-central/tree/master/schemas][iglu-central-repos]
 
 Once you have done this, check that your schemas are publically accessible, for example:
 
