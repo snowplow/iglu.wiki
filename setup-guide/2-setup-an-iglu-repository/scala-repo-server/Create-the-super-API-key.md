@@ -10,7 +10,7 @@ super API key manually to the database.
 
 ```sql
 insert into apikeys (uid, vendor_prefix, permission, createdat)
-values ('an-uuid', '.', 'super', current_timestamp);
+values ('an-uuid', '*', 'super', current_timestamp);
 ```
 
 Thanks to this super API key you will be able to use the API key generation
