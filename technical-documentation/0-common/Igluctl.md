@@ -83,7 +83,7 @@ The above cases can very hard to spot without a specialized tool as they are sti
 * `--skip-warnings` which will omit warnings like unknown properties. However we strongly advise to not use this option.
 * `--skip-checks` which will lint without specified linters, given comma separated. To see available linters and their explanations, ```$ /path/to/igluctl --help```
 
-Below are two groups of linters; allowed to be skipped and not allowed to be skipped. By default, all of them are enabled but igluctl users can skip any combination of `rootObject`, `unknownFormats`, `numericMinMax`, `stringLength`, `optionalNull`, `description` through --skip-checks.    
+Below are two groups of linters; allowed to be skipped and not allowed to be skipped. By default, all of them are enabled but igluctl users can skip any combination of `rootObject`, `unknownFormats`, `numericMinMax`, `stringLength`, `optionalNull`, `description` through `--skip-checks`.    
 
 Igluctl let you skip below checks;
 
