@@ -14,6 +14,7 @@
   - 3.3 [Gradle](#gradle)
 
 <a name="overview" />
+
 ## 1. Overview
 
 The [Scala client](https://github.com/snowplow/iglu-scala-client) is an Iglu client and schema resolver implemented in Scala.
@@ -24,9 +25,11 @@ For actual examples of initialization you can look at [[Scala client]] page.
 [Back to top](#top)
 
 <a name="integration-options" />
+
 ## 2. Integration options
 
 <a name="compatibility" />
+
 ### 2.1 Client compatibility
 
 The Scala client has been compiled against Scala 2.10 and 2.11. However, it has a [scalaz 7.0][scalaz] dependency, which means if your project using Scala 2.11 and scalaz as well you need to use [binary-compatible][scalaz-maven] version of scalaz (7.0.8 is most recent).
@@ -34,6 +37,7 @@ The Scala client has been compiled against Scala 2.10 and 2.11. However, it has 
 [Back to top](#top)
 
 <a name="dependencies" />
+
 ### 2.2 Dependencies
 
 To minimize jar bloat, we have tried to keep external dependencies to a minimum. The main dependencies are on Jackson and JSON Schema-related libraries.
@@ -41,9 +45,11 @@ To minimize jar bloat, we have tried to keep external dependencies to a minimum.
 [Back to top](#top)
 
 <a name="setup" />
+
 ## 3. Setup
 
 <a name="hosting" />
+
 ### 3.1 Hosting
 
 The Scala client is published to Snowplow's [hosted Maven repository] [maven-snplow], which should make it easy to add it as a dependency into your own Java app.
@@ -51,6 +57,7 @@ The Scala client is published to Snowplow's [hosted Maven repository] [maven-snp
 The current version of the Scala client is 0.4.0.
 
 <a name="sbt" />
+
 ### 3.2 SBT
 
 Add this to your SBT config:
@@ -64,6 +71,7 @@ val igluClient = "com.snowplowanalytics" %% "iglu-scala-client"  % "0.4.0"
 ```
 
 <a name="gradle" />
+
 ### 3.3 Gradle
 
 If you are using Gradle instead of SBT, then add our Maven repository in your `build.gradle` file:
