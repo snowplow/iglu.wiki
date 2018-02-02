@@ -1,6 +1,6 @@
 <a name="top" />
 
-[**HOME**](Home) > [**IGLU SETUP GUIDE**](../Setting-up-Iglu) > Setting up an Iglu client
+[**HOME**](Home) > [**IGLU SETUP GUIDE**](Setting-up-Iglu) > Setting up an Iglu client
 
 Iglu clients are used to interact with Iglu servers and to resolve schemas in embedded and remote Iglu schema repositories.
 
@@ -32,4 +32,4 @@ Now you have installed your Iglu client, you need to configure it.
 
 Checkout the [[Iglu client configuration]] page to see how to do this.
 
-Back to [Iglu setup](../Setting-up-Iglu).
+Back to [Iglu setup](Setting-up-Iglu).
