@@ -4,11 +4,11 @@
 
 ## Copyright
 
-Iglu is copyright 2014 Snowplow Analytics Ltd.
+Iglu is copyright 2014-2018 Snowplow Analytics Ltd.
 
 ## License
 
-The Iglu project is licensed under the [Apache License, Version 2.0] [license] (the "License");
+The Iglu project is licensed under the [Apache License, Version 2.0][license] (the "License");
 you may not use this software except in compliance with the License.
 
 Unless required by applicable law or agreed to in writing, software
@@ -25,6 +25,6 @@ The Iglu team curate some third-party client and server implementations by git-s
 
 Please note that third-party, git-submoduled contributions to Snowplow remain the copyright of their respective authors.
 
-Third-party, git-submoduled contributions may be released under a different license to [Apache License, Version 2.0] [license]; please consult the licensing information in their original GitHub repositories for confirmation.
+Third-party, git-submoduled contributions may be released under a different license to [Apache License, Version 2.0][license]; please consult the licensing information in their original GitHub repositories for confirmation.
 
 [license]: http://www.apache.org/licenses/LICENSE-2.0
