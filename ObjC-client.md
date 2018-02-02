@@ -13,6 +13,7 @@ This page refers to version 0.1.0 of the Iglu ObjC client.
 - 3. [Validating JSON](#validation)
 
 <a name="overview" />
+
 ## 1. Overview
 
 The [Iglu Objc client](https://github.com/snowplow/iglu-objc-client) allows you to resolve JSON Schemas from embedded and remote repositories. It does not yet let you write to repositories in any way (e.g. you can't publish new schemas to an Iglu repository).
@@ -20,11 +21,13 @@ The [Iglu Objc client](https://github.com/snowplow/iglu-objc-client) allows you 
 This client library should be straightforward to use if you are comfortable with Objective-C development.
 
 <a name="init" />
-## 2 Initialization
+
+## 2. Initialization
 
 Assuming you have completed the [[Objc client setup]] for your Objective-C project, you are now ready to initialize the Obj-C client.
 
 <a name="importing" />
+
 ### 2.1 Importing the library
 
 All interactions are handled through the ObjC client's `IGLUClient` class.
@@ -38,6 +41,7 @@ Import the header for the client like so:
 You are now ready to create your Obj-C Client.  
 
 <a name="json-init" />
+
 ### 2.2 JSON-based initialization
 
 You will need to supply either a resolver-config as an `NSString` or the URL to your resolver-config as an argument for the client.  If a valid resolver-config is not passed in the client will throw an **exception**.
@@ -75,7 +79,8 @@ To add to the available bundles you can use:
 [Back to top](#top)
 
 <a name="validation" />
-## 3 Validating JSON
+
+## 3. Validating JSON
 
 Once you have successfully created a client you can start validating your self-describing JSON.
 
