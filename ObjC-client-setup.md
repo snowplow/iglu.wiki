@@ -13,6 +13,7 @@
   - 3.2 [Manual Setup](#manual)
 
 <a name="overview" />
+
 ## 1. Overview
 
 The [Obj-C client](https://github.com/snowplow/iglu-objc-client) is an Iglu client and schema resolver implemented in Objective-C.
@@ -24,9 +25,11 @@ Ready? Let's get started.
 [Back to top](#top)
 
 <a name="integration-options" />
+
 ## 2. Integration options
 
 <a name="compatibility" />
+
 ### 2.1 Client compatibility
 
 The Obj-C client is compatible with OSX 10.9+ and iOS 7.0+.
@@ -34,6 +37,7 @@ The Obj-C client is compatible with OSX 10.9+ and iOS 7.0+.
 [Back to top](#top)
 
 <a name="dependencies" />
+
 ### 2.2 Dependencies
 
 The library is dependant on [KiteJSONValidator](https://github.com/samskiter/KiteJSONValidator) for all JSONSchema validation.
@@ -41,9 +45,11 @@ The library is dependant on [KiteJSONValidator](https://github.com/samskiter/Kit
 [Back to top](#top)
 
 <a name="setup" />
+
 ## 3. Setup
 
 <a name="cocoapods" />
+
 ### 3.1 CocoaPods
 We support installing the Obj-C Client via CocoaPods since it's the easiest way to install the client. Doing so is simple:
 
@@ -58,6 +64,7 @@ pod 'SnowplowIgluClient'
 [Back to top](#top)
 
 <a name="manual" />
+
 ### 3.2 Manual Setup
 
 If you prefer not to use CocoaPods, you can grab the client from our [GitHub repo](https://github.com/snowplow/iglu-objc-client.git) and import it into your project.
