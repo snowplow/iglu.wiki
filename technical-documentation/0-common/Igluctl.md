@@ -22,13 +22,13 @@ This page refers to Igluctl 0.4.0.
 ## 1. Overview
 
 Iglu provides a CLI application, called igluctl which allows you to perform most common tasks on Iglu registry.
-So far, it consists of two subcommands: `static` and `lint`, whereas former itself contains two subcommands `generate` and `push`, so overall structure of commands looks like following:
+So far, it consists of two subcommands: `static` and `lint`, whereas former itself contains three subcommands `generate`,`push` and `s3cp`, so overall structure of commands looks like following:
 
 * `lint` - validate set of JSON Schemas for syntax and consistency of their properties
 * `static` - work with static Iglu registry
   * `generate` - generate DDLs and migrations (only for Redshift now) from set of JSON Schemas
-  * `push` - push set of JSON Schemas from static registry to full-featured (Scala Registry for example) one
-  * `s3cp` - copy JSONPaths or schemas to S3 bucket
+  * `push`     - push set of JSON Schemas from static registry to full-featured (Scala Registry for example) one
+  * `s3cp`     - copy JSONPaths or schemas to S3 bucket
 
 
 <a name="quickstart" />
@@ -38,23 +38,17 @@ So far, it consists of two subcommands: `static` and `lint`, whereas former itse
 Download the latest Igluctl from Bintray:
 
 ```bash
-$ wget http://dl.bintray.com/snowplow/snowplow-generic/igluctl_0.3.0.zip
-$ unzip -j igluctl_0.3.0.zip
+$ wget http://dl.bintray.com/snowplow/snowplow-generic/igluctl_0.4.0.zip
+$ unzip -j igluctl_0.4.0.zip
 ```
 
-Now you can use executable fat jar:
+Now you can use executable:
 
 ```bash
-$ ./igluctl-0.3.0.jar --help
+$ ./igluctl --help
 ```
 
 Note that Igluctl supports only JRE/JDK8. Java 7 is not supported and at least `s3cp` does not work with Java 9.
-
-For brevity we'll be refer to it just as `igluctl`, without version, you can rename it as well:
-
-```bash
-$ mv igluctl-0.3.0.jar igluctl
-```
 
 <a name="lint" />
 
@@ -85,11 +79,57 @@ Examples of errors that are identified:
 
 The above cases can very hard to spot without a specialized tool as they are still valid JSONs and in last case it is even valid JSON Schemas - so will validate against a standard JSON schema validator.
 
-`lint` has two options:
+`lint` has two options, **--severityLevel option is deprecated as of version 0.4.0**:
 * `--skip-warnings` which will omit warnings like unknown properties. However we strongly advise to not use this option.
-* `--skip-checks` which will lint without specified linters, given comma separated. By default, all linters are included. To see available linters and their explanations, ```$ /path/to/igluctl --help```
+* `--skip-checks` which will lint without specified linters, given comma separated. To see available linters and their explanations, ```$ /path/to/igluctl --help```
 
-**--severityLevel option is deprecated as of version 0.4.0**
+Below are two groups of linters; allowed to be skipped and not allowed to be skipped. By default, all of them are enabled but igluctl users can skip any combination of `rootObject`, `unknownFormats`, `numericMinMax`, `stringLength`, `optionalNull`, `description` through --skip-checks.    
+
+Igluctl let you skip below checks;
+
+| name             | definition                               |
+|------------------|------------------------------------------|
+| `rootObject`     | Check that root of schema has object type and contains properties |
+| `unknownFormats` | Check that schema doesn't contain unknown formats |
+| `numericMinMax`  | Check that schema with numeric type contains both minimum and maximum properties |
+| `stringLength`   | Check that schema with string type contains maxLength property or other ways to extract max length |
+| `optionalNull`   | Check that non-required fields have null type |
+| `description`    | Check that schema contains description property |
+
+A sample usage could be as following:
+```
+$ /path/to/igluctl lint --skip-checks description,rootObject /path/to/schema/registry/schemas
+```
+
+Linter names are case sensitive, please ensure linter names are provided exactly as above.
+
+```
+$ /path/to/igluctl lint --skip-checks rootobject /path/to/schema/registry/schemas
+Error: Option --skip-checks failed when given 'rootobject'. Unknown linters [rootobject]
+Try --help for more information.
+```
+
+Igluctl also lint your schemas against linters below, however they can't be excluded through `--skip-checks`.
+
+| name                    | definition                               |
+|-------------------------|------------------------------------------|
+| `numericMinimumMaximum` | Check that schema with numeric type has minimum property not greater than maximum |
+| `stringMinMaxLength`    | Check that schema with string type has minLength property not greater than maxLength |
+| `stringMaxLengthRange`  | Check that schema with string type has maxLength property not greater than Redshift VARCHAR(max) 65535 |
+| `arrayMinMaxItems`       | Check that schema with array type has minItems property not greater than maxItems |
+| `numericProperties`      | Check that schema with non-numeric type doesn't contain numeric properties |
+| `stringProperties`       | Check that schema with non-string type doesn't contain string properties |
+| `objectProperties`       | Check that schema with non-object type doesn't contain object properties |
+| `arrayProperties`        | Check that schema with non-array type doesn't contain array properties |
+| `requiredPropertiesExist`| Check that all required properties exist in properties |
+
+Trying to skipping any of these linters would result in error.
+
+```
+$ /path/to/igluctl lint --skip-checks arrayProperties /path/to/schema/registry/schemas
+Error: Option --skip-checks failed when given 'arrayProperties'. Linters [arrayProperties] can NOT be excluded.
+Try --help for more information.
+```
 
 `igluctl lint` will exit with status code 1 if encounter at least one error.
 
