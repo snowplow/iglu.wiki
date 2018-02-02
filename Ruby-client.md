@@ -17,6 +17,7 @@ This page refers to version 0.1.0 of the Iglu Ruby client.
 
 
 <a name="overview" />
+
 ## 1. Overview
 
 The [Iglu Ruby client](https://github.com/snowplow/iglu-ruby-client) allows you to resolve JSON Schemas from embedded and remote repositories. 
@@ -24,11 +25,13 @@ The [Iglu Ruby client](https://github.com/snowplow/iglu-ruby-client) allows you 
 This client library should be straightforward to use if you are comfortable with Ruby development.
 
 <a name="init" />
+
 ## 2 Initialization
 
 Assuming you have completed the [[Ruby client setup]] for your Ruby project, you are now ready to initialize the Ruby client.
 
 <a name="importing" />
+
 ### 2.1 Importing the library
 
 All entities can be accessed by importing `iglu-client` package.
@@ -37,6 +40,7 @@ Client is placed in `Iglu::Resolver` module, while core entities are in root `Ig
 You are now ready to instantiate a Ruby Client.  
 
 <a name="json-init" />
+
 ### 2.2 JSON-based initialization
 
 ```ruby
@@ -58,9 +62,11 @@ Note that it is highly recommended to use JSONs as hashes with symbolized keys, 
 [Back to top](#top)
 
 <a name="usage" />
+
 ## 3 Usage
 
 <a name="validation" />
+
 ## 3.1 Validating JSON
 
 Once you have successfully created a client you can start validating your self-describing JSON.
@@ -76,6 +82,7 @@ specifically it throws `IgluError` exception on any non-success case, like non-s
 To just lookup schema without any self-describing JSON, you can use `lookup_schema` method, which accepts schema key as object or URI.
 
 <a name="core" />
+
 ### 3.2 Core entities
 
 `iglu-ruby-client` gem also provides entities specific to [Iglu core's][iglu-core].
@@ -89,6 +96,7 @@ schema_key = SchemaKey.parse("iglu:com.acme/event/jsonschema/1-0-2")
 ```
 
 <a name="embedded" />
+
 ### 3.2 Embedded registry
 
 Ruby Client supports somewhat similar to [JVM embedded][embedded] registry. 
