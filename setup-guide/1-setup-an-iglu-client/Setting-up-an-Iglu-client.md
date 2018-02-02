@@ -20,9 +20,9 @@ There are three Iglu client applications:
 
 ## 2. Setup your Iglu client
 
-1. [Setup the Scala Iglu client](../Scala-client-setup)
-2. [Setup the Ruby Iglu client](../Ruby-client-setup)
-2. [Setup the Objc Iglu client](../ObjC-client-setup)
+1. [Setup the Scala Iglu client](Scala-client-setup)
+2. [Setup the Ruby Iglu client](Ruby-client-setup)
+2. [Setup the Objc Iglu client](ObjC-client-setup)
 
 <a name="configure" />
 
