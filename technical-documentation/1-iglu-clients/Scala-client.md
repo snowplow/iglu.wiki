@@ -12,6 +12,7 @@ This page refers to version 0.5.0 of the Iglu Scala client.
   - 2.2 [JSON-based initialization](#json-init)
 
 <a name="overview" />
+
 ## 1. Overview
 
 The [Iglu Scala client](https://github.com/snowplow/iglu-scala-client) allows you to resolve JSON Schemas from embedded and remote repositories. It does not yet let you write to repositories in any way (e.g. you can't publish new schemas to an Iglu repository).
@@ -19,11 +20,13 @@ The [Iglu Scala client](https://github.com/snowplow/iglu-scala-client) allows yo
 This client library should be straightforward to use if you are comfortable with Scala development; familiarity with [JSON Schema] [json-schema] and the [Jackson JSON library] [jackson-lib] for Java are both helpful but non-essential.
 
 <a name="init" />
+
 ## 2 Initialization
 
 Assuming you have completed the [[Scala client setup]] for your Scala project, you are now ready to initialize the Scala client.
 
 <a name="direct-init" />
+
 ### 2.1 Direct initialization
 
 For now, all interactions are handled through the Scala client's `Resolver` case class.
@@ -40,6 +43,7 @@ val resolver = Resolver(500, List(httpRepository))
 That's it - you now have a `Resolver` configured similar to our [example configuration][resolver-example].
 
 <a name="json-init" />
+
 ### 2.2 JSON-based initialization
 
 Scala Iglu Client uses Json4s library to work with JSON and scalaz to handle errors.
