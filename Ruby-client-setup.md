@@ -13,6 +13,7 @@
   - 3.2 [Manual Setup](#manual)  
 
 <a name="overview" />
+
 ## 1. Overview
 
 The [Ruby client](https://github.com/snowplow/iglu-ruby-client) is an Iglu client and schema resolver implemented in Ruby.
@@ -24,9 +25,11 @@ Ready? Let's get started.
 [Back to top](#top)
 
 <a name="integration-options" />
+
 ## 2. Integration options
 
 <a name="compatibility" />
+
 ### 2.1 Client compatibility
 
 The Ruby client was tested with Ruby `2.1`, `2.2`, `2.4`, `JRuby 9.0.5.0`  and `JRuby 9.1.6.0`.
@@ -34,6 +37,7 @@ The Ruby client was tested with Ruby `2.1`, `2.2`, `2.4`, `JRuby 9.0.5.0`  and `
 [Back to top](#top)
 
 <a name="dependencies" />
+
 ### 2.2 Dependencies
 
 The library is dependant on [Ruby JSON Schema Validator](https://github.com/ruby-json-schema/json-schema) library for all JSON Schema validation and [httparty](https://github.com/jnunemaker/httparty) for HTTP requests.
@@ -41,9 +45,11 @@ The library is dependant on [Ruby JSON Schema Validator](https://github.com/ruby
 [Back to top](#top)
 
 <a name="setup" />
+
 ## 3. Setup
 
 <a name="rubygems" />
+
 ### 3.1 RubyGems
 
 Ruby Iglu Client is published on [RubyGems.org](https://rubygems.org/).
@@ -63,6 +69,7 @@ gem 'iglu-ruby-client'
 [Back to top](#top)
 
 <a name="manual" />
+
 ### 3.2 Manual Setup
 
 You can also build and install gem locally in case you need to introduce some changes.
