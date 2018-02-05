@@ -89,6 +89,8 @@ Below are two groups of linters; allowed to be skipped and not allowed to be ski
 
 Igluctl let you skip below checks:
 
+<a name="linters" />
+
 | name             | definition                               |
 |------------------|------------------------------------------|
 | `rootObject`     | Check that root of schema has object type and contains properties |
