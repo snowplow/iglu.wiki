@@ -94,7 +94,7 @@ Igluctl let you skip below checks;
 | `numericMinMax`  | Check that schema with numeric type contains both minimum and maximum properties |
 | `stringLength`   | Check that schema with string type contains maxLength property or other ways to extract max length |
 | `optionalNull`   | Check that non-required fields have null type |
-| `description`    | Check that schema contains description property |
+| `description`    | Check that property contains description |
 
 A sample usage could be as following:
 ```
