@@ -8,14 +8,14 @@ This page refers to Igluctl 0.4.0.
 
 1. [Overview](#overview)  
 2. [Quickstart](#quickstart)
-3. [lint](#lint)  
-4. [static generate](#static-generate)  
+3. [`lint`](#lint)  
+4. [`static generate`](#static-generate)  
 4.1 [Migrations](#migrations)<br>
 4.2 [Union types](#union-types)<br>
 4.3 [Missing schema versions](#missing-versions)<br>
 4.4 [Other options](#other-options)<br>
-5. [static push](#static-push)  
-6. [static s3cp](#static-s3cp)  
+5. [`static push`](#static-push)  
+6. [`static s3cp`](#static-s3cp)  
 
 <a name="overview" />
 
@@ -79,13 +79,15 @@ Examples of errors that are identified:
 
 The above cases can very hard to spot without a specialized tool as they are still valid JSONs and in last case it is even valid JSON Schemas - so will validate against a standard JSON schema validator.
 
-`lint` has two options, **--severityLevel option is deprecated as of version 0.4.0**:
+`lint` has two options:
 * `--skip-warnings` which will omit warnings like unknown properties. However we strongly advise to not use this option.
-* `--skip-checks` which will lint without specified linters, given comma separated. To see available linters and their explanations, ```$ /path/to/igluctl --help```
+* `--skip-checks` which will lint without specified linters, given comma separated. To see available linters and their explanations, `$ /path/to/igluctl --help`
+
+Note: `--severityLevel` option is deprecated and removed as of version 0.4.0.
 
 Below are two groups of linters; allowed to be skipped and not allowed to be skipped. By default, all of them are enabled but igluctl users can skip any combination of `rootObject`, `unknownFormats`, `numericMinMax`, `stringLength`, `optionalNull`, `description` through `--skip-checks`.    
 
-Igluctl let you skip below checks;
+Igluctl let you skip below checks:
 
 | name             | definition                               |
 |------------------|------------------------------------------|
@@ -101,35 +103,11 @@ A sample usage could be as following:
 $ /path/to/igluctl lint --skip-checks description,rootObject /path/to/schema/registry/schemas
 ```
 
-Linter names are case sensitive, please ensure linter names are provided exactly as above.
+Note that linter names are case sensitive
 
-```
-$ /path/to/igluctl lint --skip-checks rootobject /path/to/schema/registry/schemas
-Error: Option --skip-checks failed when given 'rootobject'. Unknown linters [rootobject]
-Try --help for more information.
-```
-
-Igluctl also lint your schemas against linters below, however they can't be excluded through `--skip-checks`.
-
-| name                    | definition                               |
-|-------------------------|------------------------------------------|
-| `numericMinimumMaximum` | Check that schema with numeric type has minimum property not greater than maximum |
-| `stringMinMaxLength`    | Check that schema with string type has minLength property not greater than maxLength |
-| `stringMaxLengthRange`  | Check that schema with string type has maxLength property not greater than Redshift VARCHAR(max) 65535 |
-| `arrayMinMaxItems`       | Check that schema with array type has minItems property not greater than maxItems |
-| `numericProperties`      | Check that schema with non-numeric type doesn't contain numeric properties |
-| `stringProperties`       | Check that schema with non-string type doesn't contain string properties |
-| `objectProperties`       | Check that schema with non-object type doesn't contain object properties |
-| `arrayProperties`        | Check that schema with non-array type doesn't contain array properties |
-| `requiredPropertiesExist`| Check that all required properties exist in properties |
-
-Trying to skipping any of these linters would result in error.
-
-```
-$ /path/to/igluctl lint --skip-checks arrayProperties /path/to/schema/registry/schemas
-Error: Option --skip-checks failed when given 'arrayProperties'. Linters [arrayProperties] can NOT be excluded.
-Try --help for more information.
-```
+Igluctl also includes many checks proving that schemas doesn't have conflicting expectations (such as `minimum` value bigger than `maximum`).
+Schemas with such expectations are valid according to specification, but do not make any sense in real-world use cases.
+These checks are mandatory and cannot be disabled.
 
 `igluctl lint` will exit with status code 1 if encounter at least one error.
 
