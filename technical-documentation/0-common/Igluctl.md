@@ -151,6 +151,8 @@ Igluctl will generate the following migration scripts:
 
 This migrations (and all subsequent table definitions) are aware of column order and will ensure that new columns are added at the end of the table definition. This means that the tables can be updated in-place with single `ALTER TABLE` statements.
 
+**NOTE**: migrations support is in early beta. Only single alter-table case is supported, particularly "add optional field".
+
 <a name="union-types" />
 
 ### 4.2 Handling union types
