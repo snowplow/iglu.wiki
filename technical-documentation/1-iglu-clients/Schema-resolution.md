@@ -50,10 +50,22 @@ Usually, the "safer" registry - the higher `classPriority` it has, so local repo
 All Iglu clients use internal cache to store registry responses.
 By virtue of it, it is absolutely safe to launch Hadoop/Spark jobs with Iglu client embedded as it will not generate enormous amount of IO calls.
 
+#### 1.3.1 Cache algorithm
+
 Cache stores not just plain Schemas, but information about responses from each registry.
 It allows us to make different decisions depending on what exactly went wrong with particular request.
-Since Schema was successfuly fetched it will be stored until moment it get evicted by LRU cache algorithm.
+Since Schema was successfuly fetched it will be stored until moment it get evicted by [LRU cache][lru-cache] algorithm.
 This eviction it turn happens only if cache map reached its limit (defined in `cacheSize`) and particular Schema wasn't requested for longer time than all other.
+
+<a name="cache-ttl" />
+
+#### 1.3.2 Cache TTL
+
+Since version 0.5.0, Iglu Scala Client supports `cacheTtl` property.
+It is especially useful for real-time pipelines as they can store "failure" for very long time and TTL is a mechanism to ensure that day-long data won't go to bad stream.
+Note however that client also tries to re-resolve successfully fetched schemas, this allows operators to patch (re-upload) schemas without bringing pipeline down (although it is not recommended).
+
+`cacheTtl` is available since [`1-0-2` version][resolver-config-102] of resolver config.
 
 <a name="algorithm" />
 
@@ -89,3 +101,5 @@ Think of it as ascending list of number: `[1,2,3,4]` - smaller will be always fi
 
 [scala-client]: https://github.com/snowplow/iglu/wiki/Scala-client
 [resolver-config]: https://github.com/snowplow/iglu-central/tree/master/schemas/com.snowplowanalytics.iglu/resolver-config/jsonschema
+[lru-cache]: https://en.wikipedia.org/wiki/Cache_replacement_policies#Least_Recently_Used_(LRU)
+[resolver-config-102]: https://github.com/snowplow/iglu-central/blob/master/schemas/com.snowplowanalytics.iglu/resolver-config/jsonschema/1-0-2
