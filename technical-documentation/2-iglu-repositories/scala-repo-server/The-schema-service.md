@@ -89,6 +89,9 @@ If everything works, you should get a JSON response like this one:
 }
 ```
 
+*Please note:* This endpoint must be used with an API key with permission either
+`write` or `super`.
+
 <a name="put" />
 
 ### 1.2 PUT requests
@@ -112,9 +115,11 @@ curl \
 
 You can also create a schema through a PUT request if it doesn’t already exist.
 
-*Please note:* With both `POST` and `PUT` requests the passed schema will be
+*Please note:*
+  - With both `POST` and `PUT` requests the passed schema will be
 validated as a self-describing schema, you can learn more in the
 [schema validation wiki page](Schema-validation-and-the-validation-service).
+  - This endpoint must be used with an API key with permission `write`.
 
 <a name="get" />
 
@@ -153,6 +158,44 @@ The JSON response should look like this:
   }
   },
   "required": ["targetUrl"],
+  "additionalProperties": false
+}
+```
+
+By default, no metadata is attached to schemas. If you want them attached,
+add a `metadata` query parameter with the value `1`.
+
+```bash
+curl \
+  HOST/api/schemas/com.acme/ad_click/jsonschema/1-0-0 \
+  -X GET \
+  -H "apikey: your_apikey"
+  -d "metadata=1"
+```
+
+The JSON response should look like this:
+
+```json
+{
+  "$schema": "http://iglucentral.com/schemas/com.snowplowanalytics.self-desc/schema/jsonschema/1-0-0#",
+  "description": "Schema for an Acme Inc ad click event",
+  "self": {
+    "vendor": "com.acme",
+    "name": "ad_click",
+    "format": "jsonschema",
+    "version": "1-0-0"
+  },
+  "type": "object",
+  "properties": {
+  "clickId": {
+    "type": "string"
+  },
+  "targetUrl": {
+    "type": "string",
+    "minLength": 1
+  }
+  },
+  "required": ["targetUrl"],
   "additionalProperties": false,
   "metadata": {
     "location": "/api/schemas/com.snowplowanalytics.snplw/ad_click/jsonschema/1-0-0",
@@ -166,12 +209,12 @@ The JSON response should look like this:
 }
 ```
 
-There is also metadata coming along with the schema, notably the `permissions`
-object which contains the read/write authorizations of this specific schema. In
-particular, the `read` field contains the value `public` if your schema is
-public or `private` if your schema is private. The `write` field contains
-`private` if you have write access for this schema or `none` if you do not, all
-according to your API key’s permission.
+Now there is also metadata coming along with the schema, notably the `permissions`
+object which contains the read/write authorizations of this specific schema.
+In particular, the `read` field contains the value `public` if your schema is public
+or `private` if your schema is private. The `write` field contains `private` if
+you have write access for this schema or `none` if you do not, all according to
+your API key’s permission.
 
 You can also add a `filter` query parameter with the value `metadata`, if you do
 not need the schema itself:
@@ -381,15 +424,20 @@ curl \
   -H "apikey: your_apikey"
 ```
 
-#### Metadata filter
+#### Supported query parameters
 
-You can also add the aforementioned `filter=metadata` query parameter if you do
-not need whole schemas to any of the preceeding requests.
+##### 1. `filter`
+
+You can add the aforementioned `filter` query parameter with value `metadata` value if you do not need whole schemas to any of the preceeding requests.
+
+##### 2. `metadata`
+
+You can add the aforementioned `metadata` query parameter with value `1` value if you want metadata information attached to schemas.
 
 <a name="swagger" />
 
 ### 1.5 Swagger support
 
-We have added [Swagger](https://helloreverb.com/developers/swagger) support to
+We have added [Swagger](https://swagger.io/) support to
 our API so you can explore the repository server’s API interactively.
 The Swagger UI is available at the root URL of your repository server.

@@ -62,12 +62,12 @@ curl \
 You can also delete every API key having a specific vendor prefix:
 
 ```
-HOST/api/auth/keygen?vendor_prefix=some.vendor.prefix
+HOST/api/auth/vendor?vendor_prefix=some.vendor.prefix
 ```
 
 ```bash
 curl \
-  HOST/api/auth/keygen \
+  HOST/api/auth/vendor \
   -X DELETE \
   -H "apikey: your_super_apikey" \
   -d "vendor_prefix=some.vendor.prefix"

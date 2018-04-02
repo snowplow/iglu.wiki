@@ -9,6 +9,7 @@ As far as we know, Iglu Central is the first public **machine-readable** schema 
 Think of Iglu Central as like [RubyGems.org] [rubygems-org] or [Maven Central] [maven-central] but for storing publically-available JSON Schemas.
 
 <a name="architecture" />
+
 ## Technical architecture
 
 Under the covers, Iglu Central is built and run as a [static Iglu repository](Static-repo), hosted on Amazon S3.
@@ -20,6 +21,7 @@ The [deployment process](Iglu-Central-setup) for Iglu Central is documented on t
 Iglu Central is available for view at [http://iglucentral.com] [iglucentral-website]. Although Iglu Central is primarily designed to be consumed by [[Iglu clients]], the root index page for Iglu Central links to all schemas currently hosted on Iglu Central.
 
 <a name="schemas" />
+
 ## Existing and new schemas
 
 The schemas for Iglu Central are stored in GitHub, in [snowplow/iglu-central] [iglucentral-github].
