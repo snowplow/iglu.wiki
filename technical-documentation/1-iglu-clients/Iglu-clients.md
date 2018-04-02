@@ -10,7 +10,7 @@ Iglu clients are used for interacting with Iglu server repos and for resolving s
 
 In this diagram we show an Iglu client resolving a schema from Iglu Central, one embedded repository and a further two remote HTTP repositories:
 
-![iglu-clients-img] [iglu-clients-img]
+![iglu-clients-img][iglu-clients-img]
 
 For more information on the rules governing resolving schemas from multiple repositories, see [[Schema resolution]].
 

@@ -82,7 +82,7 @@ First, git clone the latest version of the client to your local machine:
 $ git clone https://github.com/snowplow/iglu-ruby-client.git
 ```
 
-If you don't have git installed locally, [install it] [git] first.
+If you don't have git installed locally, [install it][git] first.
 
 #### Build a gem
 

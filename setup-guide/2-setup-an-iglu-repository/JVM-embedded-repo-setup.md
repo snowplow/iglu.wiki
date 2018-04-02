@@ -9,11 +9,12 @@ Setting up a [JVM-embedded repository](JVM-embedded-repo) is simple:
 3. Update your Iglu client configuration
 
 <a name="prepare" />
+
 ## 1. Prepare your files
 
 You need to create a file structure for your JSON Schemas. Please check out the template we provide here:
 
-[https://github.com/snowplow/iglu/tree/master/2-repositories/jvm-embedded-repo/template] [jvm-embedded-repo-template]
+[https://github.com/snowplow/iglu/tree/master/2-repositories/jvm-embedded-repo/template][jvm-embedded-repo-template]
 
 Make the following changes:
 
@@ -27,6 +28,7 @@ Writing JSON Schemas is out of scope for this setup guide - see [[Self-describin
 Done? Now you are ready to embed your files.
 
 <a name="embed" />
+
 ## 2. Embed your files
 
 You now need to embed your JSON Schema files into your Java or Scala application.
@@ -38,6 +40,7 @@ myapp/src/main/resources/my-repo/schemas
 ```
 
 <a name="client-config" />
+
 ## 3. Update your Iglu client configuration
 
 Finally, update your Iglu client configuration so that it can resolve your new repository.

@@ -11,7 +11,7 @@ We discuss each of these in turn below.
 
 ## Short-term: planned releases
 
-In this section we list out the series of 'point' releases (0.4.0, 0.5.0 etc) that we have planned. This list is accurate as of early April 2016 - but we always recommend browsing the list of [Open Milestones] [milestones] on our main GitHub repository.
+In this section we list out the series of 'point' releases (0.4.0, 0.5.0 etc) that we have planned. This list is accurate as of early April 2016 - but we always recommend browsing the list of [Open Milestones][milestones] on our main GitHub repository.
 
 **Warning:** we may change this schedule as new priorities are identified and the community feeds back on our current plans. If you are particularly interested in a given task being completed per schedule (or even accelerated), please vote for the relevenat ticket.
 
@@ -19,9 +19,9 @@ The planned releases are as follows:
 
 | Release   | Tickets                   | Objective(s)                                |
 |-----------|---------------------------|---------------------------------------------|
-| **0.4.0** | [See GitHub] [issues-040] | Initial Iglu Core release                   |
-| **0.5.0** | [See GitHub] [issues-050] | Initial work on Iglu CLI                    |
-| **0.6.0** | [See GitHub] [issues-060] | Making Scala registry more robust and chocie by-default |
+| **0.4.0** | [See GitHub][issues-040] | Initial Iglu Core release                   |
+| **0.5.0** | [See GitHub][issues-050] | Initial work on Iglu CLI                    |
+| **0.6.0** | [See GitHub][issues-060] | Making Scala registry more robust by-default |
 
 ## Longer-term: approximate schedule
 

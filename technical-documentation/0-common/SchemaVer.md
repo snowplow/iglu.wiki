@@ -2,7 +2,7 @@
 
 [**HOME**](Home) > [**IGLU TECHNICAL DOCUMENTATION**](Iglu-technical-documentation) > [**COMMON ARCHITECTURE**](Common-architecture) > SchemaVer
 
-_This page is adapted from the Snowplow Analytics blog post, [Introducing SchemaVer for semantic versioning of schemas ] [schemaver-post]._
+_This page is adapted from the Snowplow Analytics blog post, [Introducing SchemaVer for semantic versioning of schemas ][schemaver-post]._
 
 <a name="schemaver" />
 ## 0.3 SchemaVer

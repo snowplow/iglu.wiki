@@ -2,7 +2,7 @@
 
 [**HOME**](Home) > [**IGLU TECHNICAL DOCUMENTATION**](Iglu-technical-documentation) > [**COMMON ARCHITECTURE**](Common-architecture) > Self-describing JSONs
 
-_This page is adapted from the Snowplow Analytics blog post, [Introducing self-describing JSONs] [self-desc-jsons-post]._
+_This page is adapted from the Snowplow Analytics blog post, [Introducing self-describing JSONs][self-desc-jsons-post]._
 
 In this section, we will be describing the approach we chose to link together a JSON with its JSON Schema in order to make it self-describing. Instead of embedding the JSON Schema directly into the JSON itself which would be very wasteful in terms of space, we chose only to store a reference to its JSON Schema.
 
@@ -51,7 +51,7 @@ Notice the two main differences compared to our original JSON:
 
 1. There is a new `schema` field located at the root of the JSON which contains (in a space-efficient format) all the information required to uniquely identify the associated JSON Schema. The schema's URI follows the following pattern:
 [[/images/iglu-schema-key.png]]
-2. The data contained in the original JSON has been encapsulated in a `data` field to prevent any accidental collisions should the JSON already have a `schema` field 
+2. The data contained in the original JSON has been encapsulated in a `data` field to prevent any accidental collisions should the JSON already have a `schema` field
 
 This way, our JSON becomes de facto self-describing, embedding a link to its JSON Schema.
 
