@@ -1,6 +1,6 @@
 <a name="top" />
 
-[**HOME**](Home) > [**IGLU SETUP GUIDE**](Setting-up-Iglu) > [**SETTING UP A REPOSITORY**](Setting-up-a-repository) > Iglu Central setup
+[**HOME**](Home) > [**IGLU SETUP GUIDE**](Setting-up-Iglu) > [**SETTING UP A REPOSITORY**](Setting-up-an-Iglu-repository) > Iglu Central setup
 
 This guide is designed for Iglu users wanting to create a public mirror or private clone of [[Iglu Central]]. There are a couple of reasons you may want to do this:
 

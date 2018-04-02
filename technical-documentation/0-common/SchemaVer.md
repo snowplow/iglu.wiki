@@ -2,9 +2,10 @@
 
 [**HOME**](Home) > [**IGLU TECHNICAL DOCUMENTATION**](Iglu-technical-documentation) > [**COMMON ARCHITECTURE**](Common-architecture) > SchemaVer
 
-_This page is adapted from the Snowplow Analytics blog post, [Introducing SchemaVer for semantic versioning of schemas ] [schemaver-post]._
+_This page is adapted from the Snowplow Analytics blog post, [Introducing SchemaVer for semantic versioning of schemas ][schemaver-post]._
 
 <a name="schemaver" />
+
 ## 0.3 SchemaVer
   - 0.3.1 [Overview](#overview)
   - 0.3.2 [Addition example](#addition)
@@ -13,6 +14,7 @@ _This page is adapted from the Snowplow Analytics blog post, [Introducing Schema
   - 0.3.5 [Additional differences](#diff)
 
 <a name="overview" />
+
 ### 0.3.1 Overview
 With the advent of our new [self-describing JSON Schemas](Self-describing-JSON-Schemas), it became necessary to implement some kind of versioning to those JSON Schemas so they could evolve through time.
 
@@ -32,6 +34,7 @@ SchemaVer is defined as follows: `MODEL-REVISION-ADDITION`
 [Back to top](#top)
 
 <a name="addition" />
+
 ### 0.3.2 Addition example
 By way of example, if we were to modify an existing JSON Schema representing an ad click  with version `1-0-0` defined as follows:
 
@@ -74,6 +77,7 @@ According to our definition of SchemaVer, we are consequently looking at an `ADD
 [Back to top](#top)
 
 <a name="revision" />
+
 ### 0.3.3 Revision example
 If we continue with the same example, but modify the `additionalProperties` property to true to get the following schema:
 
@@ -123,6 +127,7 @@ As a result, this new JSON Schema is a `REVISION` of the previous one, its versi
 [Back to top](#top)
 
 <a name="model" />
+
 ### 0.3.4 Model example
 Times goes by and we choose to completely review our JSON Schema identifying an ad click only through a `clickId` property so our schema becomes:
 
@@ -150,6 +155,7 @@ Another important thing to notice is that we switched the `additionalProperties`
 [Back to top](#top)
 
 <a name="diff" />
+
 ### 0.3.5 Additional differences
 There are a few additional differences between our own SchemaVer and SemVer:
 - we use hyphens instead of periods to separate the components that make our SchemaVer

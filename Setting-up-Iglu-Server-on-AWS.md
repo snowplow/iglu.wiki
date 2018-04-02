@@ -23,6 +23,7 @@
   - 6.3. [Listing all public schemas](#test-list)
 
 <a name="overview" />
+
 ## 1. Overview
 
 This is a guide to deploying an Iglu Server on Amazon Web Services using:
@@ -33,11 +34,13 @@ This is a guide to deploying an Iglu Server on Amazon Web Services using:
 [Back to top](#top)
 
 <a name="vpc-setup" />
+
 ## 2. VPC setup
 
 We strongly recommend setting up both components of Iglu Server (the database and the web server) inside an Amazon VPC.
 
 <a name="vpc-wizard" />
+
 ### 2.1 Create a VPC
 
 Navigate to the VPC UI, click on the "Create VPC" button.
@@ -63,16 +66,18 @@ Following this press the "Route Tables" button in the sidebar.  Next you will ne
 Once you have found the correct Route Table, select it and navigate to the "Subnet Associations" tab.
 
 * Press the "Edit" button.
-* Select both of the unassociated Subnet and then hit save. 
+* Select both of the unassociated Subnet and then hit save.
 
-You will also need to associate your VPC's Internet Gateway to `0.0.0.0/0` under Routes. 
+You will also need to associate your VPC's Internet Gateway to `0.0.0.0/0` under Routes.
 
 [Back to top](#top)
 
 <a name="rds-setup" />
+
 ## 3. RDS setup part 1
 
 <a name="rds-sg" />
+
 ### 3.1 Create a security group
 
 In the EC2 UI, click on "Security Groups" in the column on the left.
@@ -94,6 +99,7 @@ We will make this security group less permissive later, once we know which sourc
 [Back to top](#top)
 
 <a name="rds-instance" />
+
 ### 3.2 Create an RDS instance
 
 In the RDS UI, choose "Launch a DB Instance". Select "PostgresSQL" as the instance engine.
@@ -112,9 +118,11 @@ On the next screen, Configure Advanced Settings:
 [Back to top](#top)
 
 <a name="beanstalk-setup" />
+
 ## 4. Elastic Beanstalk setup
 
 <a name="download-fatjar" />
+
 ### 4.1 Download the Iglu Server jar
 
 * Download the latest copy of our Iglu Server as listed on our [[Hosted artifacts]] wiki page
@@ -123,6 +131,7 @@ On the next screen, Configure Advanced Settings:
 [Back to top](#top)
 
 <a name="beanstalk-app" />
+
 ### 4.2 Create the Elastic Beanstalk application
 
 In the Elastic Beanstalk UI, click the Create New Application button top-right, which will launch a wizard taking you through the following screens:
@@ -181,6 +190,7 @@ You don't need to make any changes here.
 Finally, select "Launch" to launch the application.
 
 <a name="beanstalk-rds" />
+
 ### 4.3 Configure Elastic Beanstalk with the RDS details
 
 **In the Beanstalk UI sidebar for your environment, wait until you see a Red status of "Degraded" before proceeding. Don't worry about "Degraded" - it simply means that the Iglu Server can't start because it cannot access the RDS database yet.**
@@ -201,9 +211,11 @@ __Wait__ for the deployment to finish before continuing.
 [Back to top](#top)
 
 <a name="final-setup" />
+
 ## 5. RDS setup part 2
 
 <a name="rds-superuser-key" />
+
 ### 5.1 Upload a superuser API key to the database
 
 On initial boot, Iglu Server initializes a `apikeys` table in your associated RDS database. We now need to add a superuser API key into this table.
@@ -234,6 +246,7 @@ You can now disconnect.
 [Back to top](#top)
 
 <a name="tighten-rds-perms" />
+
 ### 5.2 Tighten RDS security permissions
 
 Now let's update the security group for your RDS database instance to only allow access from the Elastic Beanstalk cluster:
@@ -249,9 +262,11 @@ You can also choose to whitelist the subnets that the application will be launch
 [Back to top](#top)
 
 <a name="testing" />
+
 ## 6. Testing
 
 <a name="test-get" />
+
 ### 6.1 Getting a schema
 
 The Iglu Server initially contains just one JSON Schema, which you can fetch like so:
@@ -273,6 +288,7 @@ $ curl -X GET "${beanstalk_uri}/api/schemas/com.snowplowanalytics.self-desc/sche
 [Back to top](#top)
 
 <a name="test-put" />
+
 ### 6.2 Adding a public schema
 
 First we need to create a user who can create schemas for this vendor prefix:
@@ -295,6 +311,7 @@ $ curl -X POST -d @1-0-0 "${beanstalk_uri}/api/schemas/com.example_company/examp
 [Back to top](#top)
 
 <a name="test-list" />
+
 ### 6.3 Listing all public schemas
 
 The Iglu Server now contains two public JSON Schemas:

@@ -52,7 +52,7 @@ To minimize jar bloat, we have tried to keep external dependencies to a minimum.
 
 ### 3.1 Hosting
 
-The Scala client is published to Snowplow's [hosted Maven repository] [maven-snplow], which should make it easy to add it as a dependency into your own Java app.
+The Scala client is published to Snowplow's [hosted Maven repository][maven-snplow], which should make it easy to add it as a dependency into your own Java app.
 
 The current version of the Scala client is 0.4.0.
 

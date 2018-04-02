@@ -2,7 +2,7 @@
 
 [**HOME**](Home) > [**PROJECT & COMMUNITY**](Iglu-project-and-community) > [[Contributing-to-Iglu-Central]]
 
-We welcome contributions to [Iglu Central] [iglu-central-website]! You can browse the schemas already hosted in Iglu Central in our [GitHub repository] [iglu-central-repo].
+We welcome contributions to [Iglu Central][iglu-central-website]! You can browse the schemas already hosted in Iglu Central in our [GitHub repository][iglu-central-repo].
 
 Feel free to contribute schemas for software that you are involved with, **or** for software that you are not involved with but would like to use with Iglu.
 
@@ -17,9 +17,9 @@ At this point you're waiting on us. We like to at least comment on pull requests
 
 ## Ideas for contributions
 
-If you are looking for immediate ideas for contributing, check out [our unscheduled `new-schema` GitHub issues] [new-schema-issues].
+If you are looking for immediate ideas for contributing, check out [our unscheduled `new-schema` GitHub issues][new-schema-issues].
 
-Or if none of those sound interesting, have a browse the [Most Popular] [programmable-web] listing of APIs on ProgrammableWeb. 
+Or if none of those sound interesting, have a browse the [Most Popular][programmable-web] listing of APIs on ProgrammableWeb.
 
 [iglu-central-website]: http://iglucentral.com
 [iglu-central-repo]: https://github.com/snowplow/iglu-central

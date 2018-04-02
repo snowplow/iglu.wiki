@@ -73,7 +73,7 @@ As we worked more with JSON Schema in Snowplow we were able to define some key r
 
 1. It must store schemas in **semantic namespaces** - the storage taxonomy should support the four elements (vendor, name, format, version) we had identified for [[Self-describing JSONs and JSON Schemas]]
 2. It must allow schemas to be stored **privately** - because many companies regard their data models as commercially sensitive IP
-3. It must support a **central repository** of publically available schemas - similar to how [RubyGems.org] [rubygems] or [Maven Central] [maven-central] host publically available Ruby gems or Java libraries
+3. It must support a **central repository** of publically available schemas - similar to how [RubyGems.org][rubygems] or [Maven Central][maven-central] host publically available Ruby gems or Java libraries
 4. It must be **de-centralized** - meaning that a user can self-host this schema repository system end-to-end, even replacing or ignoring the central repository if they want
 5. It must be **storage-agnostic** - so that repositories can be embedded inside software, hosted over HTTP(S), stored in private Amazon S3 buckets and so on
 6. It must support **efficient schema resolution** - in other words, a client library should be able to track down a schema from all the available repositories with a minimum of lookups, and then cache that schema for subsequent use
@@ -84,18 +84,18 @@ With this laundry list of requirements, we started to look at what open-source s
 
 We looked to see if there were any existing solutions around schema registries or repositories for JSON Schema or other schema systems.
 
-We found very little in the way of schema systems for JSON Schema or XML: for JSON Schema we only found this static repository [sample-json-schemas] [sample-json-schemas] by Francis Galiegue, one of the JSON Schema authors. Googling for "XML schema repository" turned up very little: only [xml.org] [xml-org], but this seemed to be article-oriented rather than machine-readable.
+We found very little in the way of schema systems for JSON Schema or XML: for JSON Schema we only found this static repository [sample-json-schemas][sample-json-schemas] by Francis Galiegue, one of the JSON Schema authors. Googling for "XML schema repository" turned up very little: only [xml.org][xml-org], but this seemed to be article-oriented rather than machine-readable.
 
 By contrast, the Apache Avro community seemed ahead of the pack. We found two projects to develop machine-readable schema repositories for Avro:
 
-* A community-wide effort to build a [RESTful schema repository for Avro] [avro-1124]
-* An [Avro schema registry from LinkedIn] [camus-schema-registry] to support their Kafka->HDFS pipeline (which is called Camus)
+* A community-wide effort to build a [RESTful schema repository for Avro][avro-1124]
+* An [Avro schema registry from LinkedIn][camus-schema-registry] to support their Kafka->HDFS pipeline (which is called Camus)
 
 The main differences we could ascertain between our requirements and the Avro efforts were as follows:
 
 1. Obviously the Avro focus versus our JSON Schema requirements
 2. The Avro efforts seemed to assume that each user would install one, private schema repository. We envisage a de-centralized set of private schema repositories plus a central public repository - so fundamentally resolving schemas from N repositories, not 1
-3. The Avro community does not seem to have a semantic versioning approach to schemas like [[SchemaVer]]. This would make reasoning about schema-data compatibility difficult and 
+3. The Avro community does not seem to have a semantic versioning approach to schemas like [[SchemaVer]]. This would make reasoning about schema-data compatibility difficult and
 
 Given these differences, we decided to take the learnings from the Avro community and start work on our own repository technology designed to meet our specific requirements: Iglu.
 

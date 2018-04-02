@@ -1,4 +1,4 @@
-[**HOME**](Home) > [**IGLU SETUP GUIDE**](Setting-up-Iglu) > [**SETTING UP A REPOSITORY**](Setting-up-a-repository) > Use the API key generation service
+[**HOME**](Home) > [**IGLU SETUP GUIDE**](Setting-up-Iglu) > [**SETTING UP A REPOSITORY**](Setting-up-an-Iglu-repository) > Use the API key generation service
 
 As soon as your super API key is created, you will be able to use it to
 generate API keys for your clients through the API key generation service.
@@ -62,17 +62,17 @@ curl \
 You can also delete every API key having a specific vendor prefix:
 
 ```
-HOST/api/auth/keygen?vendor_prefix=some.vendor.prefix
+HOST/api/auth/vendor?vendor_prefix=some.vendor.prefix
 ```
 
 ```bash
 curl \
-  HOST/api/auth/keygen \
+  HOST/api/auth/vendor \
   -X DELETE \
   -H "apikey: your_super_apikey" \
   -d "vendor_prefix=some.vendor.prefix"
 ```
 
-You should now be all set up to use the Scala repository server, if you would
-like to know more about the Scala repository server, please read the
-[technical documentation](Scala-repo).
+You should now be all set up to use the Iglu server, if you would
+like to know more about the Iglu server, please read the
+[technical documentation](Iglu-server).

@@ -75,7 +75,7 @@ First, git clone the latest version of the client to your local machine:
 
     git clone https://github.com/snowplow/iglu-objc-client.git
 
-If you don't have git installed locally, [install it] [git] first.
+If you don't have git installed locally, [install it][git] first.
 
 #### Copy the client into your project
 
@@ -102,7 +102,7 @@ Alternatively you can also include the standard Snowplow repository in your reso
 
 ```json
 {
-  "name": "Iglu Central", 
+  "name": "Iglu Central",
   "vendorPrefixes": [
     "com.snowplowanalytics"
   ],
@@ -110,7 +110,7 @@ Alternatively you can also include the standard Snowplow repository in your reso
     "http": {
       "uri": "http://iglucentral.com"
     }
-  }, 
+  },
   "priority": 0
 }
 ```

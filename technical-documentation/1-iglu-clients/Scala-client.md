@@ -17,7 +17,7 @@ This page refers to version 0.5.0 of the Iglu Scala client.
 
 The [Iglu Scala client](https://github.com/snowplow/iglu-scala-client) allows you to resolve JSON Schemas from embedded and remote repositories. It does not yet let you write to repositories in any way (e.g. you can't publish new schemas to an Iglu repository).
 
-This client library should be straightforward to use if you are comfortable with Scala development; familiarity with [JSON Schema] [json-schema] and the [Jackson JSON library] [jackson-lib] for Java are both helpful but non-essential.
+This client library should be straightforward to use if you are comfortable with Scala development; familiarity with [JSON Schema][json-schema] and the [Jackson JSON library][jackson-lib] for Java are both helpful but non-essential.
 
 <a name="init" />
 

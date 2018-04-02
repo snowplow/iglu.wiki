@@ -1,16 +1,16 @@
 <a name="top" />
 
-[**HOME**](Home) > [**IGLU TECHNICAL DOCUMENTATION**](Iglu-technical-documentation) > [**IGLU REPOSITORIES**](Iglu-repositories) > Scala repo server
+[**HOME**](Home) > [**IGLU TECHNICAL DOCUMENTATION**](Iglu-technical-documentation) > [**IGLU REPOSITORIES**](Iglu-repositories) > Iglu server
 
 ## Overview
 
-The [Scala repository server](https://github.com/snowplow/iglu/tree/master/2-repositories/scala-repo-server)
+The [Iglu server](https://github.com/snowplow/iglu/tree/master/2-repositories/iglu-server)
 allows you to publish, test and serve schemas via an easy-to-use RESTful
 interface. It is split into a few services which will be detailed in the
 following sections.
 
 If you want to setup your own repository server, please read
-[the setup guide](Scala-repo-server-setup).
+[the setup guide](Iglu-server-setup).
 
 ## Contents
 

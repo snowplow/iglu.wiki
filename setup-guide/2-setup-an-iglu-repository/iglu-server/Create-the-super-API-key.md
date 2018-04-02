@@ -1,4 +1,4 @@
-[**HOME**](Home) > [**IGLU SETUP GUIDE**](Setting-up-Iglu) > [**SETTING UP A REPOSITORY**](Setting-up-a-repository) > Create the super API key
+[**HOME**](Home) > [**IGLU SETUP GUIDE**](Setting-up-Iglu) > [**SETTING UP A REPOSITORY**](Setting-up-an-Iglu-repository) > Create the super API key
 
 Once your server is launched, the necessary tables `schemas` and `apikeys` will
 be created automatically.

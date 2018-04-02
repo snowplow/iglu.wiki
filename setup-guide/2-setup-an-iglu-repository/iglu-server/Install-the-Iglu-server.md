@@ -1,4 +1,4 @@
-[**HOME**](Home) > [**IGLU SETUP GUIDE**](Setting-up-Iglu) > [**SETTING UP A REPOSITORY**](Setting-up-a-repository) > Install the Scala repository server
+[**HOME**](Home) > [**IGLU SETUP GUIDE**](Setting-up-Iglu) > [**SETTING UP A REPOSITORY**](Setting-up-an-Iglu-repository) > Install the Iglu server
 
 ## 1. Dependencies
 
@@ -10,7 +10,7 @@ Additionally, you will need [Scala](http://scala-lang.org/) and
 
 You can choose to either:
 
-1. Download the Scala repository server executable jarfile, _or:_
+1. Download the Iglu server executable jarfile, _or:_
 2. Compile it from source
 
 ## 2.1 Download the executable jarfile
@@ -25,14 +25,14 @@ To do so, clone the Iglu repository:
 
     git clone https://github.com/snowplow/iglu.git
 
-Navigate to the Scala repository server folder:
+Navigate to the Iglu server folder:
 
-    cd 2-repositories/scala-repo-server/
+    cd 2-repositories/iglu-server/
 
 Use `sbt assembly` to resolve dependencies, compile the source and build the
 jarfile.
 
-The jarfile will be saved as `iglu-server-0.1.0` in the `target/scala-2.10`
+The jarfile will be saved as `iglu-server-0.3.0.jar` in the `target/scala-2.11`
 subdirectory.
 
-Next: [[Configure the Scala repository server]]
+Next: [[Configure the Iglu server]]

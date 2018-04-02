@@ -2,7 +2,7 @@
 
 [**HOME**](Home) > [**IGLU TECHNICAL DOCUMENTATION**](Iglu-technical-documentation) > [**COMMON ARCHITECTURE**](Common-architecture) > Self-describing JSON Schemas
 
-_This page is adapted from the Snowplow Analytics blog post, [Introducing self-describing JSONs] [self-desc-jsons-post]._
+_This page is adapted from the Snowplow Analytics blog post, [Introducing self-describing JSONs][self-desc-jsons-post]._
 
 With the explosion of possible event types due to Snowplow going from a web analytics to a general event analytics platform, it became necessary to give some coherence to the events sent in to Snowplow. Snowplow dealing only with JSON, we chose to rely on JSON Schemas.
 

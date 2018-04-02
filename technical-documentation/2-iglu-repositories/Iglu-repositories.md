@@ -2,9 +2,10 @@
 
 [**HOME**](Home) > [**IGLU TECHNICAL DOCUMENTATION**](Iglu-technical-documentation) > Iglu repositories
 
-An Iglu repository acts as a store of data schemas (currently JSON Schemas only). Hosting JSON Schemas in an Iglu repository allows you to use those schemas in Iglu-capable systems such as [Snowplow] [snowplow-wiki].
+An Iglu repository acts as a store of data schemas (currently JSON Schemas only). Hosting JSON Schemas in an Iglu repository allows you to use those schemas in Iglu-capable systems such as [Snowplow][snowplow-wiki].
 
 <a name="architecture" />
+
 ## Technical architecture
 
 So far we support two types of Iglu repository:
@@ -14,9 +15,10 @@ So far we support two types of Iglu repository:
 
 In this diagram we show an Iglu client resolving a schema from Iglu Central, one embedded repository and a further two remote HTTP repositories:
 
-![iglu-repos-img] [iglu-repos-img]
+![iglu-repos-img][iglu-repos-img]
 
 <a name="available" />
+
 ## Available Iglu repositories
 
 We currently have two Iglu "repo" technologies available for deploying your Iglu repository - follow the links to find out more:
@@ -25,12 +27,13 @@ We currently have two Iglu "repo" technologies available for deploying your Iglu
 |:-----------------------------------------|:-------------|:-----------------------------------------------------------|:-----------------|
 | [Static repo](Static-repo)               | Remote       | An Iglu repository server structured as a static website   | Production-ready |
 | [JVM-embedded repo](JVM-embedded-repo)   | Embedded     | An Iglu repository embedded in a Java or Scala application | Production-ready |
-| [Scala repo](Scala-repo)    | Remote | An Iglu repository server structured as a RESTful API            | Not production-ready |
+| [Iglu Server](Iglu-server)    | Remote | An Iglu repository server structured as a RESTful API            | Production-ready |
 
 <a name="iglu-central" />
+
 ## Iglu Central
 
-Iglu Central ([http://iglucentral.com] [iglucentral-website]) is a public repository of JSON Schemas hosted by [Snowplow Analytics] [snowplow-website]. For more information on its technical architcture, see [[Iglu Central]].
+ [Iglu Central][iglucentral-website] is a public repository of JSON Schemas hosted by [Snowplow Analytics][snowplow-website]. For more information on its technical architecture, see [[Iglu Central]].
 
 Back to [[Iglu technical documentation]].
 
