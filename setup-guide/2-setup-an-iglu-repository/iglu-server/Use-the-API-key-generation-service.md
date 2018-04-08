@@ -73,6 +73,6 @@ curl \
   -d "vendor_prefix=some.vendor.prefix"
 ```
 
-You should now be all set up to use the Scala repository server, if you would
-like to know more about the Scala repository server, please read the
-[technical documentation](Scala-repo).
+You should now be all set up to use the Iglu server, if you would
+like to know more about the Iglu server, please read the
+[technical documentation](Iglu-server).

@@ -161,7 +161,7 @@ One of the more problematic scenarios to handle when generating Redshift table d
 
 How should these be represented in SQL DDL? It's a tough question and we believe there is no perfect solution.
 
-Igluctl provides two options: 
+Igluctl provides two options:
 
 1. Union types will be transformed as most general. In the above example (union of an integer and string type) the corresponding Redshift column will be a ``VARCHAR(4096)``. This is the default behaviour.
 2. Alternative approach: split the column with product types into separate ones with it's types as postfix. In the case of a field with type `["string", "integer"]` two corresponding columns will be generated in Redshift: ``model_string`` and ``model_integer``. To get Igluctl to split columns add the following flag: `--split-product-types`.
@@ -184,10 +184,10 @@ If you're not a Snowplow Platform user, don't use [Self-describing Schema][self-
 $ ./igluctl static generate --raw $INPUT
 ```
 
-But bear in mind that Self-describing Schemas bring many benefits. 
+But bear in mind that Self-describing Schemas bring many benefits.
 For example, raw Schemas will not preserve an order for your columns (it's just impossible as it doesn't know about previous revisions) and also you will not have a migrations.
 
-You may also want to get JSONPaths file for Redshift's [COPY][redshift-copy] command. 
+You may also want to get JSONPaths file for Redshift's [COPY][redshift-copy] command.
 It will place ``jsonpaths`` dir alongside with ``sql``:
 
 ```bash
@@ -257,7 +257,7 @@ $ ./igluctl static push /path/to/static/registry iglu.acme.com:80/iglu-server f8
 
 `igluctl static s3cp` is basically a wrapper around AWS Java SDK and closely
 follows semantics of `aws s3 cp` command from AWS CLI (you don't have to install
-it!). It enables you to upload JSON Schemas or any other files to chosen S3 
+it!). It enables you to upload JSON Schemas or any other files to chosen S3
 bucket. Note that it doesn't perform any syntax/linting checks as it suited to
 work like simple cp command.
 
@@ -273,7 +273,7 @@ work like simple cp command.
 
 `igluctl static s3cp` tries to closely follow AWS CLI authentication process.
 First it checks if profile name or `accessKeyId`/`secretAccessKey` pair provided and uses it.
-If netither of above provided - it looks into `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` environment variables.
+If neither of above provided - it looks into `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` environment variables.
 If above aren't available as well - it ` ~/.aws/config` file.
 If all above failed - it exits with error.
 
@@ -284,6 +284,6 @@ If all above failed - it exits with error.
 [scala-registry-setup]: https://github.com/snowplow/iglu/wiki/Scala-repo-server-setup
 [db-schema]: http://docs.aws.amazon.com/redshift/latest/dg/r_Schemas_and_tables.html
 [schema-guru]: http://github.com/snowplow/schema-guru
-[scala-iglu-registry]: https://github.com/snowplow/iglu/tree/master/2-repositories/scala-repo-server
+[scala-iglu-registry]: https://github.com/snowplow/iglu/tree/master/2-repositories/iglu-server
 
 Back to [[Iglu technical documentation]].

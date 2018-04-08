@@ -13,7 +13,7 @@
   - [2.1 Static repo](Static-repo)
   - [2.2 JVM-embedded repo](JVM-embedded-repo)
   - [2.3 Iglu Central](Iglu-Central)
-  - [2.4 Scala repository server](Scala-repo)
+  - [2.4 Iglu server](Iglu-server)
     - [2.4.1 The schema service](The-schema-service)
     - [2.4.2 Schema validation and the validation service](Schema-validation-and-the-validation-service)
     - [2.4.3 API authentication](API-authentication)
