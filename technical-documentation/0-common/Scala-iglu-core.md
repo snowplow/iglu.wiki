@@ -52,7 +52,7 @@ Scala Iglu Core is published to Maven Central and can be added to SBT-project us
 
 ```scala
 // Dependency
-val igluClient = "com.snowplowanalytics" %% "iglu-core"  % "0.2.0"
+val igluCore = "com.snowplowanalytics" %% "iglu-core"  % "0.2.0"
 ```
 
 The current version of the Iglu Core is 0.2.0.
