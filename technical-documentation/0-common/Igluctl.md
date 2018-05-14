@@ -2,7 +2,7 @@
 
 [**HOME**](Home) > [**IGLU TECHNICAL DOCUMENTATION**](Iglu-technical-documentation) > Igluctl
 
-This page refers to Igluctl 0.4.0.
+This page refers to Igluctl 0.4.1.
 
 ## Contents
 
@@ -48,7 +48,7 @@ Now you can use executable:
 $ ./igluctl --help
 ```
 
-Note that Igluctl supports only JRE/JDK8. Java 7 is not supported and at least `s3cp` does not work with Java 9.
+Note that Igluctl `0.4.1` is compatible with Java 8 & 9. However, previous versions don't support Java 9, including `0.4.0`.
 
 <a name="lint" />
 
