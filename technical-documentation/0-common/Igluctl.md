@@ -48,7 +48,10 @@ Now you can use executable:
 $ ./igluctl --help
 ```
 
-Note that Igluctl `0.4.1` is compatible with Java 8 & 9. However, previous versions don't support Java 9, including `0.4.0`.
+### Java Versions
+Igluctl `0.4.1` works with Java 8 or Java 9 only. Java 10 is not supported.
+Previous versions up to `0.4.0` do **not** support Java 9 (the actual Java version to use depends on the release, please check the documentation of the release you want to use).
+
 
 <a name="lint" />
 
