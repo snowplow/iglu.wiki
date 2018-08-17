@@ -2,20 +2,21 @@
 
 [**HOME**](Home) > [**IGLU TECHNICAL DOCUMENTATION**](Iglu-technical-documentation) > Igluctl
 
-This page refers to Igluctl 0.4.1.
+This page refers to Igluctl 0.5.0.
 
 ## Contents
 
 1. [Overview](#overview)  
 2. [Quickstart](#quickstart)
-3. [`lint`](#lint)  
+3. [`lint`](#lint)
 4. [`static generate`](#static-generate)  
 4.1 [Migrations](#migrations)<br>
 4.2 [Union types](#union-types)<br>
 4.3 [Missing schema versions](#missing-versions)<br>
 4.4 [Other options](#other-options)<br>
 5. [`static push`](#static-push)  
-6. [`static s3cp`](#static-s3cp)  
+6. [`static s3cp`](#static-s3cp)
+7. [`static deploy`](#static-deploy)
 
 <a name="overview" />
 
@@ -256,7 +257,7 @@ $ ./igluctl static push /path/to/static/registry iglu.acme.com:80/iglu-server f8
 
 <a name="static-s3cp" />
 
-## 5. static s3cp
+## 6. static s3cp
 
 `igluctl static s3cp` is basically a wrapper around AWS Java SDK and closely
 follows semantics of `aws s3 cp` command from AWS CLI (you don't have to install
@@ -279,6 +280,22 @@ First it checks if profile name or `accessKeyId`/`secretAccessKey` pair provided
 If neither of above provided - it looks into `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` environment variables.
 If above aren't available as well - it ` ~/.aws/config` file.
 If all above failed - it exits with error.
+
+<a name="static-deploy" />
+
+## 7. static deploy
+
+`igluctl static deploy` performs whole schema workflow at once.
+
+It accepts one required arguments:
+
+* `config` - Path to configuration file
+
+```bash
+$ ./igluctl static deploy /path/to/config/file
+```
+
+Your configuration file should be a self describing json document compatible with `com.snowplowanalytics.iglu/igluctl_config/jsonschema/1-0-0`.
 
 [redshift]: http://docs.aws.amazon.com/redshift/latest/mgmt/welcome.html
 [redshift-copy]: http://docs.aws.amazon.com/redshift/latest/dg/r_COPY.html
