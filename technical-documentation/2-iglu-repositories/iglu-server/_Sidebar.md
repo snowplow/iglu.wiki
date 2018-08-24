@@ -17,3 +17,4 @@
     - [2.4.1 The schema service](The-schema-service)
     - [2.4.2 Schema validation and the validation service](Schema-validation-and-the-validation-service)
     - [2.4.3 API authentication](API-authentication)
+    p [2.4.4 The draft schema service](The-draft-schema-service)
