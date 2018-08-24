@@ -22,5 +22,19 @@ Setting up an Iglu server in local is a 5-step process:
 Iglu Server, as of `0.3.0`, can also be installed & used through its docker image. Please
 see [Iglu Server][iglu-server-docker] in [our docker repository][docker-repo].
 
+### Running integration tests
+
+All unit tests in Iglu Server are integration tests that require Postgres.
+
+If you're contributing to Iglu Server, run below command before running tests.
+
+```
+docker run --name postgres -p 5432:5432 \
+-e POSTGRES_PASSWORD="testpassword" \
+-e POSTGRES_USER="tester" \
+-e POSTGRES_DB="testdb" \
+-d postgres:9.5
+```
+
 [iglu-server-docker]: https://github.com/snowplow/snowplow-docker/tree/master/iglu-server
 [docker-repo]: https://github.com/snowplow/snowplow-docker/

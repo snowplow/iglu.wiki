@@ -44,18 +44,17 @@ For example, if you want to make sure that your schema is a valid
 self-describing JSON Schema before adding it to the repository:
 
 ```
-HOST/api/schemas/validate/format?schema={ "some": "schema" }
+POST HOST/api/schemas/validate/format
 ```
 
 ```bash
 curl \
   HOST/api/schemas/validate/jsonschema \
-  -X GET
-  -H "apikey: your_apikey"
-  --data-urlencode "schema={ \"schema\": \"to be validated\" }"
+  -X POST
+  -F 'schema={ "schema": "to be validated" }'
 ```
 
-The `schema` query parameter containing the schema you want to validate.
+The `schema` form data containing the schema you want to validate.
 
 Similarly to a POST request, if the validation fails you will receive the
 following response:
@@ -82,19 +81,17 @@ If the validation succeeds, you should get back something like:
 You can also validate an instance against its schema:
 
 ```
-HOST/api/schemas/validate/vendor/name/format/version?instance={ "some": "instance" }
+POST HOST/api/schemas/validate/vendor/name/format/version
 ```
 
 ```bash
 curl \
   HOST/api/schemas/validate/com.acme/ad_click/jsonschema/1-0-0 \
-  -X GET \
-  -H "apikey: your_apikey" \
-  --data-urlencode "instance={ \"instance\": \"to be validated\" }"
+  -X POST \
+  -F 'instance={ "instance": "to be validated" }'
 ```
 
-Here, the path indicates the schema to validate against and the `instance` query
-parameter the instance to be validated.
+Here, the path indicates the schema to validate against and the `instance` form data indicates the instance to be validated.
 
 Similarly to validating a schema, you will receive the following JSON if the
 instance is not valid against the schema:
