@@ -39,8 +39,8 @@ So far, it consists of two subcommands: `static` and `lint`, whereas former itse
 Download the latest Igluctl from Bintray:
 
 ```bash
-$ wget http://dl.bintray.com/snowplow/snowplow-generic/igluctl_0.4.0.zip
-$ unzip -j igluctl_0.4.0.zip
+$ wget http://dl.bintray.com/snowplow/snowplow-generic/igluctl_0.5.0.zip
+$ unzip -j igluctl_0.5.0.zip
 ```
 
 Now you can use executable:
@@ -50,7 +50,7 @@ $ ./igluctl --help
 ```
 
 ### Java Versions
-Igluctl `0.4.1` works with Java 8 or Java 9 only. Java 10 is not supported.
+Igluctl `0.4.1` and later versions work with Java 8 or Java 9. Java 10 is not supported.
 Previous versions up to `0.4.0` do **not** support Java 9 (the actual Java version to use depends on the release, please check the documentation of the release you want to use).
 
 

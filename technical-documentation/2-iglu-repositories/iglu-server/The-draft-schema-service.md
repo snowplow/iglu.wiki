@@ -4,6 +4,8 @@
 
 The draft schema service lets you interact with draft schemas with simple HTTP requests.
 
+Draft number of a schema starts with `1` and can be increased as needed.
+
 <a name="post" />
 
 ### 1.1 POST requests
