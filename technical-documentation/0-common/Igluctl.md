@@ -297,6 +297,64 @@ $ ./igluctl static deploy /path/to/config/file
 
 Your configuration file should be a self describing json document compatible with `com.snowplowanalytics.iglu/igluctl_config/jsonschema/1-0-0`.
 
+Example:
+
+```json
+{
+    "$schema": "iglu:com.snowplowanalytics.iglu/igluctl_config/jsonschema/1-0-0",
+    "data": {
+        "input": "path_to_schemas",
+        "lint": {
+            "skipWarnings": true,
+            "includedChecks": ["rootObject", "unknownFormats"]
+        },
+        "generate": {
+            "output": "output_path",
+            "withJsonPaths": true,
+            "owner": "a_new_owner",
+            "varcharSize": 4096
+        },
+        "actions": [
+            {
+                "action": "push",
+                "isPublic": true,
+                "registry": "http://iglu-server.com",
+                "apikey": "$APIKEY_1"
+            },
+            {
+                "action": "push",
+                "isPublic": false,
+                "registry": "http://secret-iglu-server.com",
+                "apikey": "$APIKEY_2"
+            },
+            {
+                "action": "s3cp",
+                "uploadFormat": "jsonschema",
+                "bucketPath": "s3://path-to-s3",
+                "profile": "profile-1",
+                "region": "eu-east-2"
+            },
+            {
+                "action": "s3cp",
+                "uploadFormat": "jsonschema",
+                "bucketPath": "s3://path-to-2nd-s3",
+                "profile": "profile-2",
+                "region": "eu-west-2"
+            },
+            {
+                "action": "s3cp",
+                "uploadFormat": "jsonpath",
+                "bucketPath": "s3://path-to-3rd-s3",
+                "accessKeyId": "$ACCESS_KEY_ID_3",
+                "secretAccessKey": "$SECRET_ACCESS_KEY_3",
+                "profile": "profile-2",
+                "region": "eu-west-2"
+            }
+        ]
+    }
+}
+```
+
 [redshift]: http://docs.aws.amazon.com/redshift/latest/mgmt/welcome.html
 [redshift-copy]: http://docs.aws.amazon.com/redshift/latest/dg/r_COPY.html
 [self-describing]: https://github.com/snowplow/iglu/wiki/Self-describing-JSON-Schemas
