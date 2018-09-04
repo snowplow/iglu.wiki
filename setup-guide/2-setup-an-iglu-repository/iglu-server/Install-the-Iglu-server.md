@@ -2,7 +2,7 @@
 
 ## 1. Dependencies
 
-You will need version 7 (aka 1.7) of the Java Runtime Environment installed.
+You will need version 8 (aka 1.8) of the Java Runtime Environment installed.
 Additionally, you will need [Scala](http://scala-lang.org/) and
 [sbt](http://www.scala-sbt.org/) if you want to compile the code from source.
 
@@ -32,7 +32,7 @@ Navigate to the Iglu server folder:
 Use `sbt assembly` to resolve dependencies, compile the source and build the
 jarfile.
 
-The jarfile will be saved as `iglu-server-0.3.0.jar` in the `target/scala-2.11`
+The jarfile will be saved as `iglu-server-0.4.0.jar` in the `target/scala-2.11`
 subdirectory.
 
 Next: [[Configure the Iglu server]]
