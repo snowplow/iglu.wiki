@@ -7,7 +7,7 @@ To explore command line interface of Iglu Server,
 
 ```bash
 java \
-  -jar iglu-server-0.3.0 \
+  -jar iglu-server-0.4.0 \
   --help
 ```
 
@@ -15,7 +15,7 @@ To start your server, provide your configuration file as a parameter:
 
 ```bash
 java \
-  -jar iglu-server-0.3.0 \
+  -jar iglu-server-0.4.0 \
   --config /path/to/your/application.conf
 ```
 
