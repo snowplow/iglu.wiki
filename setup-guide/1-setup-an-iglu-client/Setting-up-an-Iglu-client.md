@@ -15,6 +15,7 @@ There are three Iglu client applications:
 | [[Scala client]] | An Iglu client and resolver for Scala (2.10)             | Production-ready |
 | [[Ruby client]]  | Ruby and JRuby client for Iglu                           | Production-ready |
 | [[ObjC client]]  | Objective-C client for Iglu                              | Production-ready |
+| [[JS client]]    | Client-side JS client for Iglu                           | Experimental     |
 
 <a name="setup" />
 
