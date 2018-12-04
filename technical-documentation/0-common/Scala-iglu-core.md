@@ -46,24 +46,24 @@ All example implementations of type class instances and all other features of Ig
 ## Setup
 
 Scala Iglu Core can be used as a dependency in Scala and Java projects.
-Artifact has been compiled for Scala 2.10, 2.11, 2.12. The current version is 0.2.0.
+Artifact has been compiled for Scala 2.10, 2.11, 2.12. The current version is 0.3.0.
 
 Scala Iglu Core is published to Maven Central and can be added to SBT-project using following configuration:
 
 ```scala
 // Dependency
-val igluCore = "com.snowplowanalytics" %% "iglu-core"  % "0.2.0"
+val igluCore = "com.snowplowanalytics" %% "iglu-core"  % "0.3.0"
 ```
 
-The current version of the Iglu Core is 0.2.0.
+The current version of the Iglu Core is 0.3.0.
 
 As well as core entities we also have published instances for Iglu Core type classes for several most popular libraries. 
 So if you are using some particular JSON library, you can add corresponding Iglu implementation. 
 Currently we support following:
 
 ```scala
-val igluCirce = "com.snowplowanalytics" %% "iglu-core-circe"  % "0.2.0"
-val igluJson4s = "com.snowplowanalytics" %% "iglu-core-json4s"  % "0.2.0"
+val igluCirce = "com.snowplowanalytics" %% "iglu-core-circe"  % "0.3.0"
+val igluJson4s = "com.snowplowanalytics" %% "iglu-core-json4s"  % "0.3.0"
 ```
 
 All of above artifacts have same version as Iglu Core and should be compatible across all source-compatible versions of their dependencies.
