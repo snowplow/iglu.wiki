@@ -1,0 +1,227 @@
+<a name="top" />
+
+[**HOME**](Home) > [**IGLU TECHNICAL DOCUMENTATION**](Iglu-technical-documentation) > [**IGLU REPOSITORIES**](Iglu-repositories) > Iglu server
+
+## Overview
+
+The [Iglu Server](https://github.com/snowplow/iglu/tree/master/2-repositories/iglu-server) is an Iglu schema registry which allows you to publish, test and serve schemas via an easy-to-use RESTful interface. It is split into a few services which will be detailed in the
+following sections.
+
+Information on setting up an instance of the Iglu Server can be found in [the setup guide](https://github.com/snowplow/iglu/wiki/Iglu-Server-0.6.0-Setup).
+
+## 1. The schema service (`/api/schemas`)
+
+The schema service allows you to interact with Iglu schemas using simple HTTP requests.
+
+### 1.1 POST requests
+
+Send a `POST` request to the schema service allows you to publish a new self-describing schema to the repository.
+
+As an example, let's assume you own the `com.acme` vendor prefix (more information on that can be found in the API authentication section) and have a JSON schema defined as follows:
+
+```json
+{
+  "$schema": "http://iglucentral.com/schemas/com.snowplowanalytics.self-desc/schema/jsonschema/1-0-0#",
+  "description": "Schema for an Acme Inc ad click event",
+  "self": {
+    "vendor": "com.acme",
+    "name": "ad_click",
+    "format": "jsonschema",
+    "version": "1-0-0"
+  },
+  "type": "object",
+  "properties": {
+    "clickId": {
+      "type": "string"
+    },
+    "targetUrl": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": ["targetUrl"],
+  "additionalProperties": false
+}
+```
+
+The schema can be added to your repository by making a `POST` request to the following endpoint with the schema included in the request's body:
+
+```
+HOST/api/schemas/
+```
+
+By default, the schema will not be public (available to others) - this can be changed by adding an `isPublic` query parameter and setting its value to `true`.
+
+For example, the following request:
+
+```bash
+curl HOST/api/schemas -X POST -H "apikey: YOUR_APIKEY" -d '{"json": YOUR_JSON}' 
+```
+
+will produce a response like this one, if no errors are encountered:
+
+```json
+{
+  "message": "Schema created",
+  "updated": false,
+  "location": "iglu:com.acme/ad_click/jsonschema/1-0-0",
+  "status":201
+}
+```
+
+*Please note:* This endpoint must be used with an API key with a `schema_action` permission of `CREATE`.
+
+### 1.2 PUT requests
+
+Another way of adding schemas is using a `PUT` request. Just like a `POST` request, it allows you to publish a schema to the Iglu Server by including it in the request's body, with an optional `isPublic` parameter used to set the visibility of a schema. Unlike `POST` requests, `PUT` requests require a schema's Iglu URI to be included in the request URI (i.e. `HOST/api/schemas/vendor/name/format/version`.
+
+However, this means that a schema included in the request's body can be non-self-describing as well as self-describing. Note that in the latter case the URL path must match the schema's metadata, so a schema described as `iglu:com.snplow/foo/jsonschema/1-0-0` cannot be published using the `/api/schemas/com.acme/bar/jsonschema/1-0-0` PUT endpoint.
+
+For example:
+
+```bash
+curl HOST/api/schemas/com.acme/ad_click/jsonschema/1-0-0 -X PUT -H "apikey: YOUR_APIKEY" -d '{"json": YOUR_JSON}' 
+```
+
+*Please note:* This endpoint must be used with an API key with a `schema_action` permission of `CREATE`.
+
+### 1.3 Single-schema GET requests
+
+A schema previously added to the repository can be retrieved by making a `GET` request:
+
+```bash
+curl HOST/api/schemas/com.acme/ad_click/jsonschema/1-0-0 -X GET -H "apikey: YOUR_APIKEY"
+```
+
+The JSON response should look like this:
+
+```json
+{
+  "$schema": "http://iglucentral.com/schemas/com.snowplowanalytics.self-desc/schema/jsonschema/1-0-0#",
+  "description": "Schema for an Acme Inc ad click event",
+  "self": {
+    "vendor": "com.acme",
+    "name": "ad_click",
+    "format": "jsonschema",
+    "version": "1-0-0"
+  },
+  "type": "object",
+  "properties": {
+  "clickId": {
+    "type": "string"
+  },
+  "targetUrl": {
+    "type": "string",
+    "minLength": 1
+  }
+  },
+  "required": ["targetUrl"],
+  "additionalProperties": false
+}
+```
+
+GET requests support a `repr` URL parameter, allowing you to specify three different ways of representing an Iglu schema. This can have values of either `canonical`, `meta` or `uri`.
+`repr=canonical` returns the schema as a self-describing Iglu event - it is also the default representation method if no query parameter is specified. (An example of this representation can be seen above.)
+`repr=meta` adds an additional `metadata` field to the schema, containing some meta information about it - this would make the JSON response look like this:
+
+```json
+{
+  "$schema": "http://iglucentral.com/schemas/com.snowplowanalytics.self-desc/schema/jsonschema/1-0-0#",
+  "description": "Schema for an Acme Inc ad click event",
+  "self": {
+    "vendor": "com.acme",
+    "name": "ad_click",
+    "format": "jsonschema",
+    "version": "1-0-0"
+  },
+  "type": "object",
+  "properties": {
+  "clickId": {
+    "type": "string"
+  },
+  "targetUrl": {
+    "type": "string",
+    "minLength": 1
+  }
+  },
+  "required": ["targetUrl"],
+  "additionalProperties": false,
+  "metadata": {
+    "createdAt":"2019-04-01T14:23:45.173728Z",
+    "updatedAt":"2019-04-01T14:23:45.173728Z",
+    "isPublic":true
+  }
+}
+```
+
+`repr=uri` simply returns a schema's Iglu URI - this is used internally in the Iglu Server, but public requests are also supported. A response with this URL parameter set would look like this:
+
+```json
+"iglu:com.acme/ad_click/jsonschema/1-0-0"
+```
+
+*Please note:* While `metadata`/`body` query parameters used in previous versions of the Iglu Server are supported, they have been deprecated in favor of the single `repr` parameter.
+
+<a name="get" />
+
+### 1.4 Multiple GET requests
+
+You can also retrieve multiple schemas in a single `GET` request using a few different endpoints
+
+#### Vendor-based requests
+
+Every schema belonging to a single vendor can be retrieved by sending a `GET` request to the following endpoint:
+
+```
+HOST/api/schemas/vendor
+```
+
+```bash
+curl HOST/api/schemas/com.acme -X GET -H "apikey: YOUR_APIKEY"
+```
+
+You will get back an array of every schema belonging to this vendor. You can use the same approach to get a list of schemas by vendor and name:
+
+```
+HOST/api/schemas/vendor/name
+```
+
+```bash
+curl HOST/api/schemas/com.acme/ad_click -X GET -H "apikey: YOUR_APIKEY"
+```
+
+Or simply retrieve every single public schema accessible to you:
+
+```
+HOST/api/schemas/public
+```
+
+```
+curl HOST/api/schemas/public -X GET -H "apikey: YOUR_APIKEY"
+```
+
+*Please note:* you can only retrieve schemas that can be read by your API key. This means that if you do not own a vendor you're requesting schemas for, you will only be able to retrieve the vendor's public schemas (if any exist).
+
+### 1.5 Swagger support
+
+We have added [Swagger](https://swagger.io/) support to our API so you can explore the repository server’s API interactively. The Swagger UI is available at the following URL:
+
+```
+http://$HOST/static/swagger-ui/index.html
+```
+
+## 2. Schema validation and the validation service
+
+TBD
+
+## 3. Drafts service
+
+TBD
+
+## 4. Debug and metadata services
+
+TBD
+
+## 5. API keys and the authentication service
+
+TBD
