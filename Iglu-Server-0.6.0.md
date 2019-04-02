@@ -210,9 +210,97 @@ We have added [Swagger](https://swagger.io/) support to our API so you can explo
 http://$HOST/static/swagger-ui/index.html
 ```
 
-## 2. Schema validation and the validation service
+## 2. Schema validation and the validation service (`/api/validation`)
 
-TBD
+When adding a schema to the repository, the repository will validate that the provided schema is self-describing - an overview of this concept can be found in the [Self describing JSON schemas](Self-describing-JSON-Schemas) wiki page. In practice this means your schema should contain a `self` property, which itself contains the following properties:
+
+* `vendor`
+* `name`
+* `format`
+* `version`
+
+Non-self-describing schemas can only be added to a repository using a PUT call to the schemas API that describes its vendor, name, format and version in the URL itself rather than the schema.
+
+The Iglu Server's Validation service can also be used to validate that a schema is valid without adding it to the repository using the following endpoint:
+
+```
+POST HOST/api/schemas/validation/validate/schema/format
+```
+
+```bash
+curl HOST/api/validation/validate/schema/jsonschema -X POST -d '{ "schema": "to be validated" }'
+```
+
+The response received will be a detailed report containing information about the schema's validity, as well as potential errors or warnings:
+
+```json
+{  
+  "message": "The schema has some issues",
+  "report": [  
+    {  
+      "message": "The schema is missing the \"description\" property",
+      "level": "INFO",
+      "pointer": "/properties/targetUrl"
+    },
+    {  
+      "message": "A string type in the schema doesn't contain \"maxLength\" or format which is required",
+      "level": "WARNING",
+      "pointer": "/properties/targetUrl"
+    },
+    {  
+      "message": "The schema is missing the \"description\" property",
+      "level": "INFO",
+      "pointer": "/properties/clickId"
+    },
+    {  
+      "message": "A string type in the schema doesn't contain \"maxLength\" or format which is required",
+      "level": "WARNING",
+      "pointer": "/properties/clickId"
+    },
+    {  
+      "message": "Use \"type: null\" to indicate a field as optional for properties clickId",
+      "level": "INFO",
+      "pointer": "/"
+    }
+  ]
+}
+```
+
+Another endpoint in the validation service allows you to validate self-describing _data_ against a schema already located in the Iglu Server repository, if it is accessible to your API key:
+
+```
+POST HOST/api/schemas/validation/validate/instance
+```
+
+```bash
+curl HOST/api/validation/validate/instance -X POST -H "apikey: YOUR_APIKEY" -d '{ "data": "to be validated" }'
+```
+
+The service will then either confirm the schema's validity:
+
+```
+{
+  "message": "Instance is valid iglu:com.acme/ad_click/jsonschema/1-0-0"
+}
+```
+
+Or, if it has some issues, return a detailed report about its problems:
+
+```
+{  
+  "message":"The instance is invalid against its schema",
+  "report":[  
+    {  
+      "message": "$.targetUrl: must be at least 1 characters long",
+      "path": "$.targetUrl",
+      "keyword": "minLength",
+      "targets": [ "1" ]
+    }
+  ]
+}
+```
+
+Like the schema service, the validation service is also accessible through Swagger UI.
 
 ## 3. Drafts service
 
