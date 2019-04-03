@@ -15,7 +15,7 @@ The schema service allows you to interact with Iglu schemas using simple HTTP re
 
 ### 1.1 POST requests
 
-Send a `POST` request to the schema service allows you to publish a new self-describing schema to the repository.
+Sending a `POST` request to the schema service allows you to publish a new self-describing schema to the repository.
 
 As an example, let's assume you own the `com.acme` vendor prefix (more information on that can be found in the API authentication section) and have a JSON schema defined as follows:
 
@@ -162,8 +162,6 @@ GET requests support a `repr` URL parameter, allowing you to specify three diffe
 
 *Please note:* While `metadata`/`body` query parameters used in previous versions of the Iglu Server are supported, they have been deprecated in favor of the single `repr` parameter.
 
-<a name="get" />
-
 ### 1.4 Multiple GET requests
 
 You can also retrieve multiple schemas in a single `GET` request using a few different endpoints
@@ -302,14 +300,229 @@ Or, if it has some issues, return a detailed report about its problems:
 
 Like the schema service, the validation service is also accessible through Swagger UI.
 
-## 3. Drafts service
+## 3. Drafts service (`/api/drafts`)
 
-TBD
+The draft schema service lets you interact with draft schemas using simple HTTP requests. Draft schemas are variants of Iglu schemas with simple versions that start with `1` and can be increased as needed.
 
-## 4. Debug and metadata services
+### 3.1 POST requests
 
-TBD
+Sending a `POST` request to the draft service allows you to publish a new self-describing schema to the repository.
 
-## 5. API keys and the authentication service
+As an example, let's assume you own the `com.acme` vendor prefix (more information on that can be found in the API authentication section) and have a JSON schema defined as follows:
 
-TBD
+```json
+{
+  "$schema": "http://iglucentral.com/schemas/com.snowplowanalytics.self-desc/schema/jsonschema/1-0-0#",
+  "description": "Schema for an Acme Inc ad click event",
+  "self": {
+    "vendor": "com.acme",
+    "name": "ad_click",
+    "format": "jsonschema",
+    "version": "1-0-0"
+  },
+  "type": "object",
+  "properties": {
+    "clickId": {
+      "type": "string"
+    },
+    "targetUrl": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": ["targetUrl"],
+  "additionalProperties": false
+}
+```
+
+The schema can be added to your repository as a draft by making a `POST` request to the following endpoint with the schema included in the request's body, and its vendor, name, format and desired draft number added to the request's URL:
+
+```
+HOST/api/drafts/vendor/name/format/draftNumber
+```
+
+By default, the schema draft will not be public (available to others) - this can be changed by adding an `isPublic` query parameter and setting its value to `true`.
+
+For example, the following request:
+
+```bash
+curl HOST/api/drafts/com.acme/ad_click/jsonschema/1 -X POST -H "apikey: YOUR_APIKEY" -d '{"json": YOUR_JSON}' 
+```
+
+will produce a response like this one, if no errors are encountered:
+
+```json
+{
+  "message": "Schema created",
+  "updated": false,
+  "location": "iglu:com.acme/ad_click/jsonschema/1",
+  "status":201
+}
+```
+
+*Please note:* This endpoint must be used with an API key with a `schema_action` permission of `CREATE`.
+
+### 3.2 Single-draft GET requests
+
+A schema draft previously added to the repository can be retrieved by making a `GET` request:
+
+```bash
+curl HOST/api/drafts/com.acme/ad_click/jsonschema/1 -X GET -H "apikey: YOUR_APIKEY"
+```
+
+The JSON response should look like this:
+
+```json
+{
+  "$schema": "http://iglucentral.com/schemas/com.snowplowanalytics.self-desc/schema/jsonschema/1-0-0#",
+  "description": "Schema for an Acme Inc ad click event",
+  "self": {
+    "vendor": "com.acme",
+    "name": "ad_click",
+    "format": "jsonschema",
+    "version": "1-0-0"
+  },
+  "type": "object",
+  "properties": {
+  "clickId": {
+    "type": "string"
+  },
+  "targetUrl": {
+    "type": "string",
+    "minLength": 1
+  }
+  },
+  "required": ["targetUrl"],
+  "additionalProperties": false
+}
+```
+
+GET requests support a `repr` URL parameter, allowing you to specify three different ways of representing an Iglu schema. This can have values of either `canonical`, `meta` or `uri`.
+`repr=canonical` returns the schema as a self-describing Iglu event - it is also the default representation method if no query parameter is specified. (An example of this representation can be seen above.)
+`repr=meta` adds an additional `metadata` field to the schema, containing some meta information about it - this would make the JSON response look like this:
+
+```json
+{
+  "$schema": "http://iglucentral.com/schemas/com.snowplowanalytics.self-desc/schema/jsonschema/1-0-0#",
+  "description": "Schema for an Acme Inc ad click event",
+  "self": {
+    "vendor": "com.acme",
+    "name": "ad_click",
+    "format": "jsonschema",
+    "version": "1-0-0"
+  },
+  "type": "object",
+  "properties": {
+  "clickId": {
+    "type": "string"
+  },
+  "targetUrl": {
+    "type": "string",
+    "minLength": 1
+  }
+  },
+  "required": ["targetUrl"],
+  "additionalProperties": false,
+  "metadata": {
+    "createdAt":"2019-04-01T14:23:45.173728Z",
+    "updatedAt":"2019-04-01T14:23:45.173728Z",
+    "isPublic":true
+  }
+}
+```
+
+`repr=uri` simply returns a schema's Iglu URI - this is used internally in the Iglu Server, but public requests are also supported. A response with this URL parameter set would look like this:
+
+```json
+"iglu:com.acme/ad_click/jsonschema/1-0-0"
+```
+
+*Please note:* While `metadata`/`body` query parameters used in previous versions of the Iglu Server are supported, they have been deprecated in favor of the single `repr` parameter.
+
+## 4. Debug (`/api/debug`) and metadata (`/api/meta`) services
+
+The Iglu Server includes several endpoints for inspecting its own state.
+
+The `/api/debug` endpoint is only active when `debug` is set to true in the Iglu Server's configuration file, and returns the Iglu Server's internal state if in-memory storage is used instead of PostgreSQL. **This endpoint should be used for internal development and testing only!**
+
+The `/api/meta/health` endpoint will respond with a simple OK string if the server is available:
+
+```
+$curl HOST/api/meta/health
+OK
+```
+
+The `/api/meta/health/db` endpoint is similar, but will also check if the database is accessible if PostgreSQL storage is used (in-memory storage is always accessible):
+
+```
+$curl HOST/api/meta/health/db
+OK
+```
+
+The `/api/meta/server` endpoint returns information about the server - its version, database type, certain configuration settings etc. If an `apiKey` header is included in the request, it will also return information about the key's permissions and the number of schemas accessible to it:
+
+```
+$ curl HOST/api/meta/server -H 'apikey: YOUR_APIKEY'
+{
+  "version": "0.6.0",
+  "authInfo": {
+    "vendor": "",
+    "schema": "CREATE_VENDOR",
+    "key": [ "CREATE", "DELETE" ]
+  },
+  "database": "postgres",
+  "schemaCount": 18,
+  "debug": true,
+  "patchesAllowed": false
+}
+```
+
+## 5. API keys and the authentication service (`/api/auth`)
+
+In order to use the routes of the Iglu Server's API that require either write access to the repository or readaccess to non-public schemas, you will need an API key, passed as an `apiKey` HTTP header to relevant calls of those services.
+
+The Iglu Server's administrator is responsible for distributing API keys to the repository's clients. To do so, they will need a super API key which will let them generate other keys - this key will have to be manually added to the database:
+
+```sql
+INSERT INTO permissions
+VALUES ('api_key_here', '', TRUE, 'CREATE_VENDOR'::schema_action, '{"CREATE", "DELETE"}'::key_action[])
+```
+
+Thanks to this super API key the server's administrator be able to use the API key generation service, which lets them create and revoke API keys. A pair of API keys for a given vendor can be generated by submitting a POST request to the keygen endpoint, with the prefix included in the request's body:
+
+```
+POST HOST/api/auth/keygen
+```
+
+```
+curl HOST/api/auth/keygen -X POST -H 'apikey: ADMIN_APIKEY' -d "vendor_prefix=com.acme"
+```
+
+If no errors occur, the method should return two UUIDs that act as API keys for the given vendor:
+
+```
+{
+  "read":"bfa90866-aa14-4b92-b6ef-d421fd688b54",
+  "write":"6175aa41-d3b7-4e4f-9fb4-3a170f3c6c16"
+}
+```
+
+One of those API keys will have read access and will let you retrieve private schemas or drafts (or other vendors' public schemas) through `GET` requests. The other will have both read and write access - you will therefore be able to publish and modify schemas or drafts through `POST` and `PUT` requests in addition to being able to retrieve them. It is then up to you on to distribute those two keys however you want. The keys grant access to every schema whose vendor starts with `com.acme`, though wildcard (`*`) vendor keys can also be generated.
+
+Existing API keys can be revoked by sending a `DELETE` request to the same endpoint:
+
+```
+DELETE HOST/api/auth/keygen
+```
+
+```
+curl HOST/api/auth/keygen?key=APIKEY_TO_DELETE -X DELETE -H 'apikey: ADMIN_APIKEY'
+```
+
+If the operation succeeds, it will return a simple JSON response:
+
+```
+{
+  "message":"Keys have been deleted"
+}
+```
