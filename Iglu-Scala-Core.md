@@ -1,8 +1,8 @@
 <a name="top" />
 
-[**HOME**](Home) > [**IGLU TECHNICAL DOCUMENTATION**](Iglu-technical-documentation) > Scala Iglu Core
+[**HOME**](Home) > [**IGLU TECHNICAL DOCUMENTATION**](Iglu-technical-documentation) > Iglu Scala Core
 
-Scala Iglu Core currently consists of following data structures fundamental for all Iglu applications:
+Iglu Scala Core currently consists of following data structures fundamental for all Iglu applications:
 
 * SchemaKey
 * SchemaMap
@@ -45,25 +45,23 @@ All example implementations of type class instances and all other features of Ig
 
 ## Setup
 
-Scala Iglu Core can be used as a dependency in Scala and Java projects.
+Iglu Scala Core can be used as a dependency in Scala and Java projects.
 Artifact has been compiled for Scala 2.10, 2.11, 2.12. The current version is 0.3.0.
 
 Scala Iglu Core is published to Maven Central and can be added to SBT-project using following configuration:
 
 ```scala
 // Dependency
-val igluCore = "com.snowplowanalytics" %% "iglu-core"  % "0.3.0"
+val igluCore = "com.snowplowanalytics" %% "iglu-core"  % "0.5.0"
 ```
-
-The current version of the Iglu Core is 0.3.0.
 
 As well as core entities we also have published instances for Iglu Core type classes for several most popular libraries. 
 So if you are using some particular JSON library, you can add corresponding Iglu implementation. 
 Currently we support following:
 
 ```scala
-val igluCirce = "com.snowplowanalytics" %% "iglu-core-circe"  % "0.3.0"
-val igluJson4s = "com.snowplowanalytics" %% "iglu-core-json4s"  % "0.3.0"
+val igluCirce = "com.snowplowanalytics" %% "iglu-core-circe"  % "0.5.0"
+val igluJson4s = "com.snowplowanalytics" %% "iglu-core-json4s"  % "0.5.0"
 ```
 
 All of above artifacts have same version as Iglu Core and should be compatible across all source-compatible versions of their dependencies.
@@ -84,7 +82,7 @@ import com.snowplowanalytics.iglu.core.json4s.implicits._
 import com.snowplowanalytics.iglu.core.circe.implicits._
 ```
 
-`json4s` artifact compiled against Json4s 3.2.11. `circe` artifact compiled against Circe 0.8.0.
+`json4s` artifact compiled against Json4s 3.2.11. `circe` artifact compiled against Circe 0.11.1.
 If these versions don't match ones used in your code-base - you can simply extend type classes provided by core to avoid binary incompatibility.
 
 
