@@ -80,7 +80,7 @@ This will start the HTTP server and you will be able to use the API.
 Once your server is launched, the necessary tables - `iglu_drafts`, `iglu_permissions` and `iglu_schemas` - will be created automatically. Since you will be the one running the server, you will also be the one distributing the API keys to the repository's clients. To do so, you will need a super API key which will let you generate other keys - this key will have to be manually added to the database:
 
 ```sql
-INSERT INTO permissions
+INSERT INTO iglu_permissions
 VALUES ('api_key_here', '', TRUE, 'CREATE_VENDOR'::schema_action, '{"CREATE", "DELETE"}'::key_action[])
 ```
 
