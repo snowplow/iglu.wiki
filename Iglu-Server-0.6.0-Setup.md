@@ -80,7 +80,7 @@ This will start the HTTP server and you will be able to use the API.
 Once your server is launched, the necessary tables - `iglu_drafts`, `iglu_permissions` and `iglu_schemas` - will be created automatically. Since you will be the one running the server, you will also be the one distributing the API keys to the repository's clients. To do so, you will need a super API key which will let you generate other keys - this key will have to be manually added to the database:
 
 ```sql
-INSERT INTO permissions
+INSERT INTO iglu_permissions
 VALUES ('api_key_here', '', TRUE, 'CREATE_VENDOR'::schema_action, '{"CREATE", "DELETE"}'::key_action[])
 ```
 
@@ -134,6 +134,14 @@ curl \
 
 You should now be all set up to use the Iglu server, if you would like to know more about the Iglu server, please read the [technical documentation](Iglu-server-0.6.0).
 
+### Dummy mode
+
+Since 0.6.0 Iglu Server supports new dummy DB mode. In this mode, Server does not require persistent storage as PostgreSQL and stores all data in memory. Use this for debug purposes only, all your data will be lost after restart.
+
+To enable dummy mode, you need to set `database.type` setting to `"dummy"`.
+
+Dummy Iglu Server works with single hardcoded master API key - `48b267d7-cd2b-4f22-bae4-0f002008b5ad`, which you can use to upload your schemas and create new api keys.
+
 ## Logging
 
 Iglu Server uses [SLF4J Simple Logger](https://www.slf4j.org/api/org/slf4j/impl/SimpleLogger.html) underneath. Which can be configured via system properties.
@@ -147,4 +155,3 @@ $ iglu-server-0.6.0.jar \
 ```
 
 On debug loglevel `SchemaService` will print all HTTP requests and responses.
-
