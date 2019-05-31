@@ -133,3 +133,18 @@ curl \
 ```
 
 You should now be all set up to use the Iglu server, if you would like to know more about the Iglu server, please read the [technical documentation](Iglu-server-0.6.0).
+
+## Logging
+
+Iglu Server uses [SLF4J Simple Logger](https://www.slf4j.org/api/org/slf4j/impl/SimpleLogger.html) underneath. Which can be configured via system properties.
+
+For example:
+
+```bash
+$ iglu-server-0.6.0.jar \
+  -Dorg.slf4j.simpleLogger.logFile=server.log                                   # In order to redirect logs
+  -Dorg.slf4j.simpleLogger.log.org.http4s.blaze.channel.nio1.SelectorLoop=warn  # To suppress very verbose SelectorLoop output
+```
+
+On debug loglevel `SchemaService` will print all HTTP requests and responses.
+
