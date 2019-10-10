@@ -1,12 +1,7 @@
-[**HOME**](Home) > [**IGLU SETUP GUIDE**](Setting-up-Iglu) > [**SETTING UP A REPOSITORY**](Setting-up-an-Iglu-repository) > Iglu server setup
-
-## Overview of the Iglu server
-
-The Iglu server allows you to publish, test and serve schemas via
-an easy-to-use RESTful interface.
+[**HOME**](Home) > [**IGLU SETUP GUIDE**](Setting-up-Iglu) > [**SETTING UP A REPOSITORY**](Setting-up-an-Iglu-repository) > Setting up an Iglu Server
 
 For more information on the architecture of the Iglu server, please
-read [the technical documentation](Iglu-server-0.6.0).
+read [the technical documentation](Iglu-Server).
 
 ### On local
 
@@ -14,31 +9,55 @@ Setting up a local instance of the Iglu Server is a 5-step process:
 
 #### 1. Install the Iglu server
 
-Installing an Iglu Server requires version 8 (AKA 1.8) of the Java Runtime Environment installed. If compiling the code from source, you will also need [Scala](http://scala-lang.org/), [sbt](http://www.scala-sbt.org/) and a running instance of [PostgreSQL](https://www.postgresql.org/) used for unit testing.
+If running pre-compiled binary or compiling it manually, Iglu Server requires version 8 (AKA 1.8) of the Java Runtime Environment installed.
 
-To get a **local copy**, you can download the jarfile directly from [Bintray](http://dl.bintray.com/snowplow/snowplow-generic/iglu_server_0.6.0.zip). Alternatively, the Iglu Server can be built from source using the following steps:
+##### 1.1 Pre-compiled binary
+
+To get a pre-compiled copy, you can download the jarfile directly from [Bintray](http://dl.bintray.com/snowplow/snowplow-generic/iglu_server_0.6.0.zip)
+
+##### 1.2 Docker image
+
+To get a Docker image, you can pull it from our registry:
+
+```bash
+$ docker pull snowplow-docker-registry.bintray.io/snowplow/iglu-server:0.6.0
+```
+
+The Docker image is not bundled with PostgreSQL, but you can use the [docker-compose.yml](https://github.com/snowplow-incubator/iglu-server/blob/master/docker/docker-compose.yml) we provide.
+
+##### 1.3 Build your own copy
+
+If compiling the code from source, you will also need [Scala](http://scala-lang.org/), [sbt](http://www.scala-sbt.org/) and a running instance of [PostgreSQL](https://www.postgresql.org/) used for unit testing.
+
+The Iglu Server can be built from source using the following steps:
 
 1. Ensure that Scala, SBT and PostgreSQL are installed, and that the latter is running successfully.
-2. Clone the Iglu repository, and navigate to the Iglu Server subdirectory:
+2. Clone the Iglu repository and build a fatjar:
+
+```bash
+$ git clone https://github.com/snowplow-incubator/iglu-server.git
+$ cd iglu-server/
+$ sbt assembly
 ```
-git clone https://github.com/snowplow/iglu.git
-cd 2-repositories/iglu-server/
+
+3. The fatjar will then be saved as `iglu-server-0.6.0.jar` in the `target/scala-2.12` subdirectory.
+4. Create the PostgreSQL database that will be used for unit testing:
+
 ```
-3. Create the PostgreSQL database that will be used for unit testing:
+$ sudo -u postgres psql -c "create database testdb;"
 ```
-sudo -u postgres psql -c "create database testdb;"
-```
-4. Use `sbt assembly` to resolve dependencies, compile the source and build the jarfile. It will then be saved as `iglu-server-0.6.0.jar` in the `target/scala-2.12` subdirectory.
 
 #### 2. Configure the Iglu server
 
-The Iglu Server has both required and optional configuration options, which are specified using a HOCON file. In order to create such a config file, you can download the example [application.conf](https://raw.githubusercontent.com/snowplow/iglu/master/2-repositories/iglu-server/application.conf) file in the Iglu Server's root directory and edit in your favourite text editor.
+The Iglu Server has both required and optional configuration options, which are specified using a [HOCON](https://github.com/lightbend/config/blob/master/HOCON.md) file.
+In order to create such a config file, you can download the example [application.conf](https://raw.githubusercontent.com/snowplow-incubator/iglu-server/master/application.conf).
 
 The config file includes two required subsections that are required to run an Iglu Server instance:
 
 * `repo-server` - an object that contains configuration options for the web server - namely, the host and port on which the server will be running:
   * `repo-server.interface` - the web server's host.
   * `repo-server.port` - the web server's port.
+  * `repo-server.pool` - the web server's thread pool configuration
 
 * `database` - an object that contains configuration options for the database instance used by the server:
   * `database.type` - the type of the database, either `postgres` (a PostgreSQL instance) or `dummy` (in-memory ephemeral storage, not recommended for production use). If this is set to `dummy`, the options below will not take effect and can be safely skipped.
@@ -47,13 +66,21 @@ The config file includes two required subsections that are required to run an Ig
   * `database.dbname` - the name of the PostgreSQL database.
   * `database.username` - the username used when connecting to PostgreSQL.
   * `database.password` - the password used when connecting to PostgreSQL.
+  * `database.driver` - JDBC driver path. Always `org.postgresql.Driver`
   * `database.connectThreads` - the amount of threads to be used in the Iglu Server's thread pool. Optional, defaults to 32.
-  * `database.maxPoolSize` - the maximum size allowed for the connection pool used by the Iglu Server under the hood, determining the maximum number of simultaneous connections to the database backend. Optional, defaults to 10. More detailed information about configuring this value can be found [in HikariCP documentation](https://github.com/brettwooldridge/HikariCP/wiki/About-Pool-Sizing).
+  * `database.pool` - database connection pool configuration
+  * `database.pool.type` - connection pool type. Either `hikari` (recommended) or `nopool` for single thread execution
+  * `database.pool.maximumPoolSize` - the maximum size allowed for the connection pool used by the Iglu Server under the hood, determining the maximum number of simultaneous connections to the database backend. Optional, defaults to 10. More detailed information about configuring this value can be found [in HikariCP documentation](https://github.com/brettwooldridge/HikariCP/wiki/About-Pool-Sizing).
+  * `database.pool.connectionTimeout`
+  * `database.pool.maxLifeTime`
+  * `database.pool.minimumIdle`
+  * `database.pool.connectionPool` - connection thread pool configuration
+  * `database.pool.transactionPool` - transaction thread pool configuration
 
 In addition, it also includes several optional variables:
 
-* `debug` - a boolean that, if true, enables an additional endpoint (/api/debug) that outputs all internal state.
-* `patchesAllowed` - a boolean that, if true, will allow schemas to the /api/schemas endpoint to overwrite a schema with the same key.
+* `debug` - a boolean that, if true, enables an additional endpoint (`/api/debug`) that outputs all internal state.
+* `patches-allowed` - a boolean that, if true, will allow schemas to the `/api/schemas` endpoint to overwrite and delete schemas, making the server dev-only
 
 #### 3. Launch the Iglu server
 
@@ -73,11 +100,38 @@ java \
   --config /path/to/your/application.conf
 ```
 
+Alternatively you can run the Docker image
+
+```bash
+docker run \
+  -p 8080:8080 \
+  -v $(pwd):/iglu \
+  snowplow-docker-registry.bintray.io/snowplow/iglu-server:0.6.0 \
+  --config /iglu/application.conf
+```
+
 This will start the HTTP server and you will be able to use the API.
 
-#### 4. Create the super API key
+#### 4. Initialize database
 
-Once your server is launched, the necessary tables - `iglu_drafts`, `iglu_permissions` and `iglu_schemas` - will be created automatically. Since you will be the one running the server, you will also be the one distributing the API keys to the repository's clients. To do so, you will need a super API key which will let you generate other keys - this key will have to be manually added to the database:
+With fresh install you need to manually create only the database:
+
+```bash
+$ psql -U postgres -c "CREATE DATABASE igludb"
+```
+
+All necessary tables (`iglu_drafts`, `iglu_permissions`, `iglu_schemas`) can be create via `setup` subcommand:
+
+```bash
+docker run \
+  -v $(pwd):/iglu \
+  snowplow-docker-registry.bintray.io/snowplow/iglu-server:0.6.0 \
+  setup \
+  --config /iglu/application.conf
+```
+
+Since you will be the one running the server, you will also be the one distributing the API keys to the repository's clients.
+To do so, you will need a super API key which will let you generate other keys - this key will have to be manually added to the database:
 
 ```sql
 INSERT INTO iglu_permissions
@@ -142,7 +196,7 @@ To enable dummy mode, you need to set `database.type` setting to `"dummy"`.
 
 Dummy Iglu Server works with single hardcoded master API key - `48b267d7-cd2b-4f22-bae4-0f002008b5ad`, which you can use to upload your schemas and create new api keys.
 
-## Logging
+### Logging
 
 Iglu Server uses [SLF4J Simple Logger](https://www.slf4j.org/api/org/slf4j/impl/SimpleLogger.html) underneath. Which can be configured via system properties.
 
