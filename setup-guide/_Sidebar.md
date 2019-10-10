@@ -9,5 +9,5 @@
   - [2.1: A static repo](Static-repo-setup)  
   - [2.2: A JVM-embedded repo](JVM-embedded-repo-setup)
   - [2.3: Iglu Central](Iglu-Central-setup)  
-  - [2.4: Iglu Server](Iglu-server-setup)
+  - [2.4: Iglu Server](Setting-up-an-Iglu-Server)  
 - [[Setting up Iglu on Elastic Beanstalk]]
