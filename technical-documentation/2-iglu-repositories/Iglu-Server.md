@@ -191,11 +191,12 @@ curl HOST/api/schemas/com.acme/ad_click -X GET -H "apikey: YOUR_APIKEY"
 Or simply retrieve every single public schema accessible to you:
 
 ```
-HOST/api/schemas/public
+HOST/api/schemas
 ```
+or `/api/schemas/public` in pre-0.5.0 releases.
 
 ```
-curl HOST/api/schemas/public -X GET -H "apikey: YOUR_APIKEY"
+curl HOST/api/schemas -X GET -H "apikey: YOUR_APIKEY"
 ```
 
 *Please note:* you can only retrieve schemas that can be read by your API key. This means that if you do not own a vendor you're requesting schemas for, you will only be able to retrieve the vendor's public schemas (if any exist).
