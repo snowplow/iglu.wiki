@@ -4,6 +4,6 @@
 
 This documentation has migrated to our new Docs site:
 
-* [Igluctl](https://docs.snowplowanalytics.com/open-source/iglu/igluctl/)
+* [Igluctl](https://docs.snowplowanalytics.com/docs/iglu/)
 
 Back to [[Iglu technical documentation]].
