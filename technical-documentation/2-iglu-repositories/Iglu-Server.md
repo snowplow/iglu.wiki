@@ -496,7 +496,7 @@ POST HOST/api/auth/keygen
 ```
 
 ```
-curl HOST/api/auth/keygen -X POST -H 'apikey: ADMIN_APIKEY' -d "vendor_prefix=com.acme"
+curl HOST/api/auth/keygen -X POST -H 'apikey: ADMIN_APIKEY' -H "Content-Type: application/json" -d '{"vendor_prefix": "com.acme"}'
 ```
 
 If no errors occur, the method should return two UUIDs that act as API keys for the given vendor:
