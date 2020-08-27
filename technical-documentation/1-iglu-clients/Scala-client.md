@@ -2,7 +2,7 @@
 
 [**HOME**](Home) > [**IGLU TECHNICAL DOCUMENTATION**](Iglu-technical-documentation) > [**IGLU CLIENTS**](Iglu clients) > Scala client
 
-This page refers to version 0.5.0 of the Iglu Scala client.
+This page refers to version 1.0.2 of the Iglu Scala client.
 
 ## Contents
 
