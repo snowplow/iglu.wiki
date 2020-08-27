@@ -5,9 +5,7 @@
 ## Contents
 
 - 1. [Overview](#overview)  
-- 2. [Integration options](#integration-options)
-  - 2.1 [Compatibility](#compatibility)  
-  - 2.2 [Dependencies](#dependencies)
+- 2. [Dependencies](#dependencies)
 - 3. [Setup](#setup)
   - 3.1 [Hosting](#hosting)
   - 3.2 [SBT](#sbt)
@@ -28,18 +26,6 @@ For actual examples of initialization you can look at [[Scala client]] page.
 
 ## 2. Integration options
 
-<a name="compatibility" />
-
-### 2.1 Client compatibility
-
-The Scala client has been compiled against Scala 2.10 and 2.11. However, it has a [scalaz 7.0][scalaz] dependency, which means if your project using Scala 2.11 and scalaz as well you need to use [binary-compatible][scalaz-maven] version of scalaz (7.0.8 is most recent).
-
-[Back to top](#top)
-
-<a name="dependencies" />
-
-### 2.2 Dependencies
-
 To minimize jar bloat, we have tried to keep external dependencies to a minimum. The main dependencies are on Jackson and JSON Schema-related libraries.
 
 [Back to top](#top)
@@ -54,7 +40,7 @@ To minimize jar bloat, we have tried to keep external dependencies to a minimum.
 
 The Scala client is published to Snowplow's [hosted Maven repository][maven-snplow], which should make it easy to add it as a dependency into your own Java app.
 
-The current version of the Scala client is 0.4.0.
+The current version of the Scala client is 1.0.2.
 
 <a name="sbt" />
 
@@ -63,29 +49,15 @@ The current version of the Scala client is 0.4.0.
 Add this to your SBT config:
 
 ```scala
-// Resolvers
-val snowplowRepo = "Snowplow Repo" at "http://maven.snplow.com/releases/"
-
 // Dependency
-val igluClient = "com.snowplowanalytics" %% "iglu-scala-client"  % "0.4.0"
+val igluClient = "com.snowplowanalytics" %% "iglu-scala-client"  % "1.0.2"
 ```
 
 <a name="gradle" />
 
 ### 3.3 Gradle
 
-If you are using Gradle instead of SBT, then add our Maven repository in your `build.gradle` file:
-
-```groovy
-repositories {
-    ...
-    maven {
-        url "http://maven.snplow.com/releases"
-    }
-}
-```
-
-Then add into the same file:
+Add into `build.gradle`:
 
 ```groovy
 dependencies {
@@ -102,5 +74,4 @@ Done? Now read the [Scala client API](Scala-client) to start using the Scala cli
 
 [maven-snplow]: http://maven.snplow.com
 [json4s-repo]: https://github.com/json4s/json4s
-[scalaz]: https://github.com/scalaz/scalaz
 [scalaz-maven]: http://search.maven.org/#search%7Cgav%7C1%7Cg%3A%22org.scalaz%22%20AND%20a%3A%22scalaz_2.11%22
