@@ -1,18 +1,3 @@
-<a name="top" />
+## Our documentation has moved!
+:construction: This documentation can now be found on [the Snowplow documentation site](https://docs.snowplowanalytics.com/docs/pipeline-components-and-applications/iglu/common-architecture/).
 
-[**HOME**](Home) > [**IGLU TECHNICAL DOCUMENTATION**](Iglu-technical-documentation) > Common architecture
-
-Iglu is built on a set of technical design decisions which are documented in this section. It is this set of design decisions that allow Iglu clients and repositories to interoperate.
-
-<a name="aspects" />
-
-## Common architecture aspects
-
-Please review the following design documents:
-
-* [[Self-describing JSON Schemas]] - simple extensions to JSON Schema which **semantically identify** and version a given JSON Schema
-* [[Self-describing JSONs]] - a standardized JSON format which co-locates a reference to the instance's JSON Schema alongside the instance's data
-* [[SchemaVer]] - how we semantically version schemas
-* [[Schema resolution]] - our public algorithm for how we determine in which order we check Iglu repositories for a given schema
-
-Back to [[Iglu technical documentation]].
